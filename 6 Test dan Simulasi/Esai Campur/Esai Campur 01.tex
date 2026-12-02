@@ -1,0 +1,76 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc}
+
+\title{Esai Campur 01}
+
+\begin{document}
+
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+
+\newpage
+\begin{enumerate}
+    % Teori Bilangan: EMC Junior 2023 Nomor 1
+    \item Misalkan $a$, $b$, $c$ bilangan asli sedemikian sehingga
+    $$\text{FPB}(a, b) + \text{FPB}(a, c) + \text{FPB}(b, c) = b + c + 2023.$$
+    Buktikan bahwa $\text{FPB}(b, c) = 2023$.
+    Catatan: Untuk bilangan asli $x$ dan $y$, $\text{FPB}(x, y)$ menyatakan faktor persekutuan terbesar keduanya.
+
+    % Aljabar: IWYMIC 2024 Individual Bagian A Nomor 2 (diubah ke bentuk esai)
+    \item Misalkan $a$ dan $b$ adalah bilangan real positif sehingga $\dfrac{a}{a+b^2}+\dfrac{b}{b+a^2}=\dfrac{7}{8}$ dan $ab=2$. Tentukan nilai dari $a^9+b^9$ dan buktikan jawaban Anda.
+
+    % Geometri: IWYMIC 2024 Individual Bagian B Nomor 2
+    \item Pada gambar di bawah ini, $A_1A_2A_3$, $B_1B_2B_3$, dan $C_1C_2C_3$ adalah tiga segitiga sehingga $A_1A_2A_3$ digambar di dalam $B_1B_2B_3$ dan $B_1B_2B_3$ digambar di dalam $C_1C_2C_3$, di mana $B_i$ adalah titik tengah dari $A_iC_i$ untuk semua $1\le i\le3$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.1]
+        \coordinate (C1) at (1.425,3.5);
+        \coordinate (C2) at (0,0);
+        \coordinate (C3) at (5,0);
+        \coordinate (A1) at (1.35,2.45);
+        \coordinate (A2) at (1.35,1.6);
+        \coordinate (A3) at (3.05,1.175);
+        \coordinate (B1) at ($(A1)!0.5!(C1)$);
+        \coordinate (B2) at ($(A2)!0.5!(C2)$);
+        \coordinate (B3) at ($(A3)!0.5!(C3)$);
+        \draw (C1) -- (C2) -- (C3) -- cycle;
+        \draw (B1) -- (B2) -- (B3) -- cycle;
+        \draw (A1) -- (A2) -- (A3) -- cycle;
+        \draw (A1) -- (C1) (A2) -- (C2) (A3) -- (C3);
+        \node[above] at (C1) {$C_1$};
+        \node[below left] at (C2) {$C_2$};
+        \node[below right] at (C3) {$C_3$};
+        \node[right] at (B1) {$B_1$};
+        \node[below] at (B2) {$B_2$};
+        \node[below] at (B3) {$B_3$};
+        \node[right] at (A1) {$A_1$};
+        \node[below] at (A2) {$A_2$};
+        \node[below] at (A3) {$A_3$};
+    \end{tikzpicture}
+    \end{center}
+
+    Jika keliling dari $A_1A_2A_3$ dan $C_1C_2C_3$ berturut-turut adalah $a\text{ cm}$ dan $c\text{ cm}$, tentukan nilai maksimum yang mungkin dari keliling $B_1B_2B_3$ dalam cm, dan buktikan jawaban Anda.
+
+    % Kombinatorika: KJMO Second Round 2024 Nomor 2
+    \item Ada $99$ titik berbeda $P_1$, $P_2$, $\dots$, $P_{99}$ pada lingkaran $O$. Untuk setiap titik $P_i$, mulai dari $P_i$ dan bergerak searah jarum jam sepanjang lingkaran, misalkan $n_i$ banyaknya titik $P_j$ $(\ne P_i)$ yang dijumpai selama bergerak sampai titik antipodal dari $P_i$. Buktikan pertidaksamaan berikut.
+    \[n_1 + n_2 + \cdots + n_{99} \le \frac{99 \cdot 98}{2} + 49 = 4900\]
+    (Di sini, titik antipodal dari titik $P_i$ pada lingkaran $O$ berarti ujung lain diameter yang memuat $P_i$, dan jika titik ini berupa $P_j$ maka ia termasuk di antara titik yang dijumpai.)
+
+    % Teori Bilangan: KJMO Second Round 2024 Nomor 6
+    \item Tentukan semua pasangan berurutan $(n, p)$ dari bilangan asli $n$ dan bilangan prima $p$ yang memenuhi kondisi berikut.
+
+    (Syarat) $2n - 1$ adalah pembagi dari $p - 1$ dan $p$ adalah pembagi dari $4n^2 + 7$.
+
+    % Kombinatorika: EMC Junior 2024 Nomor 4
+    \item Misalkan $\mathcal{F}$ suatu keluarga himpunan bagian (yang berbeda) dari himpunan $\{1, 2, \dots, n\}$ sedemikian sehingga untuk semua $A, B \in \mathcal{F}$ berlaku $A^c \cup B \in \mathcal{F}$, dengan $A^c$ adalah himpunan semua anggota $\{1, 2, \dots, n\}$ yang tidak termuat di $A$. Buktikan bahwa setiap $k \in \{1, 2, \dots, n\}$ muncul pada sedikitnya separuh dari himpunan-himpunan di $\mathcal{F}$.
+
+    % Geometri: OSN SMA 2023 Hari Pertama Nomor 1
+    \item Diberikan segitiga lancip $ABC$ dengan sisi terpanjang $BC$. Titik $D, E$ berturut-turut pada $AC, AB$ sehingga $BA = BD$ dan $CA = CE$. Titik $A_0$ merupakan pencerminan $A$ terhadap garis $BC$. Buktikan bahwa lingkaran luar segitiga $ABC$ dan $A_0DE$ mempunyai panjang jari-jari yang sama.
+
+    % Aljabar: OSN SMA 2023 Hari Pertama Nomor 2
+    \item Tentukan semua fungsi $f : \mathbb{R} \rightarrow \mathbb{R}$ sehingga untuk setiap bilangan real $x, y$ berlaku
+    $$f(f(x) + y) = \lfloor x + f(f(y)) \rfloor.$$
+    \textit{Catatan: $\lfloor x \rfloor$ menyatakan bilangan bulat terbesar yang kurang dari atau sama dengan $x$.}
+\end{enumerate}
+\end{document}

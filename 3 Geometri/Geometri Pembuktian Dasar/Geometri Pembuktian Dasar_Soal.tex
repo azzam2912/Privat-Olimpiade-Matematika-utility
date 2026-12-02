@@ -1,0 +1,137 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,angles}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% Geometri Pembuktian Dasar - Modul (gabungan Materi dan Soal Latihan)
+% Level pembuktian awal: angle chasing, kekongruenan, kesebangunan, segiempat siklik.
+% 12 soal latihan PEMBUKTIAN (esai/uraian): 4 kelompok teknik,
+% tiap kelompok urut mudah, sedang, sukar.
+% Sumber soal: berkas osp-sma-categorized.tex, osn-sma-categorized.tex,
+% dan emc-2020-junior.tex di arsip Project-Helvethia.
+% _Ujian tetap terpisah. Berkas _Solusi yang ada membahas set soal isian
+% lama dan belum diperbarui mengikuti set pembuktian ini.
+% Sumber tiap soal latihan dimunculkan di PDF sebagai \item (Sumber);
+% komentar menyimpan detail lengkap.
+
+\title{Geometri Pembuktian Dasar - Modul}
+\date{13 November 2026}
+
+\begin{document}
+\maketitle
+
+% \renewcommand*\contentsname{Daftar Isi}
+% \tableofcontents
+
+% \newpage
+
+\part*{Soal Latihan}
+
+\section{Angle Chasing}
+
+\begin{enumerate}
+
+	% Source: OSN SMA 2007 No. 1 (Esai)
+	% Jawaban: Terbukti
+	\item (OSN 2007)
+	Misalkan $ABC$ segitiga dengan $\angle ABC=\angle ACB=70^{\circ}$. Misalkan titik $D$ pada sisi $BC$ sehingga $AD$ garis tinggi, titik $E$ pada sisi $AB$ sehingga $\angle ACE=10^{\circ}$, dan titik $F$ adalah perpotongan $AD$ dan $CE$. Buktikan bahwa $CF=BC.$
+
+	% Source: OSP SMA 2015 No. 3 (Esai)
+	% Jawaban: Terbukti
+	\item (OSP 2015)
+	Diberikan segitiga samakaki $ABC$, dengan $AB=AC$. Misalkan $D$ titik pada segmen $BC$ sehingga $BD=2DC$. Misalkan pula bahwa $P$ titik pada segmen $AD$ sehingga $\angle BAC=\angle BPD$. Buktikan bahwa $\angle BAC=2\angle DPC$.
+
+	% Source: OSP SMA 2018 No. 3 (Esai)
+	% Jawaban: Terbukti
+	\item (OSP 2018)
+	Misalkan $\Gamma_1$ dan $\Gamma_2$ lingkaran berbeda dengan panjang jari-jari sama dan berturut-turut berpusat di titik $O_1$ dan $O_2$. Lingkaran $\Gamma_1$ dan $\Gamma_2$ bersinggungan di titik $P$. Garis $\ell$ melalui $O_1$ menyinggung $\Gamma_2$ di titik $A$. Garis $\ell$ memotong $\Gamma_1$ di titik $X$ dengan $X$ di antara $A$ dan $O_1$. Misalkan $M$ titik tengah $AX$ dan $Y$ titik potong $PM$ dengan $\Gamma_2$ dengan $Y \neq P$. Buktikan bahwa $XY$ sejajar $O_1O_2$.
+
+\end{enumerate}
+
+\section{Kekongruenan}
+
+\begin{enumerate}[resume]
+
+	% Source: OSP SMA 2007 No. 1 (Esai)
+	% Jawaban: Terbukti
+	\item (OSP 2007)
+	Misalkan $ABCD$ sebuah segiempat dengan $AB=BC=CD=DA$.
+	\begin{enumerate}
+	    \item Buktikan bahwa titik $A$ harus berada di luar segitiga $BCD$.
+	    \item Buktikan bahwa setiap pasangan sisi berhadapan pada $ABCD$ selalu sejajar.
+	\end{enumerate}
+
+	% Source: OSP SMA 2024 No. 3 (Uraian)
+	% Jawaban: Terbukti
+	\item (OSP 2024)
+	Pada segitiga $ABC$, titik $X, Y$, dan $Z$ masing-masing merupakan titik tengah dari $BC, CA$, dan $AB$ berturut-turut. Garis sumbu $AB$ memotong garis $XY$ dan garis $AC$ berturut-turut pada $Z_1$ dan $Z_2$. Garis sumbu $AC$ memotong garis $XZ$ dan garis $AB$ berturut-turut pada $Y_1$ dan $Y_2$. Misalkan $K$ adalah titik sehingga $KZ_1=KZ_2$ dan $KY_1=KY_2$. Buktikan bahwa $KB=KC$.
+
+	% Source: OSP SMA 2021 No. 8 (Esai)
+	% Jawaban: Terbukti
+	\item (OSP 2021)
+	Diberikan segitiga $ABC$ dengan titik berat $G$. Titik $D$ merupakan titik tengah $AC$. Garis yang melalui $G$ dan sejajar dengan $BC$ memotong $AB$ di $E$. Buktikan bahwa $\angle AEC=\angle DGC$ jika dan hanya jika $\angle ACB=90^\circ$.
+
+\end{enumerate}
+
+\section{Kesebangunan}
+
+\begin{enumerate}[resume]
+
+	% Source: OSP SMA 2006 No. 1 (Esai)
+	% Jawaban: Terbukti
+	\item (OSP 2006)
+	Misalkan segitiga $ABC$ siku-siku di $B$. Garis tinggi dari $B$ memotong sisi $AC$ di titik $D$. Jika titik $E$ dan $F$ berturut-turut adalah titik tengah $BD$ dan $CD$, buktikan bahwa $AE \perp BF$.
+
+	% Source: OSP SMA 2008 No. 3 (Esai; huruf titik dimath-mode-kan, $$ diganti \[ \])
+	% Jawaban: Terbukti
+	\item (OSP 2008)
+	Lingkaran dalam dari segitiga $ABC$, menyinggung sisi-sisi $BC$, $CA$, dan $AB$ berturut-turut di $D$, $E$, dan $F$. Melalui $D$, ditarik garis tegak lurus $EF$ yang memotong $EF$ di $G$. Buktikan bahwa
+	\[ \frac{FG}{EG}=\frac{BF}{CE}. \]
+
+	% Source: OSP SMA 2014 No. 4 (Esai)
+	% Jawaban: Terbukti
+	\item (OSP 2014)
+	Misalkan $\Gamma$ adalah lingkaran luar segitiga $ABC$. Satu lingkaran $\omega$ menyinggung $\Gamma$ di $A$ dan menyinggung $BC$ di $N$. Misalkan perpanjangan $AN$ memotong $\Gamma$ lagi di $E$. Misalkan $AD$ dan $AF$ berturut-turut adalah garis tinggi $ABC$ dan diameter $\Gamma$, tunjukkanlah bahwa
+	\[ AN \times AE = AD \times AF = AB \times AC. \]
+
+\end{enumerate}
+
+\section{Segiempat Siklik}
+
+\begin{enumerate}[resume]
+
+	% Source: EMC Junior 2020 No. 1 (Esai; diterjemahkan ke Bahasa Indonesia)
+	% Jawaban: Terbukti
+	\item (EMC Junior 2020)
+	Diberikan segitiga lancip $ABC$. Misalkan $D$ dan $E$ berturut-turut titik tengah sisi $AB$ dan $AC$. Misalkan $F$ titik sehingga $D$ titik tengah $EF$. Misalkan $\Gamma$ lingkaran luar segitiga $FDB$. Misalkan $G$ titik pada segmen $CD$ sehingga titik tengah $BG$ terletak pada $\Gamma$. Misalkan $H$ perpotongan kedua $\Gamma$ dan $FC$. Tunjukkan bahwa segiempat $BHGC$ talibusur.
+
+	% Source: OSP SMA 2002 No. 4 (Esai)
+	% Jawaban: Terbukti
+	\item (OSP 2002)
+	Diberikan segitiga sama sisi $ABC$ dan sebuah titik $P$ sehingga jarak $P$ ke $A$ dan ke $C$ tidak lebih jauh dari jarak $P$ ke $B$. Buktikan bahwa $PB=PA+PC$ jika dan hanya jika $P$ terletak pada lingkaran luar $\Delta ABC$.
+
+	% Source: OSN SMA 2016 No. 1 (Esai)
+	% Jawaban: Terbukti
+	\item (OSN 2016)
+	Diberikan segiempat talibusur $ABCD$ dengan kedua diagonalnya saling tegak lurus dan berpotongan di titik $O$. Garis tegak lurus dari $O$ pada $AB$, memotong $AB$ di $E$. Garis tegak lurus dari $O$ pada $BC$, memotong $BC$ di $F$. Garis tegak lurus dari $O$ pada $CD$, memotong $CD$ di $G$. Garis tegak lurus $O$ pada $DA$, memotong $DA$ di $H$.
+	\begin{enumerate}
+	    \item[(a)] Buktikan bahwa $\angle EFG+\angle GHE=180^{\circ}$.
+	    \item[(b)] Buktikan bahwa $OE$ merupakan garis bagi sudut $FEH$.
+	\end{enumerate}
+
+\end{enumerate}
+
+% \section{Referensi}
+% \begin{itemize}
+%     \item Berkas \texttt{osp-sma-categorized.tex} dan
+%     \texttt{osn-sma-categorized.tex} di arsip Project-Helvethia. Kedua
+%     berkas memuat teks 11 soal latihan di modul ini.
+%     \item Berkas \texttt{emc-2020-junior.tex} (European Mathematical
+%     Cup) di arsip Project-Helvethia untuk 1 soal latihan yang
+%     diterjemahkan.
+%     \item Wildan Bagus Wicaksono, \textit{Hide and Seek: Mencari
+%     Segiempat Talibusur}, 2023 (repo ini). Bacaan lanjut untuk teknik
+%     segiempat siklik.
+% \end{itemize}
+
+\end{document}
