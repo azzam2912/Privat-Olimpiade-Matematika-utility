@@ -1,0 +1,183 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+
+\title{Geometri dan Kombinatorika OSP SMA 2016-2026}
+
+\begin{document}
+
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+
+\newpage
+\section{Geometri}
+\begin{enumerate}
+    \item \textbf{OSP SMA 2016 \#4 Esai.} Misalkan $PA$ dan $PB$ adalah garis singgung lingkaran $\omega$ dari suatu titik $P$ di luar lingkaran. Misalkan $M$ adalah sebarang titik pada $AP$ dan $N$ adalah titik tengah $AB$. Perpanjangan $MN$ memotong $\omega$ di $C$ dengan $N$ di antara $M$ dan $C$. Misalkan $PC$ memotong $\omega$ di $D$ dan perpanjangan $ND$ memotong $PB$ di $Q$. Tunjukkan bahwa $MQ$ sejajar dengan $AB$.
+
+    \item \textbf{OSP SMA 2017 \#3 Esai.} Diberikan segitiga $ABC$ yang ketiga garis tingginya berpotongan di titik $H$. Tentukan semua titik $X$ pada sisi $BC$ sehingga pencerminan $H$ terhadap titik $X$ terletak pada lingkaran luar segitiga $ABC$.
+
+    \item \textbf{OSP SMA 2018 \#3 Esai.} Misalkan $\Gamma_1$ dan $\Gamma_2$ lingkaran berbeda dengan panjang jari-jari sama dan berturut-turut berpusat di titik $O_1$ dan $O_2$. Lingkaran $\Gamma_1$ dan $\Gamma_2$ bersinggungan di titik $P$. Garis $\ell$ melalui $O_1$ menyinggung $\Gamma_2$ di titik $A$. Garis $\ell$ memotong $\Gamma_1$ di titik $X$ dengan $X$ di antara $A$ dan $O_1$. Misalkan $M$ titik tengah $AX$ dan $Y$ titik potong $PM$ dengan $\Gamma_2$ dengan $Y \neq P$. Buktikan bahwa $XY$ sejajar $O_1O_2$.
+
+    \item \textbf{OSP SMA 2019 \#1 Esai.} Diberikan kubus $ABCD.EFGH$ dengan panjang rusuk 4 satuan dan $P$ titik tengah sisi $EFGH$. Jika $M$ adalah titik tengah $PH$, tentukan panjang segmen garis $AM$.
+
+    \item \textbf{OSP SMA 2019 \#5 Esai.} Diberikan segitiga $ABC$, dengan $AC>BC$, dan lingkaran luarnya yang berpusat di $O$. Misalkan $M$ adalah titik pada lingkaran luar segitiga $ABC$ sehingga $CM$ adalah garis bagi $\angle ACB$. Misalkan $\Gamma$ adalah lingkaran berdiameter $CM$. Garis bagi $\angle BOC$ dan garis bagi $\angle AOC$ memotong $\Gamma$ berturut-turut di $P$ dan $Q$. Jika $K$ adalah titik tengah $CM$, buktikan bahwa $P, Q, O, K$ terletak pada satu lingkaran.
+
+    \item \textbf{OSP SMA 2020 \#1 Uraian.} Diberikan lima persegi kecil dan sebuah persegi panjang besar $ABCD$ seperti pada gambar berikut ini.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.3]
+    \def\k{0.4472136}
+    \fill[green!50] (0,\k) -- ({2*\k},0) -- ({3*\k},{2*\k}) -- (\k,{3*\k}) -- cycle;
+    \draw (0,0) rectangle ({9*\k},{4*\k});
+    \foreach \a/\b in {0/0,0/1,1/1,2/1,2/2}
+    \draw ({(2*\a+\b)*\k},{(1-\a+2*\b)*\k}) -- ({(2*\a+\b+2)*\k},{(2*\b-\a)*\k})
+    -- ({(2*\a+\b+3)*\k},{(2*\b-\a+2)*\k}) -- ({(2*\a+\b+1)*\k},{(3-\a+2*\b)*\k}) -- cycle;
+    \foreach \x/\y in {0/0,9/0,9/4,0/4,0/1,2/0,1/3,3/2,2/5,4/4,5/1,6/3,7/0,8/2,7/5}
+    \fill ({\x*\k},{\y*\k}) circle (1.2pt);
+    \node[below left] at (0,0) {$A$};
+    \node[below right] at ({9*\k},0) {$B$};
+    \node[above right] at ({9*\k},{4*\k}) {$C$};
+    \node[above left] at (0,{4*\k}) {$D$};
+    \node[left] at (0,\k) {$P$};
+    \node[below] at ({2*\k},0) {$Q$};
+    \node[above] at ({4*\k},{4*\k}) {$R$};
+    \node[below] at ({7*\k},0) {$S$};
+    \end{tikzpicture}
+    \end{center}
+
+    Dalam gambar tersebut, titik $P, Q, R, S$ terletak pada sisi persegi panjang $ABCD$. Jika diketahui bahwa luas persegi kecil adalah 1 satuan, tentukan luas persegi panjang $ABCD$.
+
+    \item \textbf{OSP SMA 2020 \#4 Uraian.} Diketahui segitiga $ABC$ tidak sama kaki dengan garis tinggi $AA_1, BB_1,$ dan $CC_1$. Misalkan $B_A$ dan $C_A$ berturut-turut titik pada $BB_1$ dan $CC_1$ sehingga $A_1B_A$ tegak lurus $BB_1$ dan $A_1C_A$ tegak lurus $CC_1$. Garis $B_AC_A$ dan $BC$ berpotongan di titik $T_A$. Definisikan dengan cara yang sama titik $T_B$ dan $T_C$. Buktikan bahwa $T_A, T_B,$ dan $T_C$ kolinear.
+
+    \item \textbf{OSP SMA 2021 \#8 Esai.} Diberikan segitiga $ABC$ dengan titik berat $G$. Titik $D$ merupakan titik tengah $AC$. Garis yang melalui $G$ dan sejajar dengan $BC$ memotong $AB$ di $E$. Buktikan bahwa $\angle AEC=\angle DGC$ jika dan hanya jika $\angle ACB=90^\circ$.
+
+    \item \textbf{OSP SMA 2022 \#4 Esai.} Diberikan segitiga $ABC$ dengan titik pusat lingkaran luar $O$. Titik $D$ merupakan refleksi titik $A$ terhadap $BC$. Misalkan $\ell$ adalah garis yang sejajar dengan $BC$ dan melalui $O$. Garis melalui $B$ sejajar $CD$ dan $\ell$ bertemu pada titik $B_1$. $CB_1$ dan $BD$ berpotongan pada titik $B_2$. Garis melalui $C$ sejajar $BD$ dan $\ell$ bertemu pada titik $C_1$. $BC_1$ dan $CD$ berpotongan pada titik $C_2$. Buktikan bahwa $A, B_2, C_2, D$ terletak pada satu lingkaran.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.75]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (-0.6840,1.8794);
+        \coordinate (B) at (-1.7321,-1);
+        \coordinate (C) at (1.7321,-1);
+        \coordinate (D) at (-0.6840,-3.8794);
+        \coordinate (B1) at (-0.8930,0);
+        \coordinate (C1) at (1.3681,0);
+        \coordinate (B2) at (-2.2897,0.5321);
+        \coordinate (C2) at (3.0176,0.5321);
+        \draw (O) circle (2);
+        \draw[dashed] (0.3640,-1) circle (3.0642);
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (B2) -- (D) -- (C2);
+        \draw (-2.9,0) -- (3.5,0) node[right] {$\ell$};
+        \draw (B) -- (B1);
+        \draw (C) -- (C1);
+        \draw (C) -- (B2);
+        \draw (B) -- (C2);
+        \foreach \p in {O,A,B,C,D,B1,C1,B2,C2} \fill (\p) circle (1.2pt);
+        \node[above] at (A) {$A$};
+        \node[below left] at (B) {$B$};
+        \node[below right] at (C) {$C$};
+        \node[below] at (D) {$D$};
+        \node[above] at (O) {$O$};
+        \node[above] at (B1) {$B_1$};
+        \node[above] at (C1) {$C_1$};
+        \node[left] at (B2) {$B_2$};
+        \node[right] at (C2) {$C_2$};
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{OSP SMA 2023 \#1 Esai.} Misalkan $ABCD$ adalah suatu persegi dengan panjang sisi 43 dan titik-titik $X$ dan $Y$ berturut-turut terletak pada sisi $AD$ dan $BC$ sehingga perbandingan luas $ABXY$ dengan luas $CDXY$ adalah $20:23$. Tentukan panjang maksimum $XY$ yang mungkin.
+
+    \begin{center}
+    \begin{tikzpicture}
+        \draw (0,4) node[above left]{$A$} -- (4,4) node[above right]{$B$} -- (4,0) node[below right]{$C$} -- (0,0) node[below left]{$D$} -- cycle;
+        \draw (0,{4-32/43}) node[left]{$X$} -- (4,{4-128/43}) node[right]{$Y$};
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{OSP SMA 2023 \#5 Esai.} Diberikan segitiga $ABC$ dan titik-titik $D$ dan $E$ terletak pada sisi $BC$. Titik $X$ dan $Y$ terletak di dalam segitiga $ABC$ sehingga berlaku
+    \[ \angle BXE + \angle BCA = \angle CYD + \angle CBA = 180^\circ \]
+    Misalkan garis $AD$ memotong garis $XE$ di titik $P$ dan garis $AE$ memotong garis $YD$ di titik $Q$. Jika diketahui bahwa $X, Y, D, E$ terletak pada satu lingkaran, buktikan bahwa garis $BP$, garis $CQ$, dan garis sumbu sisi $BC$ berpotongan pada satu titik.
+
+    \item \textbf{OSP SMA 2024 \#3 Uraian.} Pada segitiga $ABC$, titik $X, Y$, dan $Z$ masing-masing merupakan titik tengah dari $BC, CA$, dan $AB$ berturut-turut. Garis sumbu $AB$ memotong garis $XY$ dan garis $AC$ berturut-turut pada $Z_1$ dan $Z_2$. Garis sumbu $AC$ memotong garis $XZ$ dan garis $AB$ berturut-turut pada $Y_1$ dan $Y_2$. Misalkan $K$ adalah titik sehingga $KZ_1=KZ_2$ dan $KY_1=KY_2$. Buktikan bahwa $KB=KC$.
+
+    \item \textbf{OSP SMA 2025 \#3 Esai.} Pada segitiga $ABC$, misalkan $D$ titik tengah ruas garis $AB$ dan $E$ titik pada sisi $BC$. Misalkan garis yang melalui $E$ dan sejajar $AB$ memotong garis bagi $\angle ACB$ di titik $P$. Misalkan juga $I$ titik pusat lingkaran dalam $ABC$ dan $J$ pusat lingkaran singgung luar dari segitiga $ABC$ yang menyinggung sisi $CA$ (bukan perpanjangan sisi $CA$). Garis $DJ$ memotong sisi $CA$ di titik $F$.
+    \begin{enumerate}
+        \item Buktikan bahwa garis $IF$ sejajar dengan $AB$.
+        \item Buktikan bahwa garis $AP, BJ,$ dan $EF$ berpotongan di satu titik.
+    \end{enumerate}
+
+    \item \textbf{OSP SMA 2025 \#4 Esai.} Diberikan suatu segitiga pada bidang-$xy$ dengan ketiga titik sudutnya bukan merupakan titik latis dan ketiga sisinya tidak melalui titik latis. Diketahui juga bahwa segitiga tersebut memuat paling sedikit 10 titik latis di bagian dalamnya. Buktikan bahwa terdapat 4 titik latis di bagian dalam segitiga tersebut yang terletak pada satu garis.
+    Catatan: Pada bidang-$xy$, titik latis adalah titik berbentuk $(a, b)$ dengan $a$ dan $b$ bilangan bulat.
+
+    \item \textbf{OSP SMA 2026 \#1 Esai.} Misalkan $ABC$ adalah segitiga lancip. Titik $D$ terletak pada garis $BC$ sehingga $AD$ tegak lurus $BC$. Misalkan titik $P$ dan $Q$ berturut-turut merupakan hasil refleksi titik $D$ terhadap garis $AB$ dan garis $AC$. Garis $AP$ dan garis $AQ$ memotong lingkaran luar $ABC$ berturut-turut di titik $R$ dan $S$ dengan $R\ne A$ dan $S\ne A$. Tunjukkan bahwa $AR=AS$.
+\end{enumerate}
+
+\section{Kombinatorika}
+\begin{enumerate}
+    \item \textbf{OSP SMA 2016 \#3 Esai.} Untuk bilangan asli $k$, kita katakan persegi panjang berukuran $1 \times k$ atau $k \times 1$ sebagai pita. Suatu persegi panjang berukuran $2016 \times n$ dipotong menjadi pita-pita yang semua ukurannya berbeda. Tentukan bilangan asli $n \le 2016$ terbesar sehingga kita bisa melakukan hal tersebut.
+    Catatan: Pita $1 \times k$ dan $k \times 1$ dianggap berukuran sama.
+
+    \item \textbf{OSP SMA 2016 \#5 Esai.} Diberikan tripel bilangan asli berbeda $(x_0, y_0, z_0)$ yang memenuhi $x_0+y_0+z_0=2016$. Setiap jam ke-$i$, dengan $i \ge 1$, dibentuk tripel baru
+    \[ (x_i, y_i, z_i) = (y_{i-1}+z_{i-1}-x_{i-1}, z_{i-1}+x_{i-1}-y_{i-1}, x_{i-1}+y_{i-1}-z_{i-1}). \]
+    Tentukan bilangan asli $n$ terkecil sehingga pada jam ke-$n$ pasti ditemukan minimal satu di antara $x_n, y_n$, atau $z_n$ merupakan bilangan negatif.
+
+    \item \textbf{OSP SMA 2017 \#1 Esai.} Untuk setiap persegi satuan pada papan berukuran $5 \times 9$ dituliskan angka 1 atau 0. Kemudian dihitung jumlah semua bilangan pada setiap kolom dan juga pada setiap barisnya sehingga diperoleh 14 bilangan. Misalkan $H$ adalah himpunan yang berisi bilangan-bilangan tersebut. Tentukan maksimum dari banyak anggota $H$!
+
+    \item \textbf{OSP SMA 2017 \#5 Esai.} Pada suatu papan catur berukuran $2017 \times n$, Ani dan Banu melakukan permainan. Pemain pertama memilih suatu persegi dan kemudian mewarnainya dengan warna merah. Pemain berikutnya memilih suatu persegi dari daerah yang belum diberi warna merah dan kemudian mewarnainya dengan warna merah. Persegi yang dipilih boleh sebarang ukuran namun harus tepat menutup sejumlah persegi satuan pada papan catur. Kemudian kedua pemain bergantian melakukan hal tersebut. Seorang pemain dikatakan menang, jika pemain berikutnya tidak bisa lagi melanjutkan permainan. Jika Ani mendapat giliran pertama, tentukan semua nilai $n \ge 2017$ sehingga Ani mempunyai strategi untuk memenangkan permainan.
+
+    \item \textbf{OSP SMA 2018 \#1 Esai.} Sejumlah $n$ siswa duduk mengelilingi suatu meja bundar. Diketahui siswa laki-laki sama banyak dengan siswa perempuan. Jika banyaknya pasangan 2 orang yang duduk berdampingan dihitung, ternyata perbandingan antara pasangan bersebelahan yang berjenis kelamin sama dan pasangan bersebelahan yang berjenis kelamin berbeda adalah 3:2. Tentukan minimal $n$ yang mungkin.
+
+    \item \textbf{OSP SMA 2018 \#5 Esai.} Pada papan catur berukuran $200 \times 200$ persegi satuan diletakkan kelereng merah atau biru sehingga setiap persegi satuan memiliki paling banyak 1 buah kelereng. Dua kelereng dikatakan segaris jika mereka terletak pada baris atau kolom yang sama. Diketahui untuk setiap kelereng merah ada tepat 5 kelereng biru yang segaris dan untuk setiap kelereng biru ada tepat 5 kelereng merah yang segaris. Tentukan maksimum banyaknya kelereng yang mungkin pada papan catur tersebut.
+
+    \item \textbf{OSP SMA 2019 \#3 Esai.} Suatu papan catur berukuran $m \times n$ masing-masing kotaknya diwarnai hitam atau putih sedemikian sehingga:
+    \begin{enumerate}
+        \item Pada setiap baris banyaknya kotak hitam dan kotak putih sama banyak.
+        \item Jika suatu baris berpotongan dengan suatu kolom di suatu kotak hitam, maka baris dan kolom tersebut mengandung kotak hitam yang sama banyak.
+        \item Jika suatu baris berpotongan dengan suatu kolom di suatu kotak putih, maka baris dan kolom tersebut mengandung kotak putih yang sama banyak.
+    \end{enumerate}
+    Tentukan semua nilai $m$ dan $n$ yang mungkin agar pewarnaan dengan sifat di atas dapat dilakukan.
+
+    \item \textbf{OSP SMA 2020 \#5 Uraian.} Di suatu kota, $n$ anak mengikuti kompetisi matematika dengan nilai total berupa bilangan bulat non-negatif. Misalkan $k<n$ bilangan bulat positif. Untuk setiap anak $s$, ia mendapatkan:
+    \begin{enumerate}
+        \item $k$ buah permen untuk setiap poin nilai yang diperolehnya, dan
+        \item untuk setiap anak lain $t$ yang nilainya lebih tinggi dari $s$, maka $s$ mendapatkan 1 buah permen untuk setiap poin selisih nilai $t$ dan $s$.
+    \end{enumerate}
+    Setelah semua permen dibagikan, ternyata tidak ada anak yang memperoleh permen lebih sedikit dari Badu, dan ada $i$ anak yang memperoleh nilai lebih tinggi dari Badu. Tentukan semua nilai $i$ yang mungkin.
+
+    \item \textbf{OSP SMA 2021 \#6 Esai.} Suta menuliskan 2021 bilangan asli pertama di papan tulis, sehingga setiap bilangan ditulis tepat sekali. Ia kemudian melingkari beberapa bilangan di antaranya, kemudian menjumlahkan seluruh bilangan yang ia lingkari dan mendapatkan nilai $K$. Kemudian, Suta juga menjumlahkan seluruh bilangan yang tidak ia lingkari dan mendapatkan nilai $L$. Tunjukkan Suta dapat memilih bilangan yang ia lingkari di awal, sehingga $K-L=2021$.
+
+    \item \textbf{OSP SMA 2021 \#10 Esai.} Lima buah petak dari papan catur berukuran $9\times 9$ dibuang seperti terlihat pada gambar. Seluruh papan catur tersebut akan ditutupi oleh kartu-kartu domino sehingga setiap domino menutupi dua petak papan, dan setiap petak tertutup oleh tepat satu domino. Dapatkah hal tersebut dilakukan sehingga setiap garis vertikal dan horizontal bagian dalam (yang bukan garis merah) sedikitnya memotong dua kartu domino?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.5]
+        \begin{scope}
+            \clip (0,0) -- (7,0) -- (7,1) -- (8,1) -- (8,2) -- (9,2) -- (9,9) -- (5,9) -- (5,8) -- (4,8)
+                -- (4,9) -- (0,9) -- (0,5) -- (1,5) -- (1,4) -- (0,4) -- cycle;
+            \draw[thick] (0,0) grid (9,9);
+        \end{scope}
+        \draw[thick] (7,0) -- (7,1) -- (8,1) -- (8,2) -- (9,2);
+        \draw[thick] (4,9) -- (4,8) -- (5,8) -- (5,9);
+        \draw[thick] (0,5) -- (1,5) -- (1,4) -- (0,4);
+        \draw[thick, red] (0,4) -- (0,0) -- (7,0);
+        \draw[thick, red] (9,2) -- (9,9) -- (5,9);
+        \draw[thick, red] (4,9) -- (0,9) -- (0,5);
+    \end{tikzpicture}
+    \end{center}
+
+    \item \textbf{OSP SMA 2022 \#1 Esai.} Misalkan $A$ dan $B$ himpunan dengan sifat bahwa terdapat tepat 144 himpunan yang merupakan himpunan bagian dari $A$ atau $B$. Tentukan banyaknya anggota $A \cup B$.
+
+    \item \textbf{OSP SMA 2022 \#5 Esai.} Pada papan tulis mula-mula terdapat 22 angka $1, 2, 3, \dots, 21, 22$. Satu langkah adalah prosedur memilih dua angka $a, b$ pada papan dengan $b \ge a+2$, kemudian menghapus $a$ dan $b$ dan menggantikannya dengan $a+1$ dan $b-1$. Tentukan banyaknya langkah maksimum yang mungkin dapat dilakukan.
+
+    \item \textbf{OSP SMA 2023 \#3 Esai.} Tentukan bilangan bulat terbesar $B$ sehingga untuk setiap 9 bilangan asli berbeda yang hasil penjumlahannya 2023, pasti terdapat 4 diantaranya yang hasil penjumlahannya minimal $B$.
+
+    \item \textbf{OSP SMA 2024 \#2 Uraian.} Diberikan sebuah papan $n\times n$ yang terbagi menjadi petak-petak berukuran $1\times 1$ yang kesemuanya berwarna putih. Aqua memilih beberapa buah petak dari papan ini dan mewarnainya dengan warna hitam. Ruby kemudian meletakkan tepat satu buah domino berukuran $1\times 2$ di papan, sehingga domino tersebut menutupi tepat dua buah petak di papan. Ruby dapat memutar domino tersebut menjadi domino $2\times 1$.
+
+    Setelah Aqua mewarnai, ternyata ada tepat 2024 cara bagi Ruby untuk meletakkan sebuah domino di papan sehingga domino tersebut menutupi tepat 1 petak hitam dan 1 petak putih. Tentukan nilai $n$ terkecil yang mungkin agar Aqua dan Ruby dapat melakukan hal ini.
+
+    \item \textbf{OSP SMA 2026 \#3 Esai.} Misalkan $A_{1},A_{2},\dots,A_{10}$ merupakan himpunan-himpunan bagian dari suatu himpunan $X$. Diketahui bahwa
+    \[ A_{i}\cup A_{j}\cup A_{k}=X \quad \text{untuk semua } 1\le i<j<k\le10 \]
+    dan
+    \[ A_{i}\cup A_{j}\ne X \quad \text{untuk semua } 1\le i<j\le10 \]
+    Buktikan bahwa himpunan $X$ memuat sedikitnya 45 anggota.
+\end{enumerate}
+\end{document}
