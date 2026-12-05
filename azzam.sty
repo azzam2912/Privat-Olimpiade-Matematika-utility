@@ -1,5 +1,5 @@
 % azzam.sty
-% A personal LaTeX package for typesetting olympiad articles.
+% A personal LaTeX package for typesetting olympiad articles and handouts.
 %
 % %%%%%%%%%%%%%%%%%%%%%%
 % %%   azzam.sty      %%
@@ -40,6 +40,44 @@
 % FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 % ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 % DEALINGS IN THE SOFTWARE.
+%
+% ======================================================================
+%  The HANDOUT format (full and print versions)
+% ======================================================================
+%  Everything else in azzam.sty works exactly as before. Two options are new:
+%
+%    handout   the formula/theorem-first handout format of handout_material.md
+%              (Barycentric / Projective / Cyclotomic handouts): Palatino text,
+%              navy sans headings, coloured boxes F/E/Problem/solutions, links.
+%    print     PRINT version: black ink only and fewer pages, same content.
+%              With handout: grayscale (figures too), white boxes with a thin
+%              black left rule, margins 1.5-1.7cm, chapters do not start a new
+%              page, compact title block. Text stays 11pt.
+%              Without handout: only grayscale + black links (azzam articles).
+%
+%  Use with the report class (11pt, a4paper, oneside), e.g.
+%
+%    \documentclass[11pt,a4paper,oneside]{report}
+%    \usepackage[handout]{azzam}          % full (screen) version
+%    %\usepackage[handout,print]{azzam}   % print version: change ONE line
+%    \renewcommand{\HandoutTitle}{Barycentric Coordinates}  % running header
+%    \renewcommand{\RP}{F}                    % F = formula sheet, T = theorem sheet
+%
+%  Environments / macros provided by the handout option:
+%    defbox, warnbox, tipbox, remarkbox             boxes
+%    formula{Name\TagN}{key}[pKey]                   F1, F2, ... (T1 ... if \RP=T)
+%    exer{key}   esol{key}                           E<n> proves F<n>, and its solution
+%    problem{pKey}{Title \src{...}}   psol{pKey}     problems and their solutions
+%    practice{Source}                                unsolved practice problem Q<n>
+%    \Fr{key} \Pb{pKey} \Ps{pKey}                    clickable references
+%    \step{Title.}  \src{..}  \fig[caption]{name}   proof steps, source tags, figures
+%    \TagN \TagH \TagZ                               pills inside a formula name
+%    \handouttitlepage{title}{subtitle}{figure code}{defining formula}{sources line}
+%    (an old-style \begin{titlepage}...\end{titlepage} also works; under print it
+%     becomes a compact block on page 1)
+%  With the handout option the azzam theorem `problem`/`problem*` is NOT declared
+%  (the handout's own problem environment replaces it); all other theorems stay.
+% ======================================================================
 
 \ProvidesPackage{azzam}
 %%fakesection Argument processing
@@ -57,6 +95,10 @@
 \newif\ifazzampatchasy\azzampatchasyfalse
 \newif\ifazzamhints\azzamhintsfalse
 \newif\ifazzamasy\azzamasytrue
+\newif\ifazzamhandout\azzamhandoutfalse
+\newif\ifazzamprint\azzamprintfalse
+% used by the handout tag pills; declared here so that skipping the handout block stays balanced
+\newif\ifinfhead
 
 % Receive Arguments
 \DeclareOption{wota}{\azzamsecthmtrue\azzammdthmtrue\azzamcolorsectrue}
@@ -83,6 +125,9 @@
 \DeclareOption{patchasy}{\azzampatchasytrue}
 \DeclareOption{noasy}{\azzamasyfalse}
 \DeclareOption{hints}{\azzamhintstrue}
+\DeclareOption{handout}{\azzamhandouttrue}
+\DeclareOption{print}{\azzamprinttrue}
+\DeclareOption{handoutprint}{\azzamhandouttrue\azzamprinttrue}
 
 
 
@@ -94,6 +139,20 @@
 
 % If no setup, turn off theorems
 \ifazzamsetup\else\azzamthmfalse\fi
+
+% The handout format brings its own page layout, headers and headings,
+% and needs the package loading below.
+\ifazzamhandout
+	\azzamfancyfalse
+	\azzamcolorsecfalse
+	\azzamsetuptrue
+	\azzampkgtrue
+\fi
+
+% Print version: every colour (text, boxes, TikZ figures) becomes gray -> black ink only
+\ifazzamprint
+	\PassOptionsToPackage{gray}{xcolor}
+\fi
 
 %%fakesection Some macros
 \ifazzampkg
@@ -256,6 +315,10 @@
 			citecolor=ForestGreen,
 			pdfpagemode=FullScreen
 		}
+		% print: links stay clickable but are printed as plain black text
+		\ifazzamprint
+			\hypersetup{colorlinks=false,pdfborder={0 0 0}}
+		\fi
 	\fi
 
 	%%fakesection New Theorem Styles
@@ -405,8 +468,11 @@
 			\declaretheorem[name=Fact,sibling=theorem]{fact}
 			\declaretheorem[name=Fact,numbered=no]{fact*}
 		\fi
-		\declaretheorem[name=Problem,sibling=theorem]{problem}
-		\declaretheorem[name=Problem,numbered=no]{problem*}
+		% (handout option: its own `problem` environment is defined further below)
+		\ifazzamhandout\else
+			\declaretheorem[name=Problem,sibling=theorem]{problem}
+			\declaretheorem[name=Problem,numbered=no]{problem*}
+		\fi
 		\declaretheorem[name=Question,sibling=theorem]{ques}
 		\declaretheorem[name=Question,numbered=no]{ques*}
 
@@ -466,7 +532,11 @@
 	
 	%%fakesection Page Layout
     %%space
-	\renewcommand{\baselinestretch}{1.5}
+	\ifazzamhandout
+		\renewcommand{\baselinestretch}{1.0}
+	\else
+		\renewcommand{\baselinestretch}{1.5}
+	\fi
 	\setlength{\parindent}{0pt}
 	
 	% Vertical breathing room between the body text and the header/footer.
@@ -576,3 +646,279 @@
 	\fi
 %%fakesection END MAIN SETUP
 \fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%fakesection BEGIN HANDOUT FORMAT  (option: handout, plus print)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Without the handout option the file ends here. (\endinput instead of a big
+% \if...\fi, so that \if@openright below is never skipped inside a KOMA class.)
+\ifazzamhandout\else\expandafter\endinput\fi
+
+	\@ifundefined{KOMAClassName}{}{%
+		\PackageWarning{azzam}{The handout option is made for the report class, not a KOMA class}}
+
+	%%fakesection Handout: packages and fonts
+	\usepackage[T1]{fontenc}
+	\usepackage{mathpazo}
+	\usepackage[scaled=0.92]{helvet}
+	\usepackage{booktabs,array,tabularx,longtable}
+	\usepackage{etoolbox}
+	\usepackage{xparse}
+	\usepackage{titlesec}
+	\usepackage{fancyhdr}
+	\usepackage{geometry}
+	\usetikzlibrary{calc}
+
+	%%fakesection Handout: settings you change per document (after \usepackage)
+	\providecommand{\HandoutTitle}{Handout}  % running header (left)
+	\providecommand{\RP}{F}                  % result prefix: F (formula sheet) or T (theorem sheet)
+
+	%%fakesection Handout: page layout
+	\ifazzamprint
+		\geometry{top=1.5cm,bottom=1.6cm,left=1.7cm,right=1.7cm,
+			headheight=14pt,headsep=8pt,footskip=20pt}
+	\else
+		\geometry{margin=2.2cm,headheight=15pt}
+	\fi
+
+	%%fakesection Handout: colours (print: all black)
+	\ifazzamprint
+		\definecolor{navy}{gray}{0}
+		\definecolor{linkc}{gray}{0}
+		\definecolor{defc}{gray}{0}
+		\definecolor{fmlc}{gray}{0}
+		\definecolor{exc}{gray}{0}
+		\definecolor{probc}{gray}{0}
+		\definecolor{solc}{gray}{0.3}
+		\definecolor{warnc}{gray}{0}
+		\definecolor{tipc}{gray}{0}
+	\else
+		\definecolor{navy}{HTML}{1F3A6B}
+		\definecolor{linkc}{HTML}{1F4E9C}
+		\definecolor{defc}{HTML}{0F766E}
+		\definecolor{fmlc}{HTML}{1F4E9C}
+		\definecolor{exc}{HTML}{2E7D32}
+		\definecolor{probc}{HTML}{B45309}
+		\definecolor{solc}{HTML}{555555}
+		\definecolor{warnc}{HTML}{B91C1C}
+		\definecolor{tipc}{HTML}{6D28D9}
+	\fi
+	\ifazzamhref
+		\ifazzamprint
+			\hypersetup{colorlinks=false,pdfborder={0 0 0},pdfpagemode=UseOutlines}
+		\else
+			\hypersetup{colorlinks=true,linkcolor=linkc,urlcolor=linkc,citecolor=linkc,
+				filecolor=linkc,pdfpagemode=UseOutlines}
+		\fi
+	\fi
+
+	%%fakesection Handout: headings
+	\ifazzamprint
+		\titleformat{\chapter}[hang]
+			{\normalfont\sffamily\bfseries\LARGE}
+			{CHAPTER \thechapter}{0.8em}{}
+			[\vspace{1pt}{\titlerule[0.6pt]}]
+		\titlespacing*{\chapter}{0pt}{14pt}{8pt}
+		\titleformat{\section}{\normalfont\sffamily\large\bfseries}{\thesection}{0.7em}{}
+		\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+		\titleformat{\subsection}{\normalfont\sffamily\normalsize\bfseries}{\thesubsection}{0.6em}{}
+		% chapters continue on the same page (saves paper)
+		\@ifundefined{chapter}{}{%
+			\patchcmd{\chapter}{\if@openright\cleardoublepage\else\clearpage\fi}{\par\addvspace{6pt}}{}%
+				{\PackageWarning{azzam}{chapter page-break patch failed}}%
+			\patchcmd{\chapter}{\thispagestyle{plain}}{}{}%
+				{\PackageWarning{azzam}{chapter page-style patch failed}}}
+	\else
+		\titleformat{\chapter}[display]
+			{\normalfont\sffamily\bfseries\color{navy}}
+			{\large CHAPTER \thechapter}{4pt}{\huge}
+			[\vspace{2pt}{\color{navy}\titlerule[1.2pt]}]
+		\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+		\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+		\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy!85!black}}{\thesubsection}{0.6em}{}
+	\fi
+	\setcounter{secnumdepth}{2}
+	\setcounter{tocdepth}{1}
+
+	%%fakesection Handout: header and footer
+	\pagestyle{fancy}
+	\fancyhf{}
+	\fancyhead[L]{\small\sffamily\color{navy}\HandoutTitle}
+	\fancyhead[R]{\small\sffamily\color{navy}\leftmark}
+	\fancyfoot[C]{\small\sffamily\thepage}
+	\ifazzamprint
+		\renewcommand{\headrulewidth}{0.3pt}
+	\else
+		\renewcommand{\headrulewidth}{0.4pt}
+	\fi
+	\renewcommand{\footrulewidth}{0pt}
+	\@ifundefined{chapter}{}{\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}}
+	\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+	%%fakesection Handout: paragraphs and lists
+	\setlength{\parindent}{0pt}
+	\ifazzamprint
+		\setlength{\parskip}{3pt plus 1pt}
+		\setlength{\emergencystretch}{1.5em}
+	\else
+		\setlength{\parskip}{4pt plus 1pt}
+	\fi
+	\setlist{itemsep=2pt,topsep=3pt}
+
+	%%fakesection Handout: maths shortcuts
+	\providecommand{\vv}[1]{\vec{#1}}
+	\providecommand{\dvec}[1]{\overrightarrow{#1}}
+	\providecommand{\Area}[1]{[#1]}
+	\providecommand{\cyc}{\sum_{\mathrm{cyc}}}
+	\@ifundefined{Pow}{\DeclareMathOperator{\Pow}{Pow}}{}
+	\providecommand{\persp}[1]{\overset{#1}{\barwedge}}
+	\providecommand{\pto}[1]{\xrightarrow{\;#1\;}}
+	\providecommand{\cratio}{R}
+
+	%%fakesection Handout: tag pills used inside formula names
+	% hprint is empty on screen; under print it forces white boxes with black frames
+	\ifazzamprint
+		\tcbset{hprint/.style={colback=white,colframe=black},
+			hpill/.style={boxrule=0.3pt}}
+	\else
+		\tcbset{hprint/.style={},hpill/.style={boxrule=0.4pt}}
+	\fi
+	\newcommand{\TagN}{\ifinfhead\enspace\needN\fi}
+	\newcommand{\TagH}{\ifinfhead\enspace\homOK\fi}
+	\newcommand{\TagZ}{\ifinfhead\enspace\sumzero\fi}
+	\newcommand{\nz}{\textsf{N}}   % "needs normalized" tag
+	\newcommand{\hz}{\textsf{H}}   % "homogeneous ok" tag
+	\newcommand{\needN}{\tcbox[on line,colback=warnc!10,colframe=warnc,hpill,arc=2pt,hprint,
+		left=2pt,right=2pt,top=0pt,bottom=0pt,fontupper=\scriptsize\sffamily\bfseries\color{warnc}]{normalized only}}
+	\newcommand{\homOK}{\tcbox[on line,colback=exc!10,colframe=exc,hpill,arc=2pt,hprint,
+		left=2pt,right=2pt,top=0pt,bottom=0pt,fontupper=\scriptsize\sffamily\bfseries\color{exc}]{(x:y:z) OK}}
+	\newcommand{\sumzero}{\tcbox[on line,colback=tipc!10,colframe=tipc,hpill,arc=2pt,hprint,
+		left=2pt,right=2pt,top=0pt,bottom=0pt,fontupper=\scriptsize\sffamily\bfseries\color{tipc}]{sum-zero vectors}}
+
+	%%fakesection Handout: TikZ styles and \fig
+	\tikzset{
+		geo/.style={line cap=round,line join=round,font=\small},
+		tri/.style={line width=1.1pt},
+		aux/.style={densely dashed,color=black!70},
+		dpt/.style={circle,fill=black,inner sep=0pt,minimum size=3.6pt},
+		hpt/.style={circle,draw=black,fill=white,inner sep=0pt,minimum size=4pt,line width=0.6pt},
+		lbl/.style={inner sep=1pt,font=\small},
+	}
+	\providecommand{\azzamfigdir}{../fig/}
+	\newcommand{\fig}[2][]{\begin{center}\input{\azzamfigdir#2.tex}\ifstrempty{#1}{}{\par\smallskip{\small\itshape #1}}\end{center}}
+
+	%%fakesection Handout: boxes
+	\ifazzamprint
+		\tcbset{
+			basebox/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=0.8pt,
+				left=6pt,right=0pt,top=2pt,bottom=2pt,before skip=5pt,after skip=5pt},
+		}
+	\else
+		\tcbset{
+			basebox/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=2.6pt,
+				left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=7pt,after skip=7pt},
+		}
+	\fi
+	\newtcolorbox{defbox}[1][]{basebox,colback=defc!5,colframe=defc,hprint,
+		title={\sffamily\bfseries Definition\ifstrempty{#1}{}{ (#1)}},
+		attach title to upper={\par\smallskip},coltitle=defc,fonttitle=\sffamily\bfseries}
+	\newtcolorbox{warnbox}[1][Warning]{basebox,colback=warnc!5,colframe=warnc,hprint,
+		title={\sffamily\bfseries #1},attach title to upper={\quad},coltitle=warnc}
+	\newtcolorbox{tipbox}[1][Tip]{basebox,colback=tipc!5,colframe=tipc,hprint,
+		title={\sffamily\bfseries #1},attach title to upper={\quad},coltitle=tipc}
+	\newtcolorbox{remarkbox}[1][Remark]{basebox,colback=black!3,colframe=black!45,hprint,
+		title={\sffamily\bfseries #1},attach title to upper={\quad},coltitle=black!70}
+
+	% ---- Formulas F1, F2, ...  (each has a proof: Exercise or Problem) ----
+	\newcounter{fml}
+	% \begin{formula}{Name}{key}[problem-key]   (empty optional => proof is Exercise E<n>)
+	\NewDocumentEnvironment{formula}{m m o}{%
+		\refstepcounter{fml}\label{F:#2}%
+		\csgdef{fname@#2}{#1}%
+		\begin{tcolorbox}[basebox,colback=fmlc!4,colframe=fmlc,hprint,breakable=false]%
+		{\sffamily\bfseries\color{fmlc}\RP\thefml\enspace\infheadtrue #1\infheadfalse}\hfill
+		{\scriptsize\sffamily\IfNoValueTF{#3}%
+			{\hyperref[E:#2]{proof $\to$ E\thefml\ (p.\,\pageref*{E:#2})}}%
+			{\hyperref[P:#3]{proof $\to$ Problem \ref*{P:#3} (p.\,\pageref*{P:#3})}}}%
+		\par\smallskip}
+		{\end{tcolorbox}}
+
+	% ---- Exercises: E<n> proves formula F<n> ----
+	\NewDocumentEnvironment{exer}{m}{%
+		\par\medskip\phantomsection\label{E:#1}%
+		\begin{tcolorbox}[basebox,colback=exc!4,colframe=exc,hprint]%
+		{\sffamily\bfseries\color{exc}E\ref*{F:#1}\enspace Prove \hyperref[F:#1]{\RP\ref*{F:#1}}
+			(\csuse{fname@#1})}\hfill{\scriptsize\sffamily\hyperref[ES:#1]{solution $\to$ p.\,\pageref*{ES:#1}}}\par\smallskip}
+		{\end{tcolorbox}}
+	\NewDocumentEnvironment{esol}{m}{%
+		\par\bigskip\phantomsection\label{ES:#1}%
+		{\sffamily\bfseries\large\color{exc}Solution to E\ref*{F:#1}}\enspace
+		{\sffamily\color{solc}(\csuse{fname@#1})}\hfill
+		{\scriptsize\sffamily\hyperref[E:#1]{back to exercise}\ $\cdot$\ \hyperref[F:#1]{back to \RP\ref*{F:#1}}}\par
+		{\color{exc}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+		{\par\hfill$\blacksquare$\par}
+
+	% ---- Problems P1, P2, ... ----
+	\newcounter{prob}
+	% \begin{problem}{key}{Title / source}
+	\NewDocumentEnvironment{problem}{m m}{%
+		\par\medskip\refstepcounter{prob}\label{P:#1}\csgdef{pname@#1}{#2}%
+		\begin{tcolorbox}[basebox,colback=probc!5,colframe=probc,hprint,breakable=false]%
+		{\sffamily\bfseries\color{probc}Problem \theprob}\enspace{\sffamily\bfseries #2}\hfill
+		{\scriptsize\sffamily\hyperref[PS:#1]{solution $\to$ p.\,\pageref*{PS:#1}}}\par\smallskip}
+		{\end{tcolorbox}}
+	\NewDocumentEnvironment{psol}{m}{%
+		\par\bigskip\phantomsection\label{PS:#1}%
+		{\sffamily\bfseries\large\color{probc}Solution to Problem \ref*{P:#1}}\enspace
+		{\sffamily\color{solc}(\csuse{pname@#1})}\hfill
+		{\scriptsize\sffamily\hyperref[P:#1]{back to problem}}\par
+		{\color{probc}\rule{\linewidth}{0.5pt}}\par\nopagebreak}
+		{\par\hfill$\blacksquare$\par}
+
+	% ---- unsolved practice problems ----
+	\newcounter{prac}
+	\NewDocumentEnvironment{practice}{m}{%
+		\par\smallskip\refstepcounter{prac}%
+		\noindent{\sffamily\bfseries\color{probc}Q\theprac}\enspace{\sffamily\bfseries #1}\enspace}
+		{\par}
+
+	\newcommand{\src}[1]{{\footnotesize\color{solc}[#1]}}
+	\newcommand{\Fr}[1]{\hyperref[F:#1]{\RP\ref*{F:#1}}}
+	\newcommand{\Pb}[1]{\hyperref[P:#1]{Problem~\ref*{P:#1}}}
+	\newcommand{\Ps}[1]{\hyperref[P:#1]{P\ref*{P:#1}}}
+	\newcommand{\step}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{navy}#1}\enspace}
+
+	%%fakesection Handout: title page
+	% \handouttitlepage{title}{subtitle}{figure code}{defining formula}{sources line}
+	\newcommand{\handouttitlepage}[5]{%
+		\ifazzamprint
+			\begin{center}\thispagestyle{plain}
+			{\sffamily\bfseries\fontsize{26}{30}\selectfont #1\par}\vspace{0.25cm}
+			{\sffamily\large #2\par}\vspace{0.25cm}
+			{\tikzset{every picture/.append style={scale=0.55}}#3\par}\vspace{0.25cm}
+			{\large #4\par}\vspace{0.2cm}
+			{\small #5\par}
+			\end{center}
+		\else
+			\begin{titlepage}\centering
+			\vspace*{3cm}
+			{\sffamily\bfseries\color{navy}\fontsize{34}{40}\selectfont #1\par}\vspace{0.6cm}
+			{\sffamily\Large\color{navy!80!black} #2\par}\vspace{1.2cm}
+			#3\par\vspace{1cm}
+			{\large #4\par}\vfill
+			{\small #5\par}
+			\end{titlepage}
+		\fi}
+	% Print: an old-style \begin{titlepage} ... \end{titlepage} becomes a compact
+	% block on page 1 (vertical gaps shrunk, title figure scaled 0.55, same text).
+	\ifazzamprint
+		\NewCommandCopy{\azzamoldvspace}{\vspace}
+		\renewenvironment{titlepage}{%
+			\begin{center}\thispagestyle{plain}%
+			\renewcommand{\vfill}{\par\vspace{0.2cm}}%
+			\RenewDocumentCommand{\vspace}{s m}{\azzamoldvspace{0.25cm}}%
+			\tikzset{every picture/.append style={scale=0.55}}%
+		}{\end{center}}
+	\fi
+%%fakesection END HANDOUT FORMAT
+\endinput
