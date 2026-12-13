@@ -1,0 +1,452 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,intersections,angles,quotes,patterns}
+
+\begin{document}
+
+\title{Latihan Soal Medium OSK-OSP Aljabar}
+\maketitle
+
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+
+\newpage
+
+\section{Isian Singkat}
+\subsection{A2. Logaritma}
+\begin{enumerate}[resume]
+    % Jawaban: C (amc12 2023 A problem 19)
+    \item (AMC 12A 2023 No. 19) Berapakah hasil kali dari semua solusi dari persamaan \[\log_{7x}2023 \cdot \log_{289x} 2023 = \log_{2023x} 2023?\]
+
+    $\textbf{(A) }(\log_{2023}7 \cdot \log_{2023}289)^2 \qquad\textbf{(B) }\log_{2023}7 \cdot \log_{2023}289\qquad\textbf{(C) } 1
+    \\
+    \\
+    \textbf{(D) }\log_{7}2023 \cdot \log_{289}2023\qquad\textbf{(E) }(\log_{7}2023 \cdot \log_{289}2023)^2$
+
+    % Jawaban: D (amc12 2021 B problem 21)
+    \item (AMC 12B 2021 No. 21) Misalkan $S$ adalah jumlah dari semua bilangan real positif $x$ yang memenuhi\[x^{2^{\sqrt2}}=\sqrt2^{2^x}.\]Manakah dari pernyataan-pernyataan berikut yang benar?
+
+    $\textbf{(A) }S<\sqrt2 \qquad \textbf{(B) }S=\sqrt2 \qquad \textbf{(C) }\sqrt2<S<2\qquad \textbf{(D) }2\le S<6 \qquad \textbf{(E) }S\ge 6$
+
+    % Jawaban: 441 (aime 2026 I problem 6)
+    \item (AIME I 2026 No. 6) Hasil kali semua bilangan real positif $x$ yang memenuhi persamaan
+    \[\sqrt[20]{x^{\log_{2026}x}}=26x\]
+    adalah bilangan bulat $P$. Tentukan banyaknya pembagi asli dari $P$.
+\end{enumerate}
+
+\subsection{A3. Manipulasi Aljabar dan Identitas}
+\begin{enumerate}[resume]
+    % Jawaban: 601 (aime 2024 II problem 11)
+    \item (AIME II 2024 No. 11) Tentukan banyaknya tripel bilangan cacah $(a, b, c)$ yang memenuhi $a + b + c = 300$ dan
+    \[a^2 b + a^2 c + b^2 a + b^2 c + c^2 a + c^2 b = 6,000,000.\]
+\end{enumerate}
+
+\subsection{A4. Persamaan, Pertidaksamaan, dan Sistem Persamaan}
+\begin{enumerate}[resume]
+    % Jawaban: 145 (aime 2021 II problem 7)
+    \item (AIME II 2021 No. 7) Misalkan $a, b, c,$ dan $d$ bilangan real yang memenuhi sistem persamaan
+    \begin{align*}
+    a + b &= -3, \\
+    ab + bc + ca &= -4, \\
+    abc + bcd + cda + dab &= 14, \\
+    abcd &= 30.
+    \end{align*}
+    Terdapat bilangan asli $m$ dan $n$ yang relatif prima sedemikian sehingga
+    \[a^2 + b^2 + c^2 + d^2 = \frac{m}{n}. \]
+    Tentukan $m + n$.
+\end{enumerate}
+
+\subsection{A5. Persamaan dan Fungsi Kuadrat}
+\begin{enumerate}[resume]
+    % Jawaban: A (amc12 2021 Fall A problem 23)
+    \item (AMC 12A Fall 2021 No. 23) Sebuah polinomial kuadrat dengan koefisien real dan koefisien utama $1$ disebut $\emph{tidak hormat}$ jika persamaan $p(p(x))=0$ dipenuhi oleh tepat tiga bilangan real. Di antara semua polinomial kuadrat tidak hormat, ada tepat satu polinomial semacam itu $\tilde{p}(x)$ yang jumlah akar-akarnya dimaksimalkan. Berapakah $\tilde{p}(1)$?
+
+    $\textbf{(A) } \frac{5}{16} \qquad\textbf{(B) } \frac{1}{2} \qquad\textbf{(C) } \frac{5}{8} \qquad\textbf{(D) } 1 \qquad\textbf{(E) } \frac{9}{8}$
+
+    % Jawaban: 510 (aime 2020 I problem 11)
+    \item (AIME I 2020 No. 11) Untuk bilangan bulat $a,b,c$ dan $d,$ misalkan $f(x)=x^2+ax+b$ dan $g(x)=x^2+cx+d.$ Tentukan banyaknya tripel terurut $(a,b,c)$ dari bilangan bulat dengan nilai mutlak tidak melebihi $10$ sehingga terdapat bilangan bulat $d$ dengan $g(f(2))=g(f(4))=0.$
+\end{enumerate}
+
+\subsection{A6. Polinomial}
+\begin{enumerate}[resume]
+    % Jawaban: E (amc12 2022 B problem 20)
+    \item (AMC 12B 2022 No. 20) Misalkan $P(x)$ adalah sebuah polinomial dengan koefisien rasional sehingga ketika $P(x)$ dibagi dengan polinomial $x^2 + x + 1$, sisanya adalah $x + 2$, dan ketika $P(x)$ dibagi dengan polinomial $x^2 + 1$, sisanya adalah $2x + 1$. Ada tepat satu polinomial berderajat terkecil dengan kedua sifat ini. Berapakah jumlah kuadrat dari koefisien-koefisien polinomial tersebut?
+
+    $\textbf{(A) } 10 \qquad \textbf{(B) } 13 \qquad \textbf{(C) } 19 \qquad \textbf{(D) } 20 \qquad \textbf{(E) } 23$
+
+    % Jawaban: E (amc12 2022 A problem 21)
+    \item (AMC 12A 2022 No. 21) Misalkan \[P(x) = x^{2022} + x^{1011} + 1.\] Manakah dari polinomial-polinomial berikut yang merupakan faktor dari $P(x)$?
+
+    $\textbf{(A)} \, x^2 -x + 1 \qquad\textbf{(B)} \, x^2 + x + 1 \qquad\textbf{(C)} \, x^4 + 1 \qquad\textbf{(D)} \, x^6 - x^3 + 1  \qquad\textbf{(E)} \, x^6 + x^3 + 1$
+
+    % Jawaban: D (amc12 2025 A problem 25)
+    \item (AMC 12A 2025 No. 25) Polinomial-polinomial $P(x)$ dan $Q(x)$ masing-masing berderajat $3$ dan berkoefisien utama $1$, dan akar-akarnya semuanya anggota dari $\{1,2,3,4,5\}$. Fungsi $f(x) =\tfrac{P(x)}{Q(x)}$ memiliki sifat bahwa terdapat bilangan-bilangan real $a < b < c < d$ sehingga himpunan semua bilangan real $x$ yang memenuhi $f(x) \leq 0$ terdiri dari interval tertutup $[a,b]$ beserta interval terbuka $(c,d)$. Ada berapa banyak pasangan terurut polinomial $(P,Q)$ yang mungkin?
+
+    $\textbf{(A) } 9 \qquad \textbf{(B) } 11 \qquad \textbf{(C) } 12 \qquad \textbf{(D) } 13 \qquad \textbf{(E) } 8$
+
+    % Jawaban: 738 (aime 2023 I problem 9)
+    \item (AIME I 2023 No. 9) Tentukan banyaknya polinomial kubik $p(x) = x^3 + ax^2 + bx + c,$ dengan $a, b,$ dan $c$ bilangan bulat di $\{-20,-19,-18,\ldots,18,19,20\},$ sedemikian sehingga terdapat bilangan bulat unik $m \not= 2$ dengan $p(m) = p(2).$
+
+    % Jawaban: 071 (aime 2020 II problem 11)
+    \item (AIME II 2020 No. 11) Misalkan $P(x) = x^2 - 3x - 7$, dan misalkan $Q(x)$ dan $R(x)$ dua polinomial kuadrat juga dengan koefisien $x^2$ sama dengan $1$. David menghitung masing-masing dari tiga jumlah $P + Q$, $P + R$, dan $Q + R$ dan terkejut menemukan bahwa setiap pasang dari jumlah-jumlah ini memiliki akar bersama, dan ketiga akar bersama ini berbeda. Jika $Q(0) = 2$, maka $R(0) = \frac{m}{n}$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m + n$.
+
+    % Jawaban: 132 (aime 2026 II problem 11)
+    \item (AIME II 2026 No. 11) Tentukan bilangan bulat terbesar $n$ sedemikian sehingga polinomial kubik
+    \[x^{3} -\frac{n}{6}x^{2} + (n - 11)x - 400\]
+    memiliki akar-akar $\alpha^{2}$, $\beta^{2}$, dan $\gamma^{2}$, dengan $\alpha$, $\beta$, dan $\gamma$ bilangan kompleks, dan terdapat tepat tujuh nilai berbeda yang mungkin untuk $\alpha + \beta + \gamma$.
+\end{enumerate}
+
+\subsection{A7. Relasi, Fungsi, dan Persamaan Fungsional}
+\begin{enumerate}[resume]
+    % Jawaban: E (amc12 2023 B problem 22)
+    \item (AMC 12B 2023 No. 22) Sebuah fungsi bernilai real $f$ memiliki sifat bahwa untuk semua bilangan real $a$ dan $b,$\[f(a + b)  + f(a - b) = 2f(a) f(b).\]Manakah berikut ini yang tidak mungkin merupakan nilai dari $f(1)?$
+
+    $\textbf{(A) } 0 \qquad \textbf{(B) } 1 \qquad \textbf{(C) } -1 \qquad \textbf{(D) } 2 \qquad \textbf{(E) } -2$
+
+    % Jawaban: B (amc12 2024 A problem 25)
+    \item (AMC 12A 2024 No. 25) Sebuah grafik disebut $\textit{simetris}$ terhadap sebuah garis jika grafik tersebut tetap tidak berubah setelah refleksi pada garis tersebut. Untuk berapa banyak quadrupel bilangan bulat $(a,b,c,d)$, dengan $|a|,|b|,|c|,|d|\le5$ dan $c$ dan $d$ tidak keduanya $0$, sehingga grafik dari \[y=\frac{ax+b}{cx+d}\]simetris terhadap garis $y=x$?
+
+    $\textbf{(A) }1282\qquad\textbf{(B) }1292\qquad\textbf{(C) }1310\qquad\textbf{(D) }1320\qquad\textbf{(E) }1330$
+
+    % Jawaban: 259 (aime 2025 I problem 11)
+    \item (AIME I 2025 No. 11) Fungsi linear sepotong-sepotong didefinisikan dengan
+    \[f(x) = \begin{cases} x & \operatorname{jika} ~ -1 \leq x < 1 \\ 2 - x & \operatorname{jika} ~ 1 \leq x < 3\end{cases}\]
+    dan $f(x + 4) = f(x)$ untuk semua bilangan real $x$. Grafik $f(x)$ memiliki pola gigi gergaji yang digambarkan di bawah.
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[x=0.7cm,y=0.9cm]
+    \draw[line width=0.8pt] (-7,0)--(7,0);
+    \draw[line width=0.8pt] (0,-2.2)--(0,2.2);
+    \foreach \x in {-6,-4,-2,0,2,4,6} {
+      \draw[line width=0.8pt] (\x,-0.1)--(\x,0.1);
+      \node[below,font=\footnotesize] at (\x,-0.1) {$\x$};
+    }
+    \foreach \y in {-2,0,2} \node[left,font=\footnotesize] at (-0.1,\y) {$\y$};
+    \draw[blue,thick] (-7,1)--(-5,-1)--(-3,1)--(-1,-1)--(1,1)--(3,-1)--(5,1)--(7,-1);
+    \end{tikzpicture}
+    \end{figure}
+
+    Parabola $x = 34y^{2}$ memotong grafik $f(x)$ di berhingga banyak titik. Jumlah koordinat-$y$ dari semua titik perpotongan ini dapat dinyatakan dalam bentuk $\tfrac{a + b\sqrt{c}}{d}$, dengan $a$, $b$, $c$, dan $d$ bilangan asli sedemikian sehingga $a$, $b$, $d$ memiliki faktor persekutuan terbesar sama dengan $1$, dan $c$ tidak habis dibagi kuadrat dari bilangan prima mana pun. Tentukan $a + b + c + d$.
+
+    % Jawaban: 385 (aime 2024 I problem 12)
+    \item (AIME I 2024 No. 12) Definisikan $f(x)=|| x|-\tfrac{1}{2}|$ dan $g(x)=|| x|-\tfrac{1}{4}|$. Tentukan banyaknya perpotongan grafik $y=4g(f(\sin (2 \pi x)))$ dan $x=4g(f(\cos (3 \pi y)))$.
+\end{enumerate}
+
+\subsection{A9. Ketaksamaan}
+\begin{enumerate}[resume]
+    % Jawaban: C (amc12 2020 B problem 22)
+    \item (AMC 12B 2020 No. 22) Berapakah nilai maksimum dari $\frac{(2^t-3t)t}{4^t}$ untuk nilai-nilai real dari $t?$
+
+    $\textbf{(A)}\ \frac{1}{16} \qquad\textbf{(B)}\ \frac{1}{15} \qquad\textbf{(C)}\ \frac{1}{12} \qquad\textbf{(D)}\ \frac{1}{10} \qquad\textbf{(E)}\ \frac{1}{9}$
+
+    % Jawaban: B (amc12 2023 A problem 23)
+    \item (AMC 12A 2023 No. 23) Ada berapa banyak pasangan terurut bilangan real positif $(a,b)$ yang memenuhi persamaan
+    \[(1+2a)(2+2b)(2a+b) = 32ab?\]
+
+    $\textbf{(A) }0\qquad\textbf{(B) }1\qquad\textbf{(C) }2\qquad\textbf{(D) }3\qquad\textbf{(E) }\text{tak berhingga banyaknya}$
+
+    % Jawaban: 841 (aime 2022 II problem 6)
+    \item (AIME II 2022 No. 6) Misalkan $x_1\leq x_2\leq \cdots\leq x_{100}$ bilangan real sedemikian sehingga $|x_1| + |x_2| + \cdots + |x_{100}| = 1$ dan $x_1 + x_2 + \cdots + x_{100} = 0$. Di antara semua 100-tupel bilangan semacam itu, nilai terbesar yang dapat dicapai $x_{76} - x_{16}$ adalah $\tfrac mn$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+\end{enumerate}
+
+\subsection{A10. Nilai Mutlak, Floor, dan Ceiling}
+\begin{enumerate}[resume]
+    % Jawaban: C (amc12 2020 B problem 21)
+    \item (AMC 12B 2020 No. 21) Ada berapa banyak bilangan asli $n$ yang memenuhi\[\frac{n+1000}{70} = \lfloor \sqrt{n} \rfloor?\](Ingat bahwa $\lfloor x\rfloor$ adalah bilangan bulat terbesar yang tidak melebihi $x$.)
+
+    $\textbf{(A) } 2 \qquad\textbf{(B) } 4 \qquad\textbf{(C) } 6 \qquad\textbf{(D) } 30 \qquad\textbf{(E) } 32$
+
+    % Jawaban: C (amc12 2020 A problem 25)
+    \item (AMC 12A 2020 No. 25) Bilangan $a = \tfrac{p}{q}$, dengan $p$ dan $q$ bilangan asli yang relatif prima, memiliki sifat bahwa jumlah dari semua bilangan real $x$ yang memenuhi\[\lfloor x \rfloor \cdot \{x\} = a \cdot x^2\]adalah $420$, dengan $\lfloor x \rfloor$ menyatakan bilangan bulat terbesar yang kurang dari atau sama dengan $x$ dan $\{x\} = x - \lfloor x \rfloor$ menyatakan bagian pecahan dari $x$. Berapakah $p + q?$
+
+    $\textbf{(A) } 245 \qquad \textbf{(B) } 593 \qquad \textbf{(C) } 929 \qquad \textbf{(D) } 1331 \qquad \textbf{(E) } 1332$
+
+    % Jawaban: 101 (aime 2020 II problem 8)
+    \item (AIME II 2020 No. 8) Definisikan barisan secara rekursif dengan $f_1(x)=|x-1|$ dan $f_n(x)=f_{n-1}(|x-n|)$ untuk bilangan bulat $n>1$. Tentukan nilai terkecil dari $n$ sedemikian sehingga jumlah nol-nol dari $f_n$ melebihi $500,000$.
+
+    % Jawaban: 057 (aime 2021 I problem 8)
+    \item (AIME I 2021 No. 8) Tentukan banyaknya bilangan bulat $c$ sedemikian sehingga persamaan
+    \[\left||20|x|-x^2|-c\right|=21\]
+    memiliki $12$ penyelesaian real berbeda.
+
+    % Jawaban: 080 (aime 2022 II problem 8)
+    \item (AIME II 2022 No. 8) Tentukan banyaknya bilangan asli $n \le 600$ yang nilainya dapat ditentukan secara unik ketika nilai $\left\lfloor \frac n4\right\rfloor$, $\left\lfloor\frac n5\right\rfloor$, dan $\left\lfloor\frac n6\right\rfloor$ diberikan, dengan $\lfloor x \rfloor$ menyatakan bilangan bulat terbesar yang kurang dari atau sama dengan bilangan real $x$.
+
+    % Jawaban: 944 (aime 2023 I problem 10)
+    \item (AIME I 2023 No. 10) Terdapat bilangan asli unik $a$ sehingga jumlah
+    \[U=\sum_{n=1}^{2023}\left\lfloor\dfrac{n^{2}-na}{5}\right\rfloor\]
+    adalah bilangan bulat di antara $-1000$ dan $1000$ secara tegas. Untuk $a$ unik tersebut, tentukan $a+U$.
+
+    (Perhatikan bahwa $\lfloor x\rfloor$ menyatakan bilangan bulat terbesar yang kurang dari atau sama dengan $x$.)
+\end{enumerate}
+
+\subsection{A11. Trigonometri}
+\begin{enumerate}[resume]
+    % Jawaban: B (amc12 2021 Fall A problem 19)
+    \item (AMC 12A Fall 2021 No. 19) Misalkan $x$ adalah bilangan real terkecil yang lebih besar dari $1$ sehingga $\sin(x) = \sin(x^2)$, dengan argumen-argumen dalam derajat. Berapakah $x$ dibulatkan ke atas ke bilangan bulat terdekat?
+
+    $\textbf{(A) } 10 \qquad \textbf{(B) } 13 \qquad \textbf{(C) } 14 \qquad \textbf{(D) } 19 \qquad \textbf{(E) } 20$
+
+    % Jawaban: D (amc12 2021 A problem 22)
+    \item (AMC 12A 2021 No. 22) Misalkan akar-akar dari polinomial $P(x)=x^3+ax^2+bx+c$ adalah $\cos \frac{2\pi}7,\cos \frac{4\pi}7,$ dan $\cos \frac{6\pi}7$, dengan sudut-sudut dalam radian. Berapakah $abc$?
+
+    $\textbf{(A) }{-}\frac{3}{49} \qquad \textbf{(B) }{-}\frac{1}{28} \qquad \textbf{(C) }\frac{\sqrt[3]7}{64} \qquad \textbf{(D) }\frac{1}{32}\qquad \textbf{(E) }\frac{1}{28}$
+
+    % Jawaban: D (amc12 2025 B problem 24)
+    \item (AMC 12B 2025 No. 24) Ada berapa banyak bilangan real yang memenuhi persamaan $\sin(20\pi x) = \log_{20}(x)$?
+
+    $\textbf{(A) } 199 \qquad \textbf{(B) } 200 \qquad \textbf{(C) } 398 \qquad \textbf{(D) } 399 \qquad \textbf{(E) } 400$
+
+    % Jawaban: C (amc12 2023 A problem 25)
+    \item (AMC 12A 2023 No. 25) Ada tepat satu barisan bilangan bulat $a_1, a_2, \cdots a_{2023}$ sehingga
+    \[\tan2023x = \frac{a_1 \tan x + a_3 \tan^3 x + a_5 \tan^5 x + \cdots + a_{2023} \tan^{2023} x}{1 + a_2 \tan^2 x + a_4 \tan^4 x \cdots + a_{2022} \tan^{2022} x}\]kapan pun $\tan 2023x$ terdefinisi. Berapakah $a_{2023}?$
+
+    $\textbf{(A) } -2023 \qquad\textbf{(B) } -2022 \qquad\textbf{(C) } -1 \qquad\textbf{(D) } 1 \qquad\textbf{(E) } 2023$
+
+    % Jawaban: 063 (aime 2021 I problem 7)
+    \item (AIME I 2021 No. 7) Tentukan banyaknya pasangan $(m,n)$ dari bilangan asli dengan $1\le m<n\le 30$ sedemikian sehingga terdapat bilangan real $x$ yang memenuhi
+    \[\sin(mx)+\sin(nx)=2.\]
+
+    % Jawaban: 149 (aime 2025 II problem 9)
+    \item (AIME II 2025 No. 9) Terdapat $n$ nilai $x$ pada selang $0<x<2\pi$ dengan $f(x)=\sin(7\pi\cdot\sin(5x))=0$. Untuk $t$ dari $n$ nilai $x$ ini, grafik $y=f(x)$ menyinggung sumbu-$x$. Tentukan $n+t$.
+\end{enumerate}
+
+\subsection{A14. Barisan dan Deret Geometri}
+\begin{enumerate}[resume]
+    % Jawaban: 103 (aime 2020 I problem 8)
+    \item (AIME I 2020 No. 8) Seekor serangga berjalan sepanjang hari dan tidur sepanjang malam. Pada hari pertama, ia bermula di titik $O,$ menghadap timur, dan berjalan sejauh $5$ satuan tepat ke timur. Setiap malam serangga berputar $60^\circ$ berlawanan arah jarum jam. Setiap hari ia berjalan ke arah baru ini sejauh setengah dari yang ia jalani hari sebelumnya. Serangga semakin dekat tak terbatas ke titik $P.$ Maka $OP^2=\tfrac{m}{n},$ dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n.$
+\end{enumerate}
+
+\subsection{A15. Pola Bilangan dan Barisan Rekursif}
+\begin{enumerate}[resume]
+    % Jawaban: A (amc12 2021 Fall B problem 18)
+    \item (AMC 12B Fall 2021 No. 18) Tetapkan $u_0 = \frac{1}{4}$, dan untuk $k \ge 0$ misalkan $u_{k+1}$ ditentukan oleh rekurensi \[u_{k+1} = 2u_k - 2u_k^2.\]
+
+    Barisan ini menuju ke sebuah limit; sebut $L$. Berapakah nilai $k$ terkecil sehingga \[|u_k-L| \le \frac{1}{2^{1000}}?\]
+
+    $\textbf{(A)}\: 10\qquad\textbf{(B)}\: 87\qquad\textbf{(C)}\: 123\qquad\textbf{(D)}\: 329\qquad\textbf{(E)}\: 401$
+
+    % Jawaban: B (amc12 2024 B problem 18)
+    \item (AMC 12B 2024 No. 18) Bilangan-bilangan Fibonacci didefinisikan sebagai $F_1=1,$ $F_2=1,$ dan $F_n=F_{n-1}+F_{n-2}$ untuk $n\geq 3.$ Berapakah\[\dfrac{F_2}{F_1}+\dfrac{F_4}{F_2}+\dfrac{F_6}{F_3}+\cdots+\dfrac{F_{20}}{F_{10}}?\]
+
+    $\textbf{(A) }318 \qquad\textbf{(B) }319\qquad\textbf{(C) }320\qquad\textbf{(D) }321\qquad\textbf{(E) }322$
+
+    % Jawaban: B (amc12 2024 A problem 21)
+    \item (AMC 12A 2024 No. 21) Misalkan $a_1 = 2$ dan barisan $(a_n)$ memenuhi relasi rekurensi \[\frac{a_n -1}{n-1}=\frac{a_{n-1}+1}{(n-1)+1}\]untuk semua $n \ge 2.$ Berapakah bilangan bulat terbesar yang kurang dari atau sama dengan \[\sum^{100}_{n=1} a_n^2?\]
+
+    $\textbf{(A) } 338{,}550 \qquad \textbf{(B) } 338{,}551 \qquad \textbf{(C) } 338{,}552 \qquad \textbf{(D) } 338{,}553 \qquad \textbf{(E) } 338{,}554$
+
+    % Jawaban: 626 (aime 2020 II problem 6)
+    \item (AIME II 2020 No. 6) Definisikan barisan secara rekursif dengan $t_1 = 20$, $t_2 = 21$, dan
+    \[t_n = \frac{5t_{n-1}+1}{25t_{n-2}}\]
+    untuk semua $n \ge 3$. Maka $t_{2020}$ dapat ditulis sebagai $\frac{p}{q}$, dengan $p$ dan $q$ bilangan asli yang relatif prima. Tentukan $p+q$.
+
+    % Jawaban: 059 (aime 2021 I problem 10)
+    \item (AIME I 2021 No. 10) Perhatikan barisan $(a_k)_{k\ge 1}$ dari bilangan rasional positif yang didefinisikan dengan $a_1 = \frac{2020}{2021}$ dan untuk $k\ge 1$, jika $a_k = \frac{m}{n}$ untuk bilangan asli $m$ dan $n$ yang relatif prima, maka
+    \[a_{k+1} = \frac{m + 18}{n+19}.\]
+    Tentukan jumlah semua bilangan asli $j$ sedemikian sehingga bilangan rasional $a_j$ dapat ditulis dalam bentuk $\frac{t}{t+1}$ untuk suatu bilangan asli $t$.
+\end{enumerate}
+
+\subsection{A16. Deret Khusus dan Teleskoping}
+\begin{enumerate}[resume]
+    % Jawaban: 669 (aime 2026 II problem 9)
+    \item (AIME II 2026 No. 9) Misalkan $S$ menyatakan nilai dari jumlah tak hingga
+    \[\frac 19 + \frac 1{99} + \frac 1{999} + \frac 1{9999} + \cdots\]
+    Tentukan sisa pembagian jika bilangan bulat terbesar yang kurang dari atau sama dengan $10^{100} S$ dibagi $1000.$
+\end{enumerate}
+
+\subsection{A17. Bilangan Kompleks}
+\begin{enumerate}[resume]
+    % Jawaban: A (amc12 2022 A problem 22)
+    \item (AMC 12A 2022 No. 22) Misalkan $c$ adalah sebuah bilangan real, dan misalkan $z_1$ dan $z_2$ adalah dua bilangan kompleks yang memenuhi persamaan
+    $z^2 - cz + 10 = 0$. Titik-titik $z_1$, $z_2$, $\frac{1}{z_1}$, dan $\frac{1}{z_2}$ merupakan titik-titik sudut dari segiempat (cembung) $\mathcal{Q}$ pada bidang kompleks. Ketika luas $\mathcal{Q}$ mencapai nilai maksimum yang mungkin, $c$ paling dekat dengan manakah berikut ini?
+
+    $\textbf{(A) }4.5 \qquad\textbf{(B) }5 \qquad\textbf{(C) }5.5 \qquad\textbf{(D) }6\qquad\textbf{(E) }6.5$
+
+    % Jawaban: C (amc12 2025 B problem 22)
+    \item (AMC 12B 2025 No. 22) Berapakah luas terbesar yang mungkin dari segitiga pada bidang kompleks dengan titik-titik sudut $2z$, $(1+i)z$, dan $(1-i)z$, dengan $z$ adalah sebuah bilangan kompleks yang memenuhi $|4z - 2| = 1$?
+
+    $\textbf{(A)}~\frac 14 \qquad \textbf{(B)}~\frac 12 \qquad \textbf{(C)}~\frac{9}{16} \qquad \textbf{(D)}~\frac 34 \qquad \textbf{(E)}~1$
+
+    % Jawaban: B (amc12 2020 B problem 23)
+    \item (AMC 12B 2020 No. 23) Ada berapa banyak bilangan bulat $n \geq 2$ sehingga kapan pun $z_1, z_2, ..., z_n$ adalah bilangan-bilangan kompleks yang memenuhi
+
+    \[|z_1| = |z_2| = ... = |z_n| = 1 \text{    dan    } z_1 + z_2 + ... + z_n = 0,\]
+    maka bilangan-bilangan $z_1, z_2, ..., z_n$ berjarak sama pada lingkaran satuan pada bidang kompleks?
+
+    $\textbf{(A)}\ 1 \qquad\textbf{(B)}\ 2 \qquad\textbf{(C)}\ 3 \qquad\textbf{(D)}\ 4 \qquad\textbf{(E)}\ 5$
+
+    % Jawaban: C (amc12 2022 B problem 24)
+    \item (AMC 12B 2022 No. 24) Gambar di bawah menggambarkan sebuah segitujuh beraturan yang termuat dalam sebuah lingkaran satuan.
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=3,line width=1.5pt]
+    \draw (0,0) circle (1);
+    \foreach \i in {1,...,6} {
+      \pgfmathtruncatemacro{\jj}{\i-1}
+      \foreach \j in {0,...,\jj} {
+        \draw ({\i*360/7}:1) -- ({\j*360/7}:1);
+      }
+    }
+    \foreach \i in {0,...,6} {
+      \fill ({\i*360/7}:1) circle (2.5pt);
+    }
+    \end{tikzpicture}
+    \end{figure}
+
+    Berapakah jumlah dari pangkat keempat panjang dari semua $21$ sisi dan diagonalnya?
+
+    $\textbf{(A) }49 \qquad \textbf{(B) }98 \qquad \textbf{(C) }147 \qquad \textbf{(D) }168 \qquad \textbf{(E) }196$
+
+    % Jawaban: 024 (aime 2023 II problem 8)
+    \item (AIME II 2023 No. 8) Misalkan $\omega = \cos\frac{2\pi}{7} + i \cdot \sin\frac{2\pi}{7},$ dengan $i = \sqrt{-1}.$ Tentukan nilai dari hasil kali
+    \[\prod_{k=0}^6 \left(\omega^{3k} + \omega^k + 1\right).\]
+
+    % Jawaban: 077 (aime 2025 I problem 8)
+    \item (AIME I 2025 No. 8) Misalkan $k$ bilangan real sedemikian sehingga sistem
+    \begin{align*}
+    &|25 + 20i - z| = 5 \\
+    &|z - 4 - k| = |z - 3i - k|
+    \end{align*}
+    memiliki tepat satu penyelesaian kompleks $z$. Jumlah semua nilai $k$ yang mungkin dapat ditulis sebagai $\frac{m}{n}$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m + n$. Di sini $i = \sqrt{-1}$.
+\end{enumerate}
+
+\section{Esai}
+\subsection{A3. Manipulasi Aljabar dan Identitas}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (iwymic 2026 team nomor 4 esai)
+    \item (IWYMIC 2026 Beregu No. 4) Misalkan $x$, $y$, dan $z$ adalah bilangan real, tidak semuanya sama, sehingga
+    \[x+y+z=0\quad\text{and}\quad x^3+y^3+z=y^3+z^3+x=z^3+x^3+y.\]
+    Buktikan bahwa $\dfrac{(x^2+y^2+z^2)^2}{x^4+y^4+z^4}=2$.
+\end{enumerate}
+
+\subsection{A4. Persamaan, Pertidaksamaan, dan Sistem Persamaan}
+\begin{enumerate}[resume]
+    % Jawaban: 3 (jjmo final 2022 number 3)
+    \item (JJMO Final 2022 No. 3) Terdapat $6$ bilangan real berbeda $a,b,c,x,y,z$. Tentukan nilai maksimum yang mungkin dari banyaknya ungkapan di antara enam berikut yang dapat bernilai sama dengan $1$:
+    $ax+by+cz,ax+bz+cy,ay+bx+cz,ay+bz+cx,az+bx+cy,az+by+cx$.
+\end{enumerate}
+
+\subsection{A7. Relasi, Fungsi, dan Persamaan Fungsional}
+\begin{enumerate}[resume]
+    % Jawaban: r = 1, -1 (jjmo final 2025 number 2)
+    \item (JJMO Final 2025 No. 2) Tentukan semua bilangan real $r$ sehingga ada cara menuliskan sebuah bilangan real pada setiap titik sudut dari segi-$2025$ beraturan yang memenuhi semua syarat berikut:
+    - Ada sebuah titik sudut yang bertuliskan $r$.
+    - Untuk setiap dua titik sudut yang bersebelahan, jumlah atau hasil kali dari bilangan-bilangan yang tertulis padanya adalah $1$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2021 number 5 essay)
+    \item (KJMO Second Round 2021 No. 5) Tentukan semua fungsi $f : \mathbb{R} \to \mathbb{R}$ yang memenuhi kondisi berikut. (Di sini, $\mathbb{R}$ adalah himpunan semua bilangan real.)
+
+        Untuk semua bilangan real $x$ dan $y$, $f(f(x + y) - f(x - y)) = y^2f(x)$.
+
+    % Jawaban: $f(x) = 0$ and $f(x) = x$ (pmo national written 2022 number 1 essay)
+    \item (PMO National 2022 No. 1) Tentukan semua fungsi $f : \mathbb{R} \to \mathbb{R}$ sehingga
+    \[ f(a - b)f(c - d) + f(a - d)f(b - c) \le (a - c)f(b - d) \]
+    untuk semua bilangan real $a$, $b$, $c$, dan $d$.
+
+    % Jawaban: No, it cannot happen (pmo national written 2024 number 1 essay)
+    \item (PMO National 2024 No. 1) Misalkan $f : \mathbb{Z}^2 \to \mathbb{Z}$ adalah fungsi yang memenuhi
+    \[ f(x + 1, y) + f(x, y + 1) + 1 = f(x, y) + f(x + 1, y + 1) \]
+    untuk semua bilangan bulat $x$ dan $y$. Mungkinkah $|f(x, y)| \le 2024$ untuk semua $x, y \in \mathbb{Z}$?
+
+    % Jawaban: $f(x) = x$ (pmo national written 2023 number 6 essay)
+    \item (PMO National 2023 No. 6) Tentukan semua fungsi $f : \mathbb{R} \to \mathbb{R}$ sehingga
+    \[ f(2f(x)) = f(x - f(y)) + f(x) + y \]
+    untuk semua $x, y \in \mathbb{R}$.
+\end{enumerate}
+
+\subsection{A9. Ketaksamaan}
+\begin{enumerate}[resume]
+    % Jawaban: 16 (iwymic 2026 team nomor 6 esai)
+    \item (IWYMIC 2026 Beregu No. 6) Misalkan $a$, $b$, $c$, dan $d$ adalah bilangan real positif sehingga
+    \[(a+4c)(b+d)=2(ac+2bd).\]
+    Berapakah nilai minimum yang mungkin dari jumlah $S=\dfrac{a}{b}+2\cdot\dfrac{b}{c}+4\cdot\dfrac{c}{d}+8\cdot\dfrac{d}{a}$?
+
+    % Jawaban: (soal pembuktian) (jjmo final 2024 number 1)
+    \item (JJMO Final 2024 No. 1) Misalkan $a,b,c,d$ adalah bilangan real positif yang memenuhi $\frac{ab}{cd}=\frac{a+b}{c+d}$. Buktikan bahwa
+    $(a+b)(c+d)\ge(a+c)(b+d)$
+    berlaku.
+
+    % Jawaban: UNSOLVED (jjmo final 2026 number 4)
+    \item (JJMO Final 2026 No. 4) Bilangan real positif $x_{1},x_{2},...,x_{2026}$ memenuhi
+    $(x_{1}+x_{2})(x_{2}+x_{3})\cdot\cdot\cdot(x_{2025}+x_{2026})(x_{2026}+x_{1})=3^{2026}x_{1}x_{2}\cdot\cdot\cdot x_{2026}$.
+    Misalkan $M$ adalah nilai maksimum dan $m$ adalah nilai minimum di antara $x_{1},x_{2},...,x_{2026}$. Tentukan nilai minimum yang mungkin dari $\frac{M}{m}$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2020 number 5 essay)
+    \item (KJMO Second Round 2020 No. 5) Bilangan real $a$, $b$, $c$, $d$, $e$ memenuhi semua dari empat kondisi berikut.
+        \[a \le b \le c \le d \le e, \quad a + e = 1, \quad b + c + d = 3, \quad a^2 + b^2 + c^2 + d^2 + e^2 = 14\]
+        Tentukan nilai terbesar yang mungkin dari $ae$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2025 number 5 essay)
+    \item (KJMO Second Round 2025 No. 5) Bilangan bulat $a_1$, $a_2$, $\dots$, $a_{100}$ adalah bilangan asli berbeda yang tidak lebih dari $100$, dan bilangan bulat $b_1$, $b_2$, $\dots$, $b_{100}$ juga bilangan asli berbeda yang tidak lebih dari $100$. Tunjukkan bahwa pertidaksamaan berikut berlaku.
+        \[\frac{1}{1 + a_1 + b_1} + \frac{1}{2 + a_2 + b_2} + \cdots + \frac{1}{100 + a_{100} + b_{100}} > \frac{200}{303}\]
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2023 number 6 essay)
+    \item (KJMO Second Round 2023 No. 6) Tentukan bilangan real terbesar $A$ yang memenuhi kondisi berikut.
+
+        (Syarat) Untuk semua bilangan asli $x$, $y$, $3x^2 + y^2 + 1 \ge A(x^2 + xy + x)$.
+
+    % Jawaban: (soal pembuktian) (pmo national written 2021 number 2 essay)
+    \item (PMO National 2021 No. 2) Misalkan $n$ adalah bilangan asli. Tunjukkan bahwa ada fungsi satu-satu $\sigma : \{1, 2, \dots, n\} \to \{1, 2, \dots, n\}$ sehingga
+    \[ \sum_{k=1}^{n} \frac{k}{(k + \sigma(k))^2} < \frac{1}{2}. \]
+\end{enumerate}
+
+\subsection{A10. Nilai Mutlak, Floor, dan Ceiling}
+\begin{enumerate}[resume]
+    % Jawaban: 4 (iwymic 2023 individual bagian b nomor 1 esai)
+    \item (IWYMIC 2023 Individu B No. 1) Berapakah banyaknya penyelesaian bilangan real dari persamaan $x^2-8[x]+7=0$?
+
+    Catatan: $[x]$ menyatakan bilangan bulat terbesar yang tidak lebih besar dari $x$. Sebagai contoh, $[3.14]=3$ dan $[-3.14]=-4$.
+
+    % Jawaban: $\frac{13}{46}$ (pmo national written 2024 number 6 essay)
+    \item (PMO National 2024 No. 6) Untuk bilangan real $x$, misalkan $\lfloor x \rfloor$ adalah bilangan bulat terbesar yang tidak melebihi $x$. Barisan $\{a_n\}_{n \ge 1}$ dari bilangan real didefinisikan sebagai berikut:
+    \[ a_1 = 1, \text{ dan } a_{n+1} = \frac{1}{2\lfloor a_n \rfloor - a_n + 1} \text{ untuk semua } n \ge 1. \]
+    Tentukan, dengan bukti, nilai $a_{2024}$.
+\end{enumerate}
+
+\subsection{A15. Pola Bilangan dan Barisan Rekursif}
+\begin{enumerate}[resume]
+    % Jawaban: 43 (iwymic 2026 team nomor 8 esai)
+    \item (IWYMIC 2026 Beregu No. 8) Sebuah trotoar dengan panjang bulat $N$ satuan, di mana $1\le N\le1000$, akan dipasang dengan ubin-ubin yang panjangnya adalah bilangan-bilangan Fibonacci: $1, 1, 2, 3, 5, 8, \ldots$. Ubin-ubin ditempatkan dalam urutan panjang menaik, dimulai dari ubin 1 satuan pertama. Setiap kali ubin Fibonacci berikutnya lebih panjang daripada sisa panjang trotoar yang belum tertutup, urutan dimulai ulang dari ubin 1 satuan berikutnya yang tersedia.
+
+    Setiap awal atau awal ulang dari urutan dari nilai 1 mendefinisikan sebuah \textbf{\textit{urutan baru}} (jadi ubin pertama pada trotoar menandai awal dari urutan pertama). Jika $N$ adalah bilangan asli terkecil yang memerlukan urutan-urutan terbanyak, ada berapa banyak ubin dengan ukuran sebarang, secara keseluruhan, yang digunakan?
+
+    Sebagai contoh, gambar di bawah ini mengilustrasikan pemasangan trotoar dengan panjang $N=26$ dengan 11 ubin, yang memerlukan 3 urutan (ditandai dengan 3 ubin abu-abu).
+
+    (\textbf{Catatan:} Dua bilangan awal dari barisan Fibonacci keduanya adalah 1 lalu setiap bilangan pada barisan adalah jumlah dari dua bilangan sebelumnya.)
+
+    \begin{center}
+    \begin{tikzpicture}[x=0.5cm, y=0.5cm]
+        \foreach \s in {0,20,24} { \fill[gray!60] (\s,0) rectangle ++(1,1); }
+        \draw[gray] (0,0) grid (26,1);
+        \foreach \s/\l in {0/1,1/1,2/2,4/3,7/5,12/8,20/1,21/1,22/2,24/1,25/1} {
+            \draw[thick] (\s,0) rectangle ++(\l,1);
+            \node[above] at ({\s+\l/2},1) {\small $\l$};
+        }
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2025 number 3 essay)
+    \item (KJMO Second Round 2025 No. 3) Fungsi $f$ yang terdefinisi pada bilangan asli dan bernilai real memenuhi kedua kondisi berikut.
+
+        \begin{itemize}
+            \item $f(1) = f(2) = 1$
+            \item Untuk setiap bilangan asli $n$, $f(n+2) = 2\sqrt{f(n+1) + f(n)} + f(n) + 1$
+        \end{itemize}
+
+        Tentukan nilai dari $f(2026) - f(2025)$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2022 number 5 essay)
+    \item (KJMO Second Round 2022 No. 5) Bilangan real $a_1$, $a_2$, $\dots$, $a_n$, $\dots$ memenuhi kedua kondisi berikut.
+
+        \begin{itemize}
+            \item $a_1 = 2$, $a_2 = 11$
+            \item Untuk setiap bilangan asli $n$, $2a_{n+2} = 3a_n + \sqrt{5(a_n^2 + a_{n+1}^2)}$.
+        \end{itemize}
+
+        Tunjukkan bahwa $a_n$ rasional untuk setiap bilangan asli $n$.
+\end{enumerate}
+
+\end{document}

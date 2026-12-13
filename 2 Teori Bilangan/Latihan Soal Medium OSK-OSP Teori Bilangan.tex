@@ -1,0 +1,291 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,intersections,angles,quotes,patterns}
+
+\begin{document}
+
+\title{Latihan Soal Medium OSK-OSP Teori Bilangan}
+\maketitle
+
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+
+\newpage
+
+\section{Isian Singkat}
+\subsection{N2. Aritmetika Modular}
+\begin{enumerate}[resume]
+    % Jawaban: E (amc12 2025 B problem 23)
+    \item (AMC 12B 2025 No. 23) Misalkan $S$ adalah himpunan semua bilangan bulat $z > 1$ sehingga untuk semua pasangan bilangan cacah $(x, y)$ dengan $x < y < z$, sisa ketika $2025x$ dibagi dengan $z$ kurang dari sisa ketika $2025y$ dibagi dengan $z$. Berapakah jumlah dari anggota-anggota $S$?
+
+    $\textbf{(A)}~3041 \qquad \textbf{(B)}~3542 \qquad \textbf{(C)}~3750 \qquad \textbf{(D)}~4044 \qquad \textbf{(E)}~4319$
+
+    % Jawaban: C (amc12 2021 Fall B problem 25)
+    \item (AMC 12B Fall 2021 No. 25) Untuk $n$ sebuah bilangan asli, misalkan $R(n)$ adalah jumlah dari sisa-sisa ketika $n$ dibagi dengan $2$, $3$, $4$, $5$, $6$, $7$, $8$, $9$, dan $10$. Sebagai contoh, $R(15) = 1+0+3+0+3+1+7+6+5=26$. Ada berapa banyak bilangan asli dua digit $n$ yang memenuhi $R(n) = R(n+1)\,?$
+
+    $\textbf{(A) }0\qquad\textbf{(B) }1\qquad\textbf{(C) }2\qquad\textbf{(D) }3\qquad\textbf{(E) }4$
+
+    % Jawaban: 049 (aime 2023 I problem 7)
+    \item (AIME I 2023 No. 7) Sebut bilangan asli $n$ ekstra-berbeda jika sisa-sisa pembagian jika $n$ dibagi $2, 3, 4, 5,$ dan $6$ berbeda. Tentukan banyaknya bilangan asli ekstra-berbeda kurang dari $1000$.
+
+    % Jawaban: 699 (aime 2024 II problem 7)
+    \item (AIME II 2024 No. 7) Misalkan $N$ bilangan bulat empat digit terbesar dengan sifat bahwa setiap kali salah satu digitnya diubah menjadi $1$, bilangan yang dihasilkan habis dibagi $7$. Misalkan $Q$ dan $R$ berturut-turut hasil bagi dan sisa ketika $N$ dibagi $1000$. Tentukan $Q+R$.
+
+    % Jawaban: 239 (aime 2020 II problem 10)
+    \item (AIME II 2020 No. 10) Tentukan jumlah semua bilangan asli $n$ sedemikian sehingga ketika $1^3+2^3+3^3+\cdots +n^3$ dibagi $n+5$, sisanya adalah $17$.
+\end{enumerate}
+
+\subsection{N3. Persamaan Diophantine}
+\begin{enumerate}[resume]
+    % Jawaban: C (amc12 2025 B problem 19)
+    \item (AMC 12B 2025 No. 19) Sebuah kisi persegi panjang dari petak-petak memiliki $141$ baris dan $91$ kolom. Setiap petak memiliki ruang untuk dua bilangan. Horace dan Vera masing-masing mengisi kisi dengan menempatkan bilangan-bilangan dari $1$ sampai $141 \times 91 = 12{,}831$ ke dalam petak-petak. Horace mengisi kisi secara horizontal: ia menempatkan $1$ sampai $91$ secara berurutan dari kiri ke kanan ke baris $1$, menempatkan $92$ sampai $182$ ke baris $2$ secara berurutan dari kiri ke kanan, dan melanjutkan demikian sampai baris $141$. Vera mengisi kisi secara vertikal: ia menempatkan $1$ sampai $141$ secara berurutan dari atas ke bawah ke kolom $1$, lalu $142$ sampai $282$ ke kolom $2$ secara berurutan dari atas ke bawah, dan melanjutkan demikian sampai kolom $91$. Ada berapa banyak petak yang mendapatkan dua salinan dari bilangan yang sama?
+
+    $\textbf{(A)}~7 \qquad \textbf{(B)}~10 \qquad \textbf{(C)}~11 \qquad \textbf{(D)}~12 \qquad \textbf{(E)}~19$
+
+    % Jawaban: A (amc12 2025 A problem 21)
+    \item (AMC 12A 2025 No. 21) Ada tepat satu tripel terurut $(a,k,m)$ dari bilangan-bilangan cacah sehingga \[\frac{4^a + 4^{a+k}+4^{a+2k}+\cdots + 4^{a+mk}}{2^a + 2^{a+k} + 2^{a+2k}+ \cdots + 2^{a+mk}} = 964.\] Berapakah $a+k+m$?
+
+    $\textbf{(A) } 8 \qquad \textbf{(B) } 9 \qquad \textbf{(C) }  10  \qquad  \textbf{(D) } 11 \qquad \textbf{(E) } 12$
+\end{enumerate}
+
+\subsection{N6. Fungsi Aritmetika}
+\begin{enumerate}[resume]
+    % Jawaban: D (amc12 2021 Fall A problem 20)
+    \item (AMC 12A Fall 2021 No. 20) Untuk setiap bilangan asli $n$, misalkan $f_1(n)$ adalah dua kali banyaknya pembagi bulat positif dari $n$, dan untuk $j \ge 2$, misalkan $f_j(n) = f_1(f_{j-1}(n))$. Untuk berapa banyak nilai $n \le 50$ sehingga $f_{50}(n) = 12?$
+
+    $\textbf{(A) }7\qquad\textbf{(B) }8\qquad\textbf{(C) }9\qquad\textbf{(D) }10\qquad\textbf{(E) }11$
+
+    % Jawaban: B (amc12 2023 A problem 22)
+    \item (AMC 12A 2023 No. 22) Misalkan $f$ adalah fungsi tunggal yang didefinisikan pada bilangan-bilangan asli sehingga\[\sum_{d\mid n}d\cdot f\left(\frac{n}{d}\right)=1\]untuk semua bilangan asli $n$, dengan jumlah diambil atas semua pembagi positif dari $n$. Berapakah $f(2023)$?
+
+    $\textbf{(A)}~-1536\qquad\textbf{(B)}~96\qquad\textbf{(C)}~108\qquad\textbf{(D)}~116\qquad\textbf{(E)}~144$
+
+    % Jawaban: A (amc12 2020 B problem 24)
+    \item (AMC 12B 2020 No. 24) Misalkan $D(n)$ menyatakan banyaknya cara menulis bilangan asli $n$ sebagai sebuah hasil kali\[n = f_1\cdot f_2\cdots f_k,\]dengan $k\ge1$, $f_i$ adalah bilangan-bilangan bulat yang lebih besar dari $1$ secara sejati, dan urutan penulisan faktor-faktornya diperhitungkan (yaitu, dua representasi yang berbeda hanya pada urutan faktor-faktornya dihitung sebagai berbeda). Sebagai contoh, bilangan $6$ dapat ditulis sebagai $6$, $2\cdot 3$, dan $3\cdot2$, sehingga $D(6) = 3$. Berapakah $D(96)$?
+
+    $\textbf{(A) } 112 \qquad\textbf{(B) } 128 \qquad\textbf{(C) } 144 \qquad\textbf{(D) } 172 \qquad\textbf{(E) } 184$
+
+    % Jawaban: E (amc12 2021 A problem 25)
+    \item (AMC 12A 2021 No. 25) Misalkan $d(n)$ menyatakan banyaknya bilangan asli yang membagi $n$, termasuk $1$ dan $n$. Sebagai contoh, $d(1)=1,d(2)=2,$ dan $d(12)=6$. (Fungsi ini dikenal sebagai fungsi pembagi.) Misalkan\[f(n)=\frac{d(n)}{\sqrt [3]n}.\]Ada tepat satu bilangan asli $N$ sehingga $f(N)>f(n)$ untuk semua bilangan asli $n\ne N$. Berapakah jumlah digit-digit dari $N?$
+
+    $\textbf{(A) }5 \qquad \textbf{(B) }6 \qquad \textbf{(C) }7 \qquad \textbf{(D) }8\qquad \textbf{(E) }9$
+\end{enumerate}
+
+\subsection{N7. Faktorial dan Koefisien Binomial}
+\begin{enumerate}[resume]
+    % Jawaban: 004 (aime 2022 II problem 10)
+    \item (AIME II 2022 No. 10) Tentukan sisa pembagian jika
+    \[\binom{\binom{3}{2}}{2} + \binom{\binom{4}{2}}{2} + \dots + \binom{\binom{40}{2}}{2}\]
+    dibagi $1000$.
+\end{enumerate}
+
+\subsection{N8. Digit dan Representasi Basis}
+\begin{enumerate}[resume]
+    % Jawaban: C (amc12 2020 A problem 19)
+    \item (AMC 12A 2020 No. 19) Ada tepat satu barisan naik sejati dari bilangan-bilangan cacah $a_1 < a_2 < … < a_k$ sehingga\[\frac{2^{289}+1}{2^{17}+1} = 2^{a_1} + 2^{a_2} + … + 2^{a_k}.\]Berapakah $k?$
+
+    $\textbf{(A) } 117 \qquad \textbf{(B) } 136 \qquad \textbf{(C) } 137 \qquad \textbf{(D) } 273 \qquad \textbf{(E) } 306$
+
+    % Jawaban: A (amc12 2022 B problem 23)
+    \item (AMC 12B 2022 No. 23) Misalkan $x_0,x_1,x_2,\dotsc$ adalah sebuah barisan bilangan, dengan masing-masing $x_k$ adalah $0$ atau $1$. Untuk setiap bilangan asli $n$, definisikan
+    \[S_n = \sum_{k=0}^{n-1} x_k 2^k\]
+    Misalkan $7S_n \equiv 1 \pmod{2^n}$ untuk semua $n \geq 1$. Berapakah nilai dari jumlah
+    \[x_{2019} + 2x_{2020} + 4x_{2021} + 8x_{2022}?\]
+
+    $\textbf{(A) } 6 \qquad \textbf{(B) } 7 \qquad \textbf{(C) }12\qquad \textbf{(D) } 14\qquad \textbf{(E) }15$
+\end{enumerate}
+
+\subsection{N15. Argumen Paritas dan Valuasi p-adik (LTE)}
+\begin{enumerate}[resume]
+    % Jawaban: 270 (aime 2020 I problem 12)
+    \item (AIME I 2020 No. 12) Misalkan $n$ bilangan asli terkecil sehingga $149^n-2^n$ habis dibagi $3^3\cdot5^5\cdot7^7.$ Tentukan banyaknya pembagi asli dari $n.$
+\end{enumerate}
+
+\subsection{N18. FPB dan KPK}
+\begin{enumerate}[resume]
+    % Jawaban: D (amc12 2020 A problem 21)
+    \item (AMC 12A 2020 No. 21) Ada berapa banyak bilangan asli $n$ sehingga $n$ merupakan kelipatan dari $5$, dan kelipatan persekutuan terkecil dari $5!$ dan $n$ sama dengan $5$ kali pembagi sekutu terbesar dari $10!$ dan $n?$
+
+    $\textbf{(A) } 12 \qquad \textbf{(B) } 24 \qquad \textbf{(C) } 36 \qquad \textbf{(D) } 48 \qquad \textbf{(E) } 72$
+
+    % Jawaban: D (amc12 2022 A problem 23)
+    \item (AMC 12A 2022 No. 23) Misalkan $h_n$ dan $k_n$ adalah bilangan-bilangan asli relatif prima tunggal sehingga \[\frac{1}{1}+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}=\frac{h_n}{k_n}.\] Misalkan $L_n$ menyatakan kelipatan persekutuan terkecil dari bilangan-bilangan $1, 2, 3, \ldots, n$. Untuk berapa banyak bilangan bulat dengan $1\le{n}\le{22}$ sehingga $k_n<L_n$?
+
+    $\textbf{(A) }0 \qquad\textbf{(B) }3 \qquad\textbf{(C) }7 \qquad\textbf{(D) }8\qquad\textbf{(E) }10$
+
+    % Jawaban: C (amc12 2023 B problem 24)
+    \item (AMC 12B 2023 No. 24) Misalkan $a$, $b$, $c$ dan $d$ adalah bilangan-bilangan asli yang memenuhi semua relasi berikut.
+
+    \[abcd=2^6\cdot 3^9\cdot 5^7\]
+    \[\text{lcm}(a,b)=2^3\cdot 3^2\cdot 5^3\]
+    \[\text{lcm}(a,c)=2^3\cdot 3^3\cdot 5^3\]
+    \[\text{lcm}(a,d)=2^3\cdot 3^3\cdot 5^3\]
+    \[\text{lcm}(b,c)=2^1\cdot 3^3\cdot 5^2\]
+    \[\text{lcm}(b,d)=2^2\cdot 3^3\cdot 5^2\]
+    \[\text{lcm}(c,d)=2^2\cdot 3^3\cdot 5^2\]
+
+    Berapakah $\text{gcd}(a,b,c,d)$?
+
+    $\textbf{(A)}~30\qquad\textbf{(B)}~45\qquad\textbf{(C)}~3\qquad\textbf{(D)}~15\qquad\textbf{(E)}~6$
+
+    % Jawaban: 295 (aime 2021 II problem 9)
+    \item (AIME II 2021 No. 9) Tentukan banyaknya pasangan terurut $(m, n)$ sedemikian sehingga $m$ dan $n$ adalah bilangan asli di himpunan $\{1, 2, ..., 30\}$ dan FPB dari $2^m + 1$ dan $2^n - 1$ bukan $1$.
+
+    % Jawaban: 407 (aime 2020 I problem 10)
+    \item (AIME I 2020 No. 10) Misalkan $m$ dan $n$ bilangan asli yang memenuhi kondisi
+    \begin{itemize}
+        \item $\gcd(m+n,210)=1,$
+        \item $m^m$ adalah kelipatan dari $n^n,$ dan
+        \item $m$ bukan kelipatan dari $n.$
+    \end{itemize}
+    Tentukan nilai terkecil yang mungkin dari $m+n.$
+\end{enumerate}
+
+\section{Esai}
+\subsection{N1. Keterbagian dan Faktor}
+\begin{enumerate}[resume]
+    % Jawaban: [answer] (jjmo final 2026 number 3)
+    \item (JJMO Final 2026 No. 3) Misalkan $n$ adalah bilangan bulat positif dengan sedikitnya $3$ faktor positif, dan misalkan $k$ adalah banyaknya faktor positif dari $n$. Jika ada sebuah barisan $d_{1},d_{2},...,d_{k}$ yang memuat semua faktor positif dari $n$ tepat satu kali dan memenuhi syarat berikut, tentukan semua nilai $n$ yang mungkin.
+    Untuk setiap bilangan bulat $i$ antara $1$ dan $k-1$, $d_{i}+d_{i+1}$ adalah pangkat dari $2$.
+    (Catatan: Pangkat dari $2$ adalah bilangan bulat yang dapat dinyatakan dalam bentuk $2^{m}$ menggunakan bilangan cacah $m$. Selain itu, $2^{0}=1$.)
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2024 number 4 essay)
+    \item (KJMO Second Round 2024 No. 4) Tentukan nilai maksimum bilangan asli $n$ yang memenuhi kondisi berikut.
+
+        (Syarat) Ada bilangan asli $a$, $b$ sedemikian sehingga $\dfrac{a^n + b^n}{n!}$ merupakan bilangan bulat yang tidak lebih dari $100$.
+
+        (Di sini, $n! = 1 \times 2 \times \cdots \times n$.)
+\end{enumerate}
+
+\subsection{N2. Aritmetika Modular}
+\begin{enumerate}[resume]
+    % Jawaban: $11$ (pmo area 2020 number 22 essay)
+    \item (PMO Area 2020 No. 22) Misalkan $a_1, a_2, \dots$ adalah barisan bilangan bulat yang didefinisikan oleh $a_1 = 3$, $a_2 = 3$, dan
+    \[ a_{n+2} = a_{n+1} a_n - a_{n+1} - a_n + 2 \]
+    untuk semua $n \ge 1$. Tentukan sisa ketika $a_{2020}$ dibagi $22$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2021 number 2 essay)
+    \item (KJMO Second Round 2021 No. 2) Barisan $\{a_n\}$ yang semua sukunya bilangan bulat memenuhi semua dari tiga kondisi berikut.
+
+        (i) $a_1 = 2021^{2021}$
+
+        (ii) Untuk bilangan asli $k$ $(k \ge 2)$, $0 \le a_k < k$.
+
+        (iii) Untuk bilangan asli $k$, $a_1 - a_2 + a_3 - a_4 + \cdots + (-1)^{k+1}a_k$ kelipatan $k$.
+
+        Tentukan suku ke-$2021^{2022}$ dari barisan $\{a_n\}$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2022 number 3 essay)
+    \item (KJMO Second Round 2022 No. 3) Diberikan bilangan prima ganjil $p$. Untuk bilangan asli $n$, misalkan $f(n)$ sisa pembagian dengan $p$ dari pembagi terbesar $n$ yang bukan kelipatan $p$. Sebagai contoh, jika $p = 5$ maka $f(6) = 1$, $f(35) = 2$, $f(75) = 3$. Bilangan bulat $a_1$, $a_2$, $\dots$, $a_n$, $\dots$ memenuhi kedua kondisi berikut.
+
+        \begin{itemize}
+            \item $a_1 = 1$
+            \item Untuk setiap bilangan asli $n$, $a_{n+1} = a_n + (-1)^{f(n)+1}$.
+        \end{itemize}
+
+        Tentukan semua bilangan bulat $m$ yang mengakibatkan ada tak berhingga banyak bilangan asli $k$ dengan $m = a_k$.
+\end{enumerate}
+
+\subsection{N3. Persamaan Diophantine}
+\begin{enumerate}[resume]
+    % Jawaban: 476 (iwymic 2021 individual bagian b nomor 2 esai)
+    \item (IWYMIC 2021 Individu B No. 2) Pada sebuah kelas yang terdiri dari 14 anak laki-laki dan 17 anak perempuan, beberapa permen akan dibagikan. Setiap anak laki-laki menerima banyaknya permen yang sama satu sama lain, sedangkan setiap anak perempuan juga menerima banyaknya permen yang sama satu sama lain. Setiap orang menerima setidaknya satu permen, tetapi banyaknya permen yang diterima setiap anak laki-laki boleh berbeda dari yang diterima setiap anak perempuan. Jika jumlah seluruh permen tidak dapat dibagikan ulang dengan cara lain mana pun untuk memenuhi syarat-syarat kita, tentukan banyaknya maksimum permen yang dapat kita miliki.
+
+    % Jawaban: (3, 1, 1, 1, 5) (jjmo final 2024 number 3)
+    \item (JJMO Final 2024 No. 3) Tentukan semua $(n,x,y,z,p)$ dengan $n,x,y,z$ bilangan bulat positif dan $p$ bilangan prima, yang memenuhi
+    $(x^{2}+4y^{2})(y^{2}+4z^{2})(z^{2}+4x^{2})=p^{n}$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2023 number 1 essay)
+    \item (KJMO Second Round 2023 No. 1) Tentukan semua pasangan berurutan $(x, y)$ dari bilangan bulat yang memenuhi persamaan berikut.
+        \[y^2 = x^3 + 2x^2 + 2x + 1\]
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2024 number 1 essay)
+    \item (KJMO Second Round 2024 No. 1) Tentukan semua pasangan berurutan $(x, y, z)$ dari bilangan asli berbeda yang memenuhi persamaan berikut.
+        \[\frac{1}{x+1} + \frac{1}{y+2} + \frac{1}{z+3} = \frac{1}{2}\left(\frac{1}{1} + \frac{1}{2} + \frac{1}{3}\right)\]
+
+    % Jawaban: $(1, 2)$ and $(2, 1)$ (pmo national written 2023 number 1 essay)
+    \item (PMO National 2023 No. 1) Tentukan semua pasangan berurutan $(a, b)$ dari bilangan asli sehingga $a^2 + b^2 + 25 = 15ab$ dan $a^2 + ab + b^2$ adalah bilangan prima.
+\end{enumerate}
+
+\subsection{N4. Bilangan Prima}
+\begin{enumerate}[resume]
+    % Jawaban: (p,q) = (3,2) (jjmo final 2022 number 1)
+    \item (JJMO Final 2022 No. 1) Tentukan semua pasangan bilangan prima $(p,q)$ sehingga $p^{3}+3q^{3}-32$ adalah bilangan prima.
+\end{enumerate}
+
+\subsection{N5. Bilangan Kuadrat dan Pangkat Sempurna}
+\begin{enumerate}[resume]
+    % Jawaban: yes, such x exists (construction) (iwymic 2026 team nomor 2 esai)
+    \item (IWYMIC 2026 Beregu No. 2) Tentukan apakah ada bilangan asli $x$ sehingga masing-masing dari bilangan berikut
+    \[x,\quad 2x,\quad 3x,\quad 4x\quad\text{and}\quad 5x\]
+    adalah pangkat sempurna. Berikan satu contoh dari bilangan bulat $x$ semacam itu dan jelaskan bagaimana Anda memperolehnya.
+
+    (Catatan: $a^i$ adalah pangkat sempurna di mana $a$ dan $i$ adalah bilangan asli dan $i>1$.)
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2025 number 2 essay)
+    \item (KJMO Second Round 2025 No. 2) Tunjukkan bahwa tidak ada bilangan asli $n$ yang memenuhi kondisi berikut.
+
+        (Syarat) $n \cdot 4^n + 9$ merupakan kuadrat sempurna.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2023 number 3 essay)
+    \item (KJMO Second Round 2023 No. 3) Bilangan asli $a_1$, $a_2$, $\dots$, $a_{2023}$ memenuhi kedua kondisi berikut.
+
+        \begin{itemize}
+            \item $a_1 = 5$, $a_2 = 25$
+            \item Untuk bilangan asli $n = 1, 2, \dots, 2021$, $a_{n+2} = 7a_{n+1} - a_n - 6$.
+        \end{itemize}
+
+        Tunjukkan bahwa ada bilangan bulat $x$, $y$ yang memenuhi $a_{2023} = x^2 + y^2$.
+\end{enumerate}
+
+\subsection{N7. Faktorial dan Koefisien Binomial}
+\begin{enumerate}[resume]
+    % Jawaban: 28 (iwymic 2021 individual bagian b nomor 3 esai)
+    \item (IWYMIC 2021 Individu B No. 3) Misalkan $M$ dan $N$ adalah bilangan cacah sehingga $C^{2021}_{1010}$ habis dibagi $2^M\times3^N$. Tentukan jumlah dari semua nilai $M+N$ yang mungkin. (Catatan: $C^{2021}_{1010}$ merujuk pada kombinasi dari 2021 benda yang diambil 1010 dalam satu waktu tanpa pengulangan.)
+\end{enumerate}
+
+\subsection{N8. Digit dan Representasi Basis}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (pmo national written 2021 number 5 essay)
+    \item (PMO National 2021 No. 5) Bilangan asli disebut beruntung jika habis dibagi 7, dan jumlah digit-digitnya juga habis dibagi 7. Tetapkan bilangan asli $n$. Tunjukkan bahwa ada bilangan bulat beruntung $\ell$ sehingga $|n - \ell| \le 70$.
+\end{enumerate}
+
+\subsection{N11. Bilangan Rasional dan Irasional}
+\begin{enumerate}[resume]
+    % Jawaban: 1681 (iwymic 2022 individual bagian b nomor 3 esai)
+    \item (IWYMIC 2022 Individu B No. 3) Misalkan $\overline{abcd}$ adalah bilangan empat digit, di mana $a,c\ne0$, sehingga $\dfrac{\sqrt{\overline{abcd}}}{\sqrt{\overline{ab}}+\sqrt{\overline{cd}}}$ adalah bilangan rasional. Tentukan semua nilai $\overline{abcd}$ yang mungkin.
+
+    % Jawaban: all $n \ne 2$ (pmo national written 2022 number 5 essay)
+    \item (PMO National 2022 No. 5) Tentukan semua bilangan asli $n$ yang memiliki himpunan tepat $n$ bilangan asli berbeda, yang tidak satu pun melebihi $n^2$, yang kebalikan-kebalikannya berjumlah $1$.
+\end{enumerate}
+
+\subsection{N12. Induksi dan Infinite Descent}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (iwymic 2025 individual bagian b nomor 1 esai)
+    \item (IWYMIC 2025 Individu B No. 1) Misalkan $n$ adalah sebarang bilangan bulat di mana $n\ge2$. Kini, tinjaulah semua pecahan dalam bentuk $\dfrac{1}{pq}$, di mana $\gcd(p,q)=1$, $0<p<q\le n$, dan $p+q>n$. Buktikan bahwa jumlah dari semua pecahan tersebut adalah $\dfrac{1}{2}$.
+\end{enumerate}
+
+\subsection{N14. Konstruksi}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (kjmo second round 2020 number 1 essay)
+    \item (KJMO Second Round 2020 No. 1) Bilangan bulat $n$ adalah bilangan yang dinyatakan sebagai jumlah dari sebanyak genap bilangan asli berbeda, masing-masing tidak lebih dari $2000$. Di antara bilangan asli yang tidak lebih dari $1 + 2 + \cdots + 2000$, tentukan semua yang tidak mungkin menjadi nilai $n$.
+\end{enumerate}
+
+\subsection{N17. Persamaan Fungsional atas Bilangan Asli}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (kjmo second round 2022 number 4 essay)
+    \item (KJMO Second Round 2022 No. 4) Tentukan semua fungsi $f : \mathbb{N} \to \mathbb{N}$ yang memenuhi kondisi berikut. (Di sini, $\mathbb{N}$ adalah himpunan semua bilangan asli.)
+
+        (Syarat) Untuk setiap pasangan bilangan asli $x$, $y$, $\dfrac{f(x+y) - f(x)}{f(y)}$ adalah bilangan asli yang tidak lebih dari $2022^{2022}$.
+\end{enumerate}
+
+\subsection{N18. FPB dan KPK}
+\begin{enumerate}[resume]
+    % Jawaban: $k = 2, 3, 5, 6, 8, 12, 20, 36, 68, 132, 260, 516, 1028$ (pmo area 2024 number 22 essay)
+    \item (PMO Area 2024 No. 22) Tentukan semua bilangan asli $k$ kurang dari $2024$ yang membuat $4n + 1$ dan $kn + 1$ relatif prima untuk semua bilangan bulat $n$.
+
+    % Jawaban: UNSOLVED (jjmo final 2020 number 3)
+    \item (JJMO Final 2020 No. 3) Tentukan semua tripel bilangan bulat positif $(a,b,c)$ sehingga kelipatan persekutuan terkecil dari $a$, $b$, dan $c$ adalah $\frac{ab+bc+ca}{4}$.
+\end{enumerate}
+
+\end{document}

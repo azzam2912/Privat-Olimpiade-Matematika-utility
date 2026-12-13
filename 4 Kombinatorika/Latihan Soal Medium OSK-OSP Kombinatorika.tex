@@ -1,0 +1,677 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,intersections,angles,quotes,patterns}
+
+\begin{document}
+
+\title{Latihan Soal Medium OSK-OSP Kombinatorika}
+\maketitle
+
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+
+\newpage
+
+\section{Isian Singkat}
+\subsection{C1. Prinsip Pencacahan Dasar}
+\begin{enumerate}[resume]
+    % Jawaban: C (amc12 2025 A problem 18)
+    \item (AMC 12A 2025 No. 18) Ada berapa banyak tripel terurut $(x, y, z)$ dari bilangan-bilangan asli berbeda yang kurang dari atau sama dengan $8$ yang memenuhi $xy > z$, $xz > y$, dan $yz > x$?
+
+    $\textbf{(A)}~36 \qquad \textbf{(B)}~84 \qquad \textbf{(C)}~186 \qquad \textbf{(D)}~336 \qquad \textbf{(E)}~486$
+
+    % Jawaban: A (amc12 2021 Fall B problem 20)
+    \item (AMC 12B Fall 2021 No. 20) Sebuah kubus dibangun dari $4$ kubus satuan putih dan $4$ kubus satuan biru. Ada berapa banyak cara berbeda untuk membangun kubus $2 \times 2 \times 2$ menggunakan kubus-kubus yang lebih kecil ini? (Dua konstruksi dianggap sama jika yang satu dapat diputar agar cocok dengan yang lain.)
+
+    $(\textbf{A})\: 7\qquad(\textbf{B}) \: 8\qquad(\textbf{C}) \: 9\qquad(\textbf{D}) \: 10\qquad(\textbf{E}) \: 11$
+
+    % Jawaban: D (amc12 2021 Fall A problem 22)
+    \item (AMC 12A Fall 2021 No. 22) Azar dan Carl bermain tic-tac-toe. Azar menempatkan sebuah $X$ pada salah satu kotak dalam sebuah larik $3$-kali-$3$ kotak, lalu Carl menempatkan sebuah $O$ pada salah satu kotak yang tersisa. Setelah itu, Azar menempatkan sebuah $X$ pada salah satu kotak yang tersisa, dan seterusnya sampai semua 9 kotak terisi atau salah satu pemain memiliki 3 simbolnya berderet, horizontal, vertikal, atau diagonal, mana pun yang lebih dulu, dalam hal ini pemain tersebut memenangkan permainan. Misalkan para pemain melakukan langkah mereka secara acak, alih-alih mengikuti strategi yang rasional, dan Carl memenangkan permainan ketika ia menempatkan $O$ ketiganya. Ada berapa banyak cara papan dapat terlihat setelah permainan selesai?
+
+    $\textbf{(A) } 36 \qquad\textbf{(B) } 112 \qquad\textbf{(C) } 120 \qquad\textbf{(D) } 148 \qquad\textbf{(E) } 160$
+
+    % Jawaban: C (amc12 2024 A problem 22)
+    \item (AMC 12A 2024 No. 22) Gambar di bawah menunjukkan sebuah kisi bertitik selebar $8$ sel dan setinggi $3$ sel yang terdiri dari persegi-persegi $1\times1$. Carl menempatkan tusuk gigi 1-inci sepanjang beberapa sisi dari persegi-persegi untuk membuat sebuah loop tertutup yang tidak memotong dirinya sendiri. Bilangan-bilangan pada sel-sel menunjukkan banyaknya sisi dari persegi tersebut yang harus ditutupi oleh tusuk gigi, dan sebarang banyaknya tusuk gigi dibolehkan jika tidak ada bilangan yang ditulis. Dengan berapa banyak cara Carl dapat menempatkan tusuk-tusuk gigi?
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.7]
+    \foreach \i in {0,...,8} {
+      \draw[dotted] (\i,0) -- (\i,3);
+    }
+    \foreach \i in {0,...,3} {
+      \draw[dotted] (0,\i) -- (8,\i);
+    }
+    \foreach \i in {0,...,7} {
+      \node at (\i+0.5,1.5) {1};
+    }
+    \end{tikzpicture}
+    \end{figure}
+
+    $\textbf{(A) }130\qquad\textbf{(B) }144\qquad\textbf{(C) }146\qquad\textbf{(D) }162\qquad\textbf{(E) }196$
+
+    % Jawaban: A (amc12 2023 B problem 23)
+    \item (AMC 12B 2023 No. 23) Ketika $n$ dadu enam sisi standar dilempar, hasil kali dari angka-angka yang dilempar dapat berupa sebarang dari $936$ nilai yang mungkin. Berapakah $n$?
+
+    $\textbf{(A)}~11\qquad\textbf{(B)}~6\qquad\textbf{(C)}~8\qquad\textbf{(D)}~10\qquad\textbf{(E)}~9$
+
+    % Jawaban: E (amc12 2022 A problem 24)
+    \item (AMC 12A 2022 No. 24) Ada berapa banyak string dengan panjang $5$ yang dibentuk dari digit-digit $0$, $1$, $2$, $3$, $4$ sehingga untuk setiap $j \in \{1,2,3,4\}$, sedikitnya $j$ dari digit-digitnya kurang dari $j$? (Sebagai contoh, $02214$ memenuhi syarat ini
+    karena memuat sedikitnya $1$ digit kurang dari $1$, sedikitnya $2$ digit kurang dari $2$, sedikitnya $3$ digit kurang
+    dari $3$, dan sedikitnya $4$ digit kurang dari $4$. String $23404$ tidak memenuhi syarat karena tidak
+    memuat sedikitnya $2$ digit kurang dari $2$.)
+
+    $\textbf{(A) }500\qquad\textbf{(B) }625\qquad\textbf{(C) }1089\qquad\textbf{(D) }1199\qquad\textbf{(E) }1296$
+
+    % Jawaban: 228 (aime 2022 I problem 6)
+    \item (AIME I 2022 No. 6) Tentukan banyaknya pasangan terurut dari bilangan bulat $(a,b)$ sedemikian sehingga barisan
+    \[3,4,5,a,b,30,40,50\]
+    naik tegas dan tidak ada himpunan empat suku (tidak harus berurutan) yang membentuk barisan aritmetika.
+
+    % Jawaban: 090 (aime 2020 II problem 9)
+    \item (AIME II 2020 No. 9) Saat menonton pertunjukan, Ayako, Billy, Carlos, Dahlia, Ehuang, dan Frank duduk berurutan dalam sebaris enam kursi. Selama jeda, mereka pergi ke dapur untuk camilan. Ketika kembali, mereka duduk di keenam kursi tersebut sedemikian sehingga jika dua dari mereka duduk bersebelahan sebelum jeda, maka mereka tidak duduk bersebelahan setelah jeda. Tentukan banyaknya urutan duduk yang mungkin dapat mereka pilih setelah jeda.
+
+    % Jawaban: 144 (aime 2023 II problem 10)
+    \item (AIME II 2023 No. 10) Misalkan $N$ banyaknya cara menempatkan bilangan bulat $1$ hingga $12$ pada $12$ sel kisi $2 \times 6$ sehingga untuk sebarang dua sel yang berbagi sisi, selisih antara bilangan-bilangan pada sel-sel tersebut tidak habis dibagi $3.$ Salah satu cara untuk melakukannya ditunjukkan di bawah. Tentukan banyaknya pembagi asli dari $N.$
+    \[\begin{array}{|c|c|c|c|c|c|} \hline
+    \,1\, & \,3\, & \,5\, & \,7\, & \,9\, & 11 \\ \hline
+    \,2\, & \,4\, & \,6\, & \,8\, & 10 & 12 \\ \hline
+    \end{array}\]
+
+    % Jawaban: 081 (aime 2025 I problem 10)
+    \item (AIME I 2025 No. 10) $27$ sel dari kisi $3 \times 9$ diisi menggunakan bilangan $1$ hingga $9$ sehingga setiap baris memuat $9$ bilangan berbeda, dan masing-masing dari tiga blok $3 \times 3$ yang digarisbawahi tebal pada contoh di bawah memuat $9$ bilangan berbeda, seperti pada tiga baris pertama teka-teki Sudoku.
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.8]
+    \draw (0,0) grid (9,3);
+    \draw[line width=1.5pt] (0,0)--(9,0)--(9,3)--(0,3)--cycle;
+    \draw[line width=1.5pt] (3,0)--(3,3);
+    \draw[line width=1.5pt] (6,0)--(6,3);
+    \foreach \x/\v in {0/5,1/6,2/1,3/8,4/4,5/7,6/9,7/2,8/3} \node at (\x+0.5,0.5) {\v};
+    \foreach \x/\v in {0/3,1/7,2/9,3/5,4/2,5/1,6/6,7/8,8/4} \node at (\x+0.5,1.5) {\v};
+    \foreach \x/\v in {0/4,1/2,2/8,3/9,4/6,5/3,6/1,7/7,8/5} \node at (\x+0.5,2.5) {\v};
+    \end{tikzpicture}
+    \end{figure}
+
+    Banyaknya cara berbeda mengisi kisi semacam itu dapat ditulis sebagai $p^a \cdot q^b \cdot r^c \cdot s^d$ dengan $p$, $q$, $r$, dan $s$ bilangan prima berbeda dan $a$, $b$, $c$, $d$ bilangan asli. Tentukan $p \cdot a + q \cdot b + r \cdot c + s \cdot d$.
+\end{enumerate}
+
+\subsection{C2. Kombinasi, Himpunan, dan Partisi}
+\begin{enumerate}[resume]
+    % Jawaban: C (amc12 2025 A problem 23)
+    \item (AMC 12A 2025 No. 23) Sebut sebuah bilangan asli \emph{adil} jika tidak ada digit yang digunakan lebih dari sekali, tidak memiliki angka $0$, dan tidak ada digit yang bersebelahan dengan dua digit yang lebih besar. Sebagai contoh, $196, 23,$ dan $12463$ adil, tetapi $1546, 320$ dan $34321$ tidak. Ada berapa banyak bilangan asli adil?
+
+    $\textbf{(A) } 511 \qquad \textbf{(B) } 2584 \qquad \textbf{(C) } 9841 \qquad \textbf{(D) } 17711 \qquad \textbf{(E) } 19682$
+
+    % Jawaban: C (amc12 2023 A problem 24)
+    \item (AMC 12A 2023 No. 24) Misalkan $K$ adalah banyaknya barisan $A_1$, $A_2$, $\dots$, $A_n$ sehingga $n$ adalah sebuah bilangan asli kurang dari atau sama dengan $10$, masing-masing $A_i$ adalah sebuah subhimpunan dari $\{1, 2, 3, \dots, 10\}$, dan $A_{i-1}$ adalah sebuah subhimpunan dari $A_i$ untuk setiap $i$ antara $2$ dan $n$, inklusif. Sebagai contoh, $\{\}$, $\{5, 7\}$, $\{2, 5, 7\}$, $\{2, 5, 7\}$, $\{2, 5, 6, 7, 9\}$ adalah salah satu barisan semacam itu, dengan $n = 5$. Berapakah sisa ketika $K$ dibagi $10$?
+
+    $\textbf{(A) } 1 \qquad \textbf{(B) } 3 \qquad \textbf{(C) } 5 \qquad \textbf{(D) } 7 \qquad \textbf{(E) } 9$
+
+    % Jawaban: E (amc12 2021 Fall A problem 25)
+    \item (AMC 12A Fall 2021 No. 25) Misalkan $m\ge 5$ adalah sebuah bilangan bulat ganjil, dan misalkan $D(m)$ menyatakan banyaknya quadrupel $(a_1, a_2, a_3, a_4)$ dari bilangan-bilangan bulat berbeda dengan $1\le a_i \le m$ untuk semua $i$ sehingga $m$ membagi $a_1+a_2+a_3+a_4$. Ada sebuah polinomial
+    \[q(x) = c_3x^3+c_2x^2+c_1x+c_0\]sehingga $D(m) = q(m)$ untuk semua bilangan bulat ganjil $m\ge 5$. Berapakah $c_1?$
+
+    $\textbf{(A)}\ {-}6\qquad\textbf{(B)}\ {-}1\qquad\textbf{(C)}\ 4\qquad\textbf{(D)}\ 6\qquad\textbf{(E)}\ 11$
+
+    % Jawaban: 454 (aime 2021 II problem 6)
+    \item (AIME II 2021 No. 6) Untuk sebarang himpunan berhingga $S$, misalkan $|S|$ menyatakan banyaknya elemen di $S$. Tentukan banyaknya pasangan terurut $(A,B)$ sedemikian sehingga $A$ dan $B$ adalah subhimpunan (tidak harus berbeda) dari $\{1,2,3,4,5\}$ yang memenuhi
+    \[|A| \cdot |B| = |A \cap B| \cdot |A \cup B|\]
+
+    % Jawaban: 055 (aime 2024 II problem 6)
+    \item (AIME II 2024 No. 6) Alice memilih himpunan $A$ dari bilangan asli. Kemudian Bob mendaftar semua himpunan berhingga tak kosong $B$ dari bilangan asli dengan sifat bahwa elemen terbesar dari $B$ termasuk dalam $A$. Daftar Bob memiliki $2024$ himpunan. Tentukan jumlah elemen-elemen dari $A$.
+
+    % Jawaban: 081 (aime 2020 I problem 7)
+    \item (AIME I 2020 No. 7) Sebuah klub yang terdiri dari $11$ pria dan $12$ wanita perlu memilih sebuah komite dari antara anggotanya sehingga banyaknya wanita pada komite satu lebih banyak daripada banyaknya pria pada komite. Komite dapat memiliki anggota sesedikit $1$ orang atau sebanyak $23$ orang. Misalkan $N$ banyaknya komite semacam itu yang dapat dibentuk. Tentukan jumlah bilangan prima yang membagi $N.$
+
+    % Jawaban: 081 (aime 2023 II problem 11)
+    \item (AIME II 2023 No. 11) Tentukan banyaknya kumpulan $16$ subhimpunan berbeda dari $\{1,2,3,4,5\}$ dengan sifat bahwa untuk sebarang dua subhimpunan $X$ dan $Y$ dalam kumpulan, $X \cap Y \not= \emptyset.$
+
+    % Jawaban: 235 (aime 2023 I problem 11)
+    \item (AIME I 2023 No. 11) Tentukan banyaknya subhimpunan dari $\{1,2,3,\ldots,10\}$ yang memuat tepat satu pasang bilangan bulat berurutan. Contoh subhimpunan semacam itu adalah $\{\mathbf{1},\mathbf{2},5\}$ dan $\{1,3,\mathbf{6},\mathbf{7},10\}.$
+
+    % Jawaban: 245 (aime 2022 I problem 12)
+    \item (AIME I 2022 No. 12) Untuk sebarang himpunan berhingga $X,$ misalkan $|X|$ menyatakan banyaknya elemen di $X.$ Definisikan
+    \[S_n = \sum |A \cap B|,\]
+    dengan jumlah diambil atas semua pasangan terurut $(A,B)$ sedemikian sehingga $A$ dan $B$ adalah subhimpunan dari $\{1,2,3,\ldots,n\}$ dengan $|A|=|B|.$ Sebagai contoh, $S_2 = 4$ karena jumlah diambil atas pasangan-pasangan subhimpunan
+    \[(A,B) \in \left\{(\emptyset,\emptyset),(\{1\},\{1\}),(\{1\},\{2\}),(\{2\},\{1\}),(\{2\},\{2\}),(\{1,2\},\{1,2\})\right\},\]
+    sehingga $S_2 = 0+1+0+0+1+2=4.$ Misalkan $\frac{S_{2022}}{S_{2021}} = \frac{p}{q},$ dengan $p$ dan $q$ bilangan asli yang relatif prima. Tentukan sisa pembagian jika $p+q$ dibagi $1000.$
+\end{enumerate}
+
+\subsection{C4. Peluang}
+\begin{enumerate}[resume]
+    % Jawaban: E (amc12 2021 Fall A problem 18)
+    \item (AMC 12A Fall 2021 No. 18) Masing-masing dari $20$ bola dilemparkan secara bebas dan acak ke dalam salah satu dari $5$ tempat sampah. Misalkan $p$ adalah peluang bahwa suatu tempat sampah berakhir dengan $3$ bola, yang lain dengan $5$ bola, dan tiga lainnya masing-masing dengan $4$ bola. Misalkan $q$ adalah peluang bahwa setiap tempat sampah berakhir dengan $4$ bola. Berapakah $\frac{p}{q}$?
+
+    $\textbf{(A)}\ 1 \qquad\textbf{(B)}\  4 \qquad\textbf{(C)}\  8 \qquad\textbf{(D)}\  12 \qquad\textbf{(E)}\ 16$
+
+    % Jawaban: D (amc12 2025 B problem 18)
+    \item (AMC 12B 2025 No. 18) Awnik berulang-ulang memainkan sebuah permainan yang memiliki peluang menang $\frac{1}{3}$. Hasil-hasil permainan saling bebas. Berapakah nilai harapan dari banyaknya permainan yang akan ia mainkan sampai ia telah menang maupun kalah sedikitnya sekali?
+
+    $\textbf{(A) } \frac{5}{2} \qquad \textbf{(B) } 3 \qquad \textbf{(C) } \frac{16}{5} \qquad \textbf{(D) } \frac{7}{2} \qquad \textbf{(E) } \frac{15}{4}$
+
+    % Jawaban: B (amc12 2021 B problem 19)
+    \item (AMC 12B 2021 No. 19) Dua dadu seimbang, masing-masing dengan sedikitnya $6$ sisi, dilempar. Pada setiap sisi dari masing-masing dadu tercetak sebuah bilangan bulat berbeda dari $1$ sampai banyaknya sisi pada dadu tersebut, inklusif. Peluang melempar jumlah $7$ adalah $\frac34$ dari peluang melempar jumlah $10,$ dan peluang melempar jumlah $12$ adalah $\frac{1}{12}$. Berapakah banyaknya sisi terkecil yang mungkin pada kedua dadu digabungkan?
+
+    $\textbf{(A) }16 \qquad \textbf{(B) }17 \qquad \textbf{(C) }18\qquad \textbf{(D) }19 \qquad \textbf{(E) }20$
+
+    % Jawaban: D (amc12 2020 B problem 20)
+    \item (AMC 12B 2020 No. 20) Dua kubus berbeda dengan ukuran yang sama akan dicat, dengan warna dari setiap sisi dipilih secara bebas dan acak menjadi hitam atau putih. Berapakah peluang bahwa setelah dicat, kubus-kubus tersebut dapat diputar sehingga tampak identik?
+
+    $\textbf{(A)}\ \frac{9}{64} \qquad\textbf{(B)}\ \frac{289}{2048} \qquad\textbf{(C)}\  \frac{73}{512} \qquad\textbf{(D)}\ \frac{147}{1024} \qquad\textbf{(E)}\ \frac{589}{4096}$
+
+    % Jawaban: E (amc12 2023 B problem 20)
+    \item (AMC 12B 2023 No. 20) Cyrus si katak melompat $2$ satuan ke suatu arah, lalu $2$ satuan lagi ke arah lain. Berapakah peluang bahwa ia mendarat kurang dari $1$ satuan jauhnya dari posisi awalnya?
+
+    $\textbf{(A)}~\frac{1}{6}\qquad\textbf{(B)}~\frac{1}{5}\qquad\textbf{(C)}~\frac{\sqrt{3}}{8}\qquad\textbf{(D)}~\frac{\arctan \frac{1}{2}}{\pi}\qquad\textbf{(E)}~\frac{2\arcsin \frac{1}{4}}{\pi}$
+
+    % Jawaban: E (amc12 2025 B problem 20)
+    \item (AMC 12B 2025 No. 20) Seekor katak melompat sepanjang garis bilangan menurut aturan-aturan berikut:
+
+    \begin{itemize}
+    \item Ia mulai di $0$.
+    \item Jika ia berada di $0$, maka ia bergerak ke $1$ dengan peluang $\frac 12$ dan menghilang dengan peluang $\frac 12$.
+    \item Untuk $n=1,2,3$, jika ia berada di $n$, maka ia bergerak ke $n+1$ dengan peluang $\frac 14$, ke $n-1$ dengan peluang $\frac 14$, dan menghilang dengan peluang $\frac 12.{}$
+    \end{itemize}
+
+    Berapakah peluang bahwa katak mencapai $4$?
+
+    $\textbf{(A) } \frac1{101} \qquad \textbf{(B) } \frac 1{100} \qquad \textbf{(C) } \frac1{99} \qquad \textbf{(D) } \frac1{98} \qquad \textbf{(E) } \frac1{97}$
+
+    % Jawaban: A (amc12 2023 A problem 21)
+    \item (AMC 12A 2023 No. 21) Jika $A$ dan $B$ adalah titik-titik sudut dari sebuah polihedron, definisikan jarak $d(A, B)$ sebagai banyaknya rusuk minimum dari polihedron yang harus dilalui untuk menghubungkan $A$ dan $B$. Sebagai contoh, jika $\overline{AB}$ adalah sebuah rusuk dari polihedron, maka $d(A, B) = 1$, tetapi jika $\overline{AC}$ dan $\overline{CB}$ adalah rusuk-rusuk dan $\overline{AB}$ bukan rusuk, maka $d(A, B) = 2$. Misalkan $Q$, $R$, dan $S$ adalah titik-titik sudut berbeda yang dipilih secara acak dari sebuah ikosahedron beraturan (polihedron beraturan yang terdiri dari 20 segitiga sama sisi). Berapakah peluang bahwa $d(Q, R) > d(R, S)$?
+
+    $\textbf{(A)}~\frac{7}{22}\qquad\textbf{(B)}~\frac13\qquad\textbf{(C)}~\frac38\qquad\textbf{(D)}~\frac5{12}\qquad\textbf{(E)}~\frac12$
+
+    % Jawaban: C (amc12 2022 B problem 22)
+    \item (AMC 12B 2022 No. 22) Semut Amelia mulai pada garis bilangan di $0$ dan merangkak dengan cara berikut. Untuk $n=1,2,3,$ Amelia memilih sebuah durasi waktu $t_n$ dan sebuah pertambahan $x_n$ secara bebas dan acak seragam dari interval $(0,1).$ Selama langkah ke-$n$ dari proses, Amelia bergerak $x_n$ satuan ke arah positif, menggunakan waktu $t_n$ menit. Jika total waktu yang telah berlalu telah melebihi $1$ menit selama langkah ke-$n$, ia berhenti pada akhir langkah tersebut; jika tidak, ia melanjutkan dengan langkah berikutnya, dengan paling banyak $3$ langkah seluruhnya. Berapakah peluang bahwa posisi Amelia ketika ia berhenti akan lebih besar dari $1$?
+
+    $\textbf{(A) }\frac{1}{3} \qquad \textbf{(B) }\frac{1}{2} \qquad \textbf{(C) }\frac{2}{3} \qquad \textbf{(D) }\frac{3}{4} \qquad \textbf{(E) }\frac{5}{6}$
+
+    % Jawaban: E (amc12 2025 A problem 22)
+    \item (AMC 12A 2025 No. 22) Tiga bilangan real dipilih secara bebas dan acak seragam antara $0$ dan $1$. Berapakah peluang bahwa yang terbesar dari ketiga bilangan ini lebih besar dari $2$ kali masing-masing dari dua bilangan lainnya? (Dengan kata lain, jika bilangan-bilangan yang dipilih adalah $a \geq b \geq c$, maka $a > 2b$.)
+
+    $\textbf{(A)}~\frac{1}{12}\qquad\textbf{(B)}~\frac19\qquad\textbf{(C)}~\frac18\qquad\textbf{(D)}~\frac16\qquad\textbf{(E)}~\frac14$
+
+    % Jawaban: A (amc12 2021 B problem 23)
+    \item (AMC 12B 2021 No. 23) Tiga bola dilemparkan secara acak dan bebas ke dalam tempat-tempat sampah yang bernomor bilangan-bilangan asli sehingga untuk setiap bola, peluang bahwa bola tersebut dilemparkan ke tempat sampah $i$ adalah $2^{-i}$ untuk $i=1,2,3,....$ Lebih dari satu bola boleh berada pada setiap tempat sampah. Peluang bahwa bola-bola tersebut berakhir berjarak sama pada tempat-tempat sampah berbeda adalah $\frac pq,$ dengan $p$ dan $q$ bilangan asli yang relatif prima. (Sebagai contoh, bola-bola tersebut berjarak sama jika dilemparkan ke tempat-tempat sampah $3,17,$ dan $10.$) Berapakah $p+q?$
+
+    $\textbf{(A) }55 \qquad \textbf{(B) }56 \qquad \textbf{(C) }57\qquad \textbf{(D) }58 \qquad \textbf{(E) }59$
+
+    % Jawaban: A (amc12 2024 B problem 25)
+    \item (AMC 12B 2024 No. 25) Pablo akan menghias masing-masing dari $6$ bola putih identik dengan pola garis atau pola titik, menggunakan cat merah atau biru. Ia akan memutuskan warna dan pola untuk setiap bola dengan melempar sebuah koin seimbang untuk masing-masing dari $12$ keputusan yang harus ia buat. Setelah cat mengering, ia akan menempatkan $6$ bola ke dalam sebuah guci. Frida akan memilih secara acak satu bola dari guci dan mencatat warna dan polanya. Peristiwa-peristiwa ``bola yang dipilih Frida berwarna merah'' dan ``bola yang dipilih Frida bergaris'' mungkin bebas atau tidak, tergantung pada hasil lemparan-lemparan koin Pablo. Peluang bahwa kedua peristiwa ini bebas dapat ditulis sebagai $\frac mn,$ dengan $m$ dan $n$ bilangan asli yang relatif prima. Berapakah $m?$ (Ingat bahwa dua peristiwa $A$ dan $B$ bebas jika $P(A \text{ dan }B) = P(A) \cdot P(B).$)
+
+    $\textbf{(A) } 243 \qquad \textbf{(B) } 245 \qquad \textbf{(C) } 247 \qquad \textbf{(D) } 249\qquad \textbf{(E) } 251$
+
+    % Jawaban: 035 (aime 2023 II problem 6)
+    \item (AIME II 2023 No. 6) Perhatikan daerah berbentuk L yang dibentuk oleh tiga persegi satuan yang digabungkan pada sisi-sisinya, seperti yang ditunjukkan di bawah. Dua titik $A$ dan $B$ dipilih saling bebas dan seragam secara acak dari dalam daerah. Peluang bahwa titik tengah $\overline{AB}$ juga terletak di dalam daerah berbentuk L ini dapat dinyatakan sebagai $\frac{m}{n},$ dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n.$
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=2]
+            \draw (0,0)--(2,0)--(2,1)--(1,1)--(1,2)--(0,2)--cycle;
+            \draw[dashed] (0,1)--(1,1)--(1,0);
+        \end{tikzpicture}
+    \end{figure}
+\end{enumerate}
+
+\subsection{C5. Rekursi dan Fungsi Pembangkit}
+\begin{enumerate}[resume]
+    % Jawaban: 907 (aime 2025 II problem 10)
+    \item (AIME II 2025 No. 10) Enam belas kursi disusun dalam sebaris. Delapan orang masing-masing memilih kursi untuk diduduki sehingga tidak ada orang yang duduk di sebelah dua orang lain. Misalkan $N$ banyaknya subhimpunan dari $16$ kursi yang dapat dipilih. Tentukan sisa pembagian jika $N$ dibagi $1000$.
+\end{enumerate}
+
+\subsection{C6. Pencacahan Fungsi dan Permutasi Khusus}
+\begin{enumerate}[resume]
+    % Jawaban: D (amc12 2022 A problem 19)
+    \item (AMC 12A 2022 No. 19) Misalkan $13$ kartu bernomor $1, 2, 3, \ldots, 13$ disusun berderet. Tugasnya adalah mengambil kartu-kartu tersebut dalam urutan numerik menaik, bekerja berulang-ulang dari kiri ke kanan. Pada contoh di bawah, kartu-kartu $1, 2, 3$ diambil pada lintasan pertama, $4$ dan $5$ pada lintasan kedua, $6$ pada lintasan ketiga, $7, 8, 9, 10$ pada lintasan keempat, dan $11, 12, 13$ pada lintasan kelima. Untuk berapa banyak dari $13!$ kemungkinan urutan kartu sehingga $13$ kartu tersebut diambil dalam tepat dua lintasan?
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.3]
+    \foreach \x/\lab in {0/7,3/11,6/8,9/6,12/4,15/5,18/9,21/12,24/1,27/13,30/10,33/2,36/3} {
+      \draw (\x,0) rectangle (\x+2,3);
+      \node at (\x+1,1.5) {\lab};
+    }
+    \end{tikzpicture}
+    \end{figure}
+
+    $\textbf{(A) } 4082 \qquad \textbf{(B) } 4095 \qquad \textbf{(C) } 4096 \qquad \textbf{(D) } 8178 \qquad \textbf{(E) } 8191$
+
+    % Jawaban: 396 (aime 2026 I problem 7)
+    \item (AIME I 2026 No. 7) Tentukan banyaknya fungsi $\pi$ yang memetakan himpunan $A=\{1,2,3,4,5,6\}$ pada $A$ sedemikian sehingga untuk setiap $a\in A$,
+    \[\pi(\pi(\pi(\pi(\pi(\pi(a))))))=a.\]
+\end{enumerate}
+
+\subsection{C7. Kombinatorika Grid, Kisi, dan Geometri Diskrit}
+\begin{enumerate}[resume]
+    % Jawaban: E (amc12 2021 B problem 25)
+    \item (AMC 12B 2021 No. 25) Misalkan $S$ adalah himpunan titik-titik kisi pada bidang koordinat, yang kedua koordinatnya adalah bilangan-bilangan bulat antara $1$ dan $30,$ inklusif. Tepat $300$ titik di $S$ terletak pada atau di bawah sebuah garis dengan persamaan $y=mx.$ Nilai-nilai $m$ yang mungkin terletak pada sebuah interval dengan panjang $\frac ab,$ dengan $a$ dan $b$ bilangan asli yang relatif prima. Berapakah $a+b?$
+
+    $\textbf{(A) }31 \qquad \textbf{(B) }47 \qquad \textbf{(C) }62\qquad \textbf{(D) }72 \qquad \textbf{(E) }85$
+
+    % Jawaban: 294 (aime 2024 I problem 6)
+    \item (AIME I 2024 No. 6) Perhatikan lintasan-lintasan panjang $16$ yang mengikuti garis-garis dari sudut kiri bawah ke sudut kanan atas pada kisi $8\times 8$. Tentukan banyaknya lintasan semacam itu yang berubah arah tepat empat kali, seperti pada contoh-contoh yang ditunjukkan di bawah.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=.4]
+        \draw (0,0) grid (8,8);
+        \draw[line width=2pt,red] (0,0) -- (2,0) -- (2,3) -- (5,3) -- (5,8) -- (8,8);
+        \end{tikzpicture}
+        \qquad
+        \begin{tikzpicture}[scale=.4]
+        \draw (0,0) grid (8,8);
+        \draw[line width=2pt,red] (0,0) -- (0,3) -- (3,3) -- (3,5) -- (8,5) -- (8,8);
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 244 (aime 2022 II problem 9)
+    \item (AIME II 2022 No. 9) Misalkan $\ell_A$ dan $\ell_B$ dua garis sejajar berbeda. Untuk bilangan asli $m$ dan $n$, titik-titik berbeda $A_1, A_2, A_3, \ldots, A_m$ terletak pada $\ell_A$, dan titik-titik berbeda $B_1, B_2, B_3, \ldots, B_n$ terletak pada $\ell_B$. Selain itu, ketika ruas $\overline{A_iB_j}$ digambar untuk semua $i=1,2,3,\ldots, m$ dan $j=1, 2, 3, \ldots, n$, tidak ada titik di antara $\ell_A$ dan $\ell_B$ yang terletak pada lebih dari dua ruas. Tentukan banyaknya daerah terbatas hasil pembagian bidang oleh bangun ini ketika $m=7$ dan $n=5$. Gambar menunjukkan bahwa terdapat 8 daerah ketika $m=3$ dan $n=2$.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.65]
+        \draw (-2,0) -- (13,0);
+        \draw (0,4) -- (10,4);
+        \node at (-2,0) [anchor=east] {$\ell_A$};
+        \node at (0,4) [anchor=east] {$\ell_B$};
+        \draw (2,4) -- (0,0) -- (8,4);
+        \draw (2,4) -- (5,0) -- (8,4);
+        \draw (2,4) -- (11,0) -- (8,4);
+        \node at (0,0) [anchor=north] {$A_1$};
+        \node at (5,0) [anchor=north] {$A_2$};
+        \node at (11,0) [anchor=north] {$A_3$};
+        \node at (2,4) [anchor=south] {$B_1$};
+        \node at (8,4) [anchor=south] {$B_2$};
+        \node at (1.88,1.94) {1};
+        \node at (4.05,2.61) {2};
+        \node at (5.5,3.33) {3};
+        \node at (2.88,0.61) {4};
+        \node at (5.08,1.60) {5};
+        \node at (6.56,2.86) {6};
+        \node at (7.06,0.86) {7};
+        \node at (8.06,2.20) {8};
+        \fill (0,0) circle (1.5pt);
+        \fill (5,0) circle (1.5pt);
+        \fill (11,0) circle (1.5pt);
+        \fill (2,4) circle (1.5pt);
+        \fill (8,4) circle (1.5pt);
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 902 (aime 2024 II problem 9)
+    \item (AIME II 2024 No. 9) Terdapat kumpulan $25$ keping putih yang tak terbedakan dan $25$ keping hitam yang tak terbedakan. Tentukan banyaknya cara menempatkan sebagian keping-keping ini pada kisi $5 \times 5$ sedemikian sehingga
+    \begin{itemize}
+        \item setiap sel memuat paling banyak satu keping
+        \item semua keping dalam baris yang sama dan semua keping dalam kolom yang sama memiliki warna yang sama, dan
+        \item sebarang keping tambahan yang ditempatkan pada kisi akan melanggar satu atau lebih dari dua kondisi sebelumnya.
+    \end{itemize}
+
+    % Jawaban: 248 (aime 2020 II problem 12)
+    \item (AIME II 2020 No. 12) Misalkan $m$ dan $n$ bilangan bulat ganjil lebih besar dari $1.$ Persegi panjang $m\times n$ tersusun dari persegi-persegi satuan dengan persegi-persegi pada baris teratas diberi nomor dari kiri ke kanan dengan bilangan bulat $1$ hingga $n$, yang pada baris kedua diberi nomor dari kiri ke kanan dengan bilangan bulat $n + 1$ hingga $2n$, dan seterusnya. Persegi $200$ berada pada baris teratas, dan persegi $2000$ berada pada baris terbawah. Tentukan banyaknya pasangan terurut $(m,n)$ dari bilangan bulat ganjil lebih besar dari $1$ dengan sifat bahwa, pada persegi panjang $m\times n$, garis yang melalui pusat persegi $200$ dan $2000$ memotong bagian dalam persegi $1099$.
+\end{enumerate}
+
+\subsection{C8. Pengubinan, Pewarnaan, dan Invarian}
+\begin{enumerate}[resume]
+    % Jawaban: 928 (aime 2023 II problem 7)
+    \item (AIME II 2023 No. 7) Setiap titik sudut sebuah dodekagon beraturan ($12$-gon) akan diwarnai merah atau biru, sehingga terdapat $2^{12}$ pewarnaan yang mungkin. Tentukan banyaknya pewarnaan ini dengan sifat bahwa tidak ada empat titik sudut berwarna sama yang merupakan keempat titik sudut sebuah persegi panjang.
+\end{enumerate}
+
+\subsection{C10. Logika dan Penalaran Deduktif}
+\begin{enumerate}[resume]
+    % Jawaban: 258 (aime 2021 II problem 11)
+    \item (AIME II 2021 No. 11) Seorang guru memimpin kelas berisi empat siswa yang sangat logis. Guru memilih himpunan $S$ berisi empat bilangan bulat dan memberikan bilangan berbeda di $S$ kepada masing-masing siswa. Kemudian guru mengumumkan kepada kelas bahwa bilangan-bilangan di $S$ adalah empat bilangan asli dua digit berurutan, bahwa suatu bilangan di $S$ habis dibagi $6$, dan bilangan berbeda di $S$ habis dibagi $7$. Guru kemudian bertanya apakah ada siswa yang dapat menyimpulkan apa itu $S$, tetapi serentak, semua siswa menjawab tidak.
+
+    Akan tetapi, setelah mendengar bahwa keempat siswa menjawab tidak, masing-masing siswa dapat menentukan elemen-elemen dari $S$. Tentukan jumlah semua nilai yang mungkin dari elemen terbesar dari $S$.
+\end{enumerate}
+
+\subsection{C11. Kombinatorika Ekstremal dan Optimasi}
+\begin{enumerate}[resume]
+    % Jawaban: 289 (aime 2022 I problem 7)
+    \item (AIME I 2022 No. 7) Misalkan $a,b,c,d,e,f,g,h,i$ bilangan bulat berbeda dari $1$ hingga $9.$ Nilai positif terkecil yang mungkin dari
+    \[\dfrac{a \cdot b \cdot c - d \cdot e \cdot f}{g \cdot h \cdot i}\]
+    dapat ditulis sebagai $\frac{m}{n},$ dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n.$
+
+    % Jawaban: 896 (aime 2026 I problem 11)
+    \item (AIME I 2026 No. 11) Bilangan bulat dari $1$ hingga $64$ ditempatkan dalam urutan tertentu ke dalam kisi $8\times 8$ sel dengan satu bilangan pada setiap sel. Misalkan $a_{i,j}$ bilangan yang ditempatkan pada sel di baris $i$ dan kolom $j$, dan misalkan $M$ jumlah selisih mutlak antara sel-sel bertetangga. Yaitu,
+    \[M=\sum^{8}_{i=1}\sum^{7}_{j=1}\left(|a_{i,j+1}-a_{i,j}|+|a_{j+1,i}-a_{j,i}|\right).\]
+    Tentukan sisa pembagian jika nilai terbesar yang mungkin dari $M$ dibagi $1000$.
+\end{enumerate}
+
+\subsection{C12. Teori Permainan Kombinatorial}
+\begin{enumerate}[resume]
+    % Jawaban: B (amc12 2021 B problem 22)
+    \item (AMC 12B 2021 No. 22) Arjun dan Beth memainkan sebuah permainan di mana mereka bergiliran menghapus satu bata atau dua bata bersebelahan dari satu ``dinding'' di antara sehimpunan beberapa dinding bata, dengan celah-celah yang mungkin menciptakan dinding-dinding baru. Dinding-dinding tersebut setinggi satu bata. Sebagai contoh, sehimpunan dinding berukuran $4$ dan $2$ dapat diubah menjadi salah satu berikut dengan satu langkah: $(3,2),(2,1,2),(4),(4,1),(2,2),$ atau $(1,1,2).$
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.35]
+    \foreach \i in {0,1,2,3,5,6,13,14,15,17,18,21,22,24,26,27,30,31,32,33} {
+      \draw (\i,0) rectangle (\i+1,3);
+    }
+    \draw[->] (8,1.5) -- (12,1.5);
+    \node at (20,0) {$,$};
+    \node at (29,0) {$,$};
+    \node at (35.5,0) {$,...$};
+    \end{tikzpicture}
+    \end{figure}
+
+    Arjun bermain pertama, dan pemain yang menghapus bata terakhir menang. Untuk konfigurasi awal manakah terdapat sebuah strategi yang menjamin kemenangan bagi Beth?
+
+    $\textbf{(A) }(6,1,1) \qquad \textbf{(B) }(6,2,1) \qquad \textbf{(C) }(6,2,2)\qquad \textbf{(D) }(6,3,1) \qquad \textbf{(E) }(6,3,2)$
+\end{enumerate}
+
+\subsection{C13. Proses dan Algoritma}
+\begin{enumerate}[resume]
+    % Jawaban: 610 (aime 2025 II problem 8)
+    \item (AIME II 2025 No. 8) Dari persediaan koin 1-sen, koin 10-sen, dan koin 25-sen yang tak terbatas, Silas ingin menemukan kumpulan koin yang total nilainya $N$ sen, dengan $N$ bilangan asli. Ia menggunakan apa yang disebut algoritma \textit{rakus}, berturut-turut memilih koin bernilai terbesar yang tidak menyebabkan nilai kumpulannya melebihi $N$. Sebagai contoh, untuk mendapatkan $42$ sen, Silas akan memilih koin 25-sen, kemudian koin 10-sen, kemudian $7$ koin 1-sen. Akan tetapi, kumpulan $9$ koin ini menggunakan lebih banyak koin daripada yang diperlukan untuk mendapatkan total $42$ sen; memang, memilih $4$ koin 10-sen dan $2$ koin 1-sen mencapai total nilai yang sama hanya dengan $6$ koin.
+
+    Secara umum, algoritma rakus berhasil untuk suatu $N$ jika tidak ada kumpulan lain dari koin 1-sen, 10-sen, dan 25-sen yang memberikan total nilai $N$ sen menggunakan koin yang sangat lebih sedikit daripada kumpulan yang diberikan algoritma rakus. Tentukan banyaknya nilai $N$ antara $1$ dan $1000$ inklusif sehingga algoritma rakus berhasil.
+\end{enumerate}
+
+\section{Esai}
+\subsection{C1. Prinsip Pencacahan Dasar}
+\begin{enumerate}[resume]
+    % Jawaban: 66 (iwymic 2023 individual bagian b nomor 2 esai)
+    \item (IWYMIC 2023 Individu B No. 2) Tinjaulah sebuah segienam beraturan. Paul ingin mewarnai setiap titik sudut dari segienam dengan warna hijau, merah, atau biru, sedemikian sehingga tidak ada titik sudut yang bertetangga yang diwarnai dengan warna yang sama. Berapakah jumlah seluruh cara Paul dapat melakukan pewarnaan tersebut?
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2022 number 2 essay)
+    \item (KJMO Second Round 2022 No. 2) Untuk bilangan asli $n$ $(\ge 3)$, tentukan banyaknya pasangan berurutan $(a_1, a_2, \dots, a_n)$ dari bilangan bulat yang memenuhi kedua kondisi berikut.
+
+        \begin{itemize}
+            \item Untuk bilangan asli $i$ dengan $1 \le i \le n$, $1 \le a_i \le i$.
+            \item Untuk bilangan asli $i$, $j$, $k$ dengan $1 \le i < j < k \le n$, jika $a_i = a_j$ maka $a_j \ge a_k$.
+        \end{itemize}
+\end{enumerate}
+
+\subsection{C2. Kombinasi, Himpunan, dan Partisi}
+\begin{enumerate}[resume]
+    % Jawaban: $2000$ (pmo area 2020 number 21 essay)
+    \item (PMO Area 2020 No. 21) Perhatikan semua himpunan bagian dari $\{1, 2, 3, \dots, 2018, 2019\}$ yang memiliki tepat $100$ unsur. Untuk setiap himpunan bagian, ambil unsur terbesarnya. Tentukan rata-rata dari semua unsur terbesar ini.
+
+    % Jawaban: $76$ (pmo area 2023 number 21 essay)
+    \item (PMO Area 2023 No. 21) Untuk himpunan bilangan real $A$, misalkan $A - A$ adalah himpunan selisih-selisih berpasangan berbeda dari $A$; yaitu,
+    \[ A - A := \{a - b : a, b \in A\} \]
+    Jika $|A - A| = 25$, tentukan jumlah semua nilai yang mungkin dari $|A|$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2021 number 1 essay)
+    \item (KJMO Second Round 2021 No. 1) Untuk bilangan asli $n$, $k$, $r$, misalkan $A(n, k, r)$ banyaknya pasangan berurutan $(x_1, x_2, \dots, x_k)$ dari bilangan bulat yang memenuhi semua dari tiga kondisi berikut.
+
+        (i) $x_1 \ge x_2 \ge \cdots \ge x_k \ge 0$
+
+        (ii) $x_1 + x_2 + \cdots + x_k = n$
+
+        (iii) $x_1 - x_k \le r$
+
+        Untuk bilangan asli $s, t \ge 2$, tunjukkan bahwa:
+        \[A(st, s, t) = A(s(t - 1), s, t) = A((s - 1)t, s, t)\]
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2025 number 4 essay)
+    \item (KJMO Second Round 2025 No. 4) Untuk bilangan asli genap $n$, ada $5n$ kartu. Setiap kartu bertuliskan satu dari bilangan bulat $1$ sampai $5n$, dan angka pada setiap kartu semuanya berbeda. Masukkan $5n$ kartu ini ke dalam $5$ kotak $B_1$, $B_2$, $B_3$, $B_4$, $B_5$ sehingga setiap kotak memuat tepat $n$ kartu. Untuk setiap bilangan bulat $k$ $(1 \le k \le 5)$, definisikan $x_k$ dan $y_k$ sebagai berikut. (Di sini, $B_6 = B_1$, $B_7 = B_2$.)
+
+        \begin{itemize}
+            \item $x_k$ adalah banyaknya pasangan berurutan $(i, j)$ dari bilangan bulat $i$, $j$ $(i < j)$ sedemikian sehingga kartu bertuliskan $i$ ada di $B_k$ dan kartu bertuliskan $j$ ada di $B_{k+1}$.
+            \item $y_k$ adalah banyaknya pasangan berurutan $(i, j)$ dari bilangan bulat $i$, $j$ $(i < j)$ sedemikian sehingga kartu bertuliskan $i$ ada di $B_k$ dan kartu bertuliskan $j$ ada di $B_{k+2}$.
+        \end{itemize}
+
+        Sebagai contoh, jika $n = 2$ dan kartu bertuliskan $1$, $3$ ada di $B_1$, yang bertuliskan $2$, $7$ di $B_2$, yang bertuliskan $6$, $10$ di $B_3$, yang bertuliskan $5$, $8$ di $B_4$, dan yang bertuliskan $4$, $9$ di $B_5$, maka $x_1 = 3$, $x_3 = 1$, $y_1 = 4$, $y_5 = 1$. Ketika kartu-kartu ditempatkan sehingga $x_1 = x_2 = x_3 = x_4 = x_5$ dan $y_1 = y_2 = y_3 = y_4 = y_5$ keduanya berlaku, tentukan semua nilai yang mungkin dari jumlah angka yang tertulis pada semua kartu di $B_1$.
+\end{enumerate}
+
+\subsection{C4. Peluang}
+\begin{enumerate}[resume]
+    % Jawaban: 7 (iwymic 2025 individual bagian b nomor 3 esai)
+    \item (IWYMIC 2025 Individu B No. 3) Alex memiliki sebuah dadu enam sisi yang seimbang dengan pecahan $\frac{1}{2}$, $\frac{3}{2}$, $\frac{5}{2}$, $\frac{7}{2}$, $\frac{9}{2}$, dan $\frac{11}{2}$ pada sisi-sisinya. Ben, di sisi lain, memiliki sebuah roda putar, yang dibagi menjadi $n$ bagian yang sama. Sebuah bilangan bulat dari 0 hingga $n-1$ ditulis pada setiap bagian, dengan masing-masing bilangan muncul tepat sekali.
+
+    Alex melempar dadunya, dan Ben memutar rodanya pada saat yang sama. Misalkan $p$ adalah peluang bahwa Ben memperoleh bilangan yang lebih besar daripada yang diperoleh Alex. Berapakah nilai terkecil dari $n$ yang memenuhi $p$ setidaknya $\frac{1}{2}$?
+\end{enumerate}
+
+\subsection{C5. Rekursi dan Fungsi Pembangkit}
+\begin{enumerate}[resume]
+    % Jawaban: 4 (iwymic 2026 individual bagian b nomor 1 esai)
+    \item (IWYMIC 2026 Individu B No. 1) Sebuah papan persegi panjang $2\times2026$ diubin sepenuhnya dengan menggunakan 2026 domino identik, masing-masing berukuran $2\times1$. Misalkan $a$ menyatakan banyaknya pengubinan semacam itu di mana tidak ada dua domino vertikal yang berbagi sisi, seperti ditunjukkan pada gambar di bawah ini. Berapakah sisa ketika $a$ dibagi 6?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.6]
+        \draw[gray!70] (0,0) grid (7,2);
+        \draw[gray!70, dashed] (-2,0) -- (0,0) (-2,1) -- (0,1) (-2,2) -- (0,2);
+        \draw[gray!70, dashed] (7,0) -- (9,0) (7,1) -- (9,1) (7,2) -- (9,2);
+        \draw[very thick] (2,0) rectangle (3,2) (3,0) rectangle (4,2);
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+\subsection{C6. Pencacahan Fungsi dan Permutasi Khusus}
+\begin{enumerate}[resume]
+    % Jawaban: 3 (iwymic 2026 individual bagian b nomor 2 esai)
+    \item (IWYMIC 2026 Individu B No. 2) Pada lajur tak berhingga yang terdiri dari kotak-kotak yang berdekatan (yang dapat dikaitkan dengan bilangan bulat), ada tepat satu bola pada setiap kotak. Tertulis pada kotak-kotak tersebut sebuah pola bilangan yang berulang secara berkala selamanya. Pola tersebut dibentuk oleh sebuah permutasi dari bilangan 1 hingga $n$ ($n\ge3$) yang kita nyatakan sebagai $\overline{a_1a_2\ldots a_n}$.
+
+    Pada suatu aba-aba yang diberikan, setiap bola melompat ke kanan sejauh sejumlah kotak yang sama dengan nilai yang tertulis pada kotak awalnya. Pola tersebut disebut \textbf{\textit{bebas-tabrakan}} jika, setelah lompatan, tidak ada kotak yang menjadi tempat mendarat dua bola atau lebih. Sebagai contoh, pola $\overline{123}$, $\overline{231}$, $\overline{312}$ adalah bebas-tabrakan, seperti ditunjukkan di bawah ini:
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.7]
+        \foreach \v [count=\i] in {3,1,2,3,1,2,3,1,2,3,1,2,3} {
+            \fill (\i,0) circle (2pt);
+            \node[below] at (\i,0) {$\v$};
+        }
+        \foreach \i/\v in {1/3,2/1,3/2,4/3,5/1,6/2,7/3,8/1,9/2,10/3} {
+            \pgfmathtruncatemacro{\j}{\i+\v}
+            \draw (\i,0) to[out=60, in=120] (\j,0);
+        }
+        \node at (0.2,-0.3) {$\cdots$};
+        \node at (13.8,-0.3) {$\cdots$};
+    \end{tikzpicture}
+    \end{center}
+
+    Di sisi lain, pola $\overline{213}$ tidak bebas-tabrakan, seperti ditunjukkan di bawah ini:
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.7]
+        \foreach \v [count=\i] in {2,1,3} {
+            \fill (\i,0) circle (2pt);
+            \node[below] at (\i,0) {$\v$};
+        }
+        \draw (1,0) to[out=70, in=110] (3,0);
+        \draw (2,0) to[out=60, in=120] (3,0);
+        \node at (0.2,-0.3) {$\cdots$};
+        \node at (3.8,-0.3) {$\cdots$};
+    \end{tikzpicture}
+    \end{center}
+
+    Dua pola dianggap sama jika keduanya dapat diperoleh satu sama lain melalui pergeseran siklis. Sebagai contoh, $\overline{123}$ menghasilkan lajur tak berhingga yang sama dengan $\overline{231}$ atau $\overline{312}$, yaitu $\overline{123}=\overline{231}=\overline{312}$. Untuk $n=3$, hanya ada satu pola bebas-tabrakan.
+
+    Ada berapa banyak pola bebas-tabrakan berbeda untuk $n=5$? Jelaskan penalaran Anda secara lengkap dan terperinci. Sekadar mendaftar pola-pola bebas-tabrakan yang benar tidak akan menerima nilai penuh.
+\end{enumerate}
+
+\subsection{C7. Kombinatorika Grid, Kisi, dan Geometri Diskrit}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (iwymic 2023 team nomor 8 esai)
+    \item (IWYMIC 2023 Beregu No. 8) Tim ingin menempatkan 1600 titik di dalam sebuah persegi satuan sehingga ada setidaknya satu titik di dalam setiap persegi panjang dengan luas $\frac{1}{200}$ dan sisi-sisinya sejajar dengan sisi-sisi persegi. Apakah hal ini mungkin dilakukan? Jika jawaban Anda ya, berikan sebuah contoh dan tunjukkan bahwa contoh tersebut berhasil. Jika jawaban Anda tidak, buktikan bahwa hal tersebut mustahil.
+
+    % Jawaban: 2025 (jjmo final 2025 number 1)
+    \item (JJMO Final 2025 No. 1) Pada bidang-$xy$, titik-titik yang koordinat-$x$ dan koordinat-$y$ keduanya merupakan bilangan bulat antara $1$ dan $2025$ disebut ``titik baik''. Beberapa titik baik ditandai, dan operasi berikut dilakukan beberapa kali:
+    Pilih dua titik baik bertanda yang berbeda (yang boleh jadi telah dipilih pada operasi sebelumnya) sehingga koordinat-$x$ keduanya sama atau koordinat-$y$ keduanya sama, dan gambar sebuah ruas garis dengan kedua titik ini sebagai titik-titik ujungnya.
+    Sebagai hasil dari operasi-operasi ini, setiap titik baik yang tidak ditandai berada pada sedikitnya satu dari ruas-ruas garis yang digambar. Tentukan nilai minimum yang mungkin dari banyaknya titik baik yang ditandai.
+\end{enumerate}
+
+\subsection{C8. Pengubinan, Pewarnaan, dan Invarian}
+\begin{enumerate}[resume]
+    % Jawaban: \frac{1}{\sqrt{2024}} (iwymic 2024 individual bagian b nomor 1 esai)
+    \item (IWYMIC 2024 Individu B No. 1) Tinjaulah barisan berhingga bilangan berikut: $\sqrt{1}$, $\sqrt{2}$, $\sqrt{3}$, $\ldots$, $\sqrt{2023}$, $\sqrt{2024}$. Kini, pada setiap giliran, pilihlah dua bilangan, katakanlah $x$ dan $y$, dari barisan yang akan dihapus lalu gantilah keduanya pada barisan dengan sebuah bilangan tunggal:
+    \[z=\sqrt{\dfrac{1}{\dfrac{1}{x^2}+\dfrac{1}{y^2}+\dfrac{1}{x^2y^2}}}.\]
+    Setelah melakukan hal ini sebanyak 2023 kali, tersisa sebuah bilangan tunggal. Apakah bilangan tersebut?
+
+    % Jawaban: 1347 (jjmo final 2020 number 1)
+    \item (JJMO Final 2020 No. 1) Sebuah kisi $2020\times2021$ ditutupi seluruhnya tanpa tumpang tindih dengan menempatkan sejumlah ubin dari dua jenis, L dan S, seperti yang ditunjukkan pada gambar di sepanjang garis-garis kisi. Tentukan nilai minimum yang mungkin dari banyaknya ubin L yang digunakan. Ubin boleh diputar atau dicerminkan.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \draw (0,0) -- (2,0) -- (2,1) -- (1,1) -- (1,2) -- (0,2) -- cycle;
+            \draw[dashed] (0,1) -- (1,1);
+            \draw[dashed] (1,0) -- (1,1);
+            \node at (1,-0.4) {L};
+            \begin{scope}[shift={(3.4,0)}]
+                \draw (0,0) -- (2,0) -- (2,1) -- (3,1) -- (3,2) -- (1,2) -- (1,1) -- (0,1) -- cycle;
+                \draw[dashed] (1,0) -- (1,1);
+                \draw[dashed] (1,1) -- (2,1);
+                \node at (1.5,-0.4) {S};
+            \end{scope}
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: $4$ (pmo national written 2020 number 1 essay)
+    \item (PMO National 2020 No. 1) T-tetromino dibentuk dengan menggabungkan tiga kotak satuan menjadi persegipanjang $1 \times 3$, dan menggabungkan di atas kotak tengah sebuah kotak satuan keempat. Tentukan banyaknya minimum kotak satuan yang harus dihapus dari kisi $202 \times 202$ sehingga kisi tersebut dapat diubin dengan T-tetromino.
+\end{enumerate}
+
+\subsection{C9. Teori Graf dan Turnamen}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (kjmo second round 2023 number 4 essay)
+    \item (KJMO Second Round 2023 No. 4) $2023$ pemain mengikuti turnamen tenis, dan setiap dua pemain bertanding tepat satu kali. Tidak ada pertandingan yang berakhir seri, dan tidak muncul pemain yang mengalahkan semua pemain lain. Jika seorang pemain $A$ memenuhi kondisi berikut, sebut $A$ ``pemain kuat''.
+
+        (Syarat) Untuk setiap pemain $B$ yang mengalahkan $A$, ada pemain $C$ yang mengalahkan $B$ dan kalah dari $A$.
+
+        Andaikan tepat $N$ $(\ge 0)$ pemain kuat muncul dalam turnamen ini. Tentukan nilai terkecil yang mungkin dari $N$.
+\end{enumerate}
+
+\subsection{C10. Logika dan Penalaran Deduktif}
+\begin{enumerate}[resume]
+    % Jawaban: (a) yes, rows from top: 1; 9, 10; 5, 14, 4; 11, 6, 8, 12; 2, 13, 7, 15, 3. (b) proof (iwymic 2023 team nomor 10 esai)
+    \item (IWYMIC 2023 Beregu No. 10) Sebuah susunan segitiga dari bilangan disebut \textit{segitiga cerdas orde $n$} jika seseorang dapat menyusun semua bilangan asli dari 1 hingga $\frac{n(n+1)}{2}$ dalam sebuah struktur segitiga sehingga, selain baris bawah yang terdiri dari $n$ bilangan, setiap bilangan pada baris berikutnya di atasnya adalah selisih mutlak atau jumlah dari dua bilangan yang tepat di bawahnya.
+
+    Struktur-struktur segitiga yang digambarkan di bawah ini, dari kiri ke kanan, adalah beberapa contoh dari segitiga cerdas orde 2, 3, dan 4, berturut-turut.
+
+    \begin{center}
+    \begin{tikzpicture}[x=0.55cm, y=0.8cm, every node/.style={circle, draw, inner sep=1pt, minimum size=0.5cm, font=\small}]
+        % order 2
+        \node (a1) at (1,1) {2};
+        \node (a2) at (0,0) {3}; \node (a3) at (2,0) {1};
+        \draw (a1) -- (a2) (a1) -- (a3);
+        % order 3
+        \begin{scope}[xshift=2.6cm]
+        \node (b1) at (2,2) {5};
+        \node (b2) at (1,1) {1}; \node (b3) at (3,1) {6};
+        \node (b4) at (0,0) {3}; \node (b5) at (2,0) {2}; \node (b6) at (4,0) {4};
+        \draw (b1) -- (b2) (b1) -- (b3) (b2) -- (b4) (b2) -- (b5) (b3) -- (b5) (b3) -- (b6);
+        \end{scope}
+        % order 4
+        \begin{scope}[xshift=6.2cm]
+        \node (c1) at (3,3) {8};
+        \node (c2) at (2,2) {2}; \node (c3) at (4,2) {10};
+        \node (c4) at (1,1) {5}; \node (c5) at (3,1) {3}; \node (c6) at (5,1) {7};
+        \node (c7) at (0,0) {9}; \node (c8) at (2,0) {4}; \node (c9) at (4,0) {1}; \node (c10) at (6,0) {6};
+        \draw (c1) -- (c2) (c1) -- (c3) (c2) -- (c4) (c2) -- (c5) (c3) -- (c5) (c3) -- (c6);
+        \draw (c4) -- (c7) (c4) -- (c8) (c5) -- (c8) (c5) -- (c9) (c6) -- (c9) (c6) -- (c10);
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[(a)]
+        \item Apakah ada segitiga cerdas orde 5, dengan bilangan 1, 2, dan 3 pada titik-titik sudutnya, seperti ditunjukkan pada gambar di bawah ini? Jika jawaban Anda ya, berikan sebuah contoh. Jika jawaban Anda tidak, buktikan bahwa hal tersebut mustahil. (10 nilai)
+
+        \begin{center}
+        \begin{tikzpicture}[x=0.55cm, y=0.8cm, every node/.style={circle, draw, inner sep=1pt, minimum size=0.5cm, font=\small}]
+            \foreach \r in {0,...,4} {
+                \foreach \k in {0,...,\r} {
+                    \node (n\r\k) at ({4-\r+2*\k},{4-\r}) {};
+                }
+            }
+            \node at (n00) {1}; \node at (n40) {2}; \node at (n44) {3};
+            \foreach \r in {0,...,3} {
+                \pgfmathtruncatemacro{\rn}{\r+1}
+                \foreach \k in {0,...,\r} {
+                    \pgfmathtruncatemacro{\kn}{\k+1}
+                    \draw (n\r\k) -- (n\rn\k) (n\r\k) -- (n\rn\kn);
+                }
+            }
+        \end{tikzpicture}
+        \end{center}
+
+        \item Apakah ada segitiga cerdas orde 6? Jika jawaban Anda ya, berikan sebuah contoh. Jika jawaban Anda tidak, buktikan bahwa hal tersebut mustahil. (30 nilai)
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{C11. Kombinatorika Ekstremal dan Optimasi}
+\begin{enumerate}[resume]
+    % Jawaban: 2026 (jjmo final 2026 number 1)
+    \item (JJMO Final 2026 No. 1) Misalkan $n$ adalah bilangan bulat lebih besar dari atau sama dengan $2$. Sebuah bilangan bulat dituliskan pada setiap kotak dari kisi dengan $n$ baris dan $2026$ kolom. Untuk setiap dua kotak yang bersebelahan secara mendatar, bilangan bulat yang tertulis pada kotak kanan sama dengan atau $1$ lebih besar dari bilangan bulat yang tertulis pada kotak kiri. Lebih jauh lagi, untuk setiap dua bilangan bulat berbeda $i$ dan $j$ antara $1$ dan $n$, kedua syarat berikut terpenuhi:
+    - Ada sebuah bilangan bulat $k$ antara $1$ dan $2026$ sehingga bilangan bulat yang tertulis pada baris ke-$i$ dan kolom ke-$k$ berbeda dari bilangan bulat yang tertulis pada baris ke-$j$ dan kolom ke-$k$.
+    - Ada sebuah bilangan bulat $k$ antara $1$ dan $2026$ sehingga bilangan bulat yang tertulis pada baris ke-$i$ dan kolom ke-$k$ sama dengan bilangan bulat yang tertulis pada baris ke-$j$ dan kolom ke-$k$.
+    Tentukan nilai maksimum yang mungkin dari $n$.
+
+    % Jawaban: 1011 (jjmo final 2023 number 2)
+    \item (JJMO Final 2023 No. 2) Terdapat $2023$ bilangan real positif berbeda yang tertulis pada papan tulis. Ketika memilih dua bilangan berbeda $x$ dan $y$ daripadanya, banyaknya nilai berbeda yang dapat dinyatakan sebagai $\frac{xy}{(x+y)^{2}}$ adalah tepat $k$. Tentukan nilai minimum yang mungkin dari $k$.
+
+    % Jawaban: UNSOLVED (jjmo final 2023 number 3)
+    \item (JJMO Final 2023 No. 3) Misalkan $n$ adalah bilangan bulat positif. Pertama, Orang A menuliskan sebuah bilangan bulat berbeda dari $1$ sampai $n^{2}$ pada setiap kotak dari kisi $n\times n$. Berikutnya, Orang B memilih beberapa kotak sehingga tidak ada dua kotak yang berbagi sisi, dan skornya adalah jumlah bilangan-bilangan bulat yang tertulis pada kotak-kotak tersebut. Tentukan bilangan bulat $M$ maksimum yang mungkin sehingga Orang B selalu dapat mengamankan skor sedikitnya $M$, terlepas dari susunan Orang A.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2020 number 3 essay)
+    \item (KJMO Second Round 2020 No. 3) Untuk string $\sigma$ yang dibuat dengan menyusun empat huruf $A$, $B$, $C$, $D$ dalam sebaris, definisikan $f_{AB}(\sigma)$ sebagai jumlah, untuk setiap $A$, dari banyaknya $B$ di sebelah kanan $A$ tersebut. Definisikan $f_{BC}(\sigma)$, $f_{CD}(\sigma)$, dan $f_{DA}(\sigma)$ dengan cara yang sama. Sebagai contoh, untuk string $\sigma = ACBDBACDCBAD$, $f_{AB}(\sigma) = 3 + 1 + 0 = 4$, dan dengan cara yang sama $f_{BC}(\sigma) = 4$, $f_{CD}(\sigma) = 6$, $f_{DA}(\sigma) = 3$. Untuk string $\sigma$ yang dibuat menggunakan masing-masing $2020$ buah $A$, $B$, $C$, $D$, tentukan nilai maksimum dari $f_{AB}(\sigma) + f_{BC}(\sigma) + f_{CD}(\sigma) + f_{DA}(\sigma)$.
+
+    % Jawaban: $4$ (pmo national written 2024 number 5 essay)
+    \item (PMO National 2024 No. 5) Tentukan bilangan asli terbesar $k$ sehingga sebarang untai biner dengan panjang 2024 memuat substring palindromik dengan panjang paling sedikit $k$.
+\end{enumerate}
+
+\subsection{C12. Teori Permainan Kombinatorial}
+\begin{enumerate}[resume]
+    % Jawaban: 24 (iwymic 2022 individual bagian b nomor 1 esai)
+    \item (IWYMIC 2022 Individu B No. 1) Anna dan Boris memainkan permainan dengan menggunakan papan $6\times8$ yang memuat satu token pada setiap kotak satuan. Anna bergerak pertama, dan mereka bergantian setelahnya. Pada gilirannya, Anna mengambil dua token pada kotak-kotak yang berdekatan dalam baris atau kolom yang sama. Pada gilirannya, Boris hanya mengambil satu token. Namun, jika Anna tidak lagi dapat mengambil dua token yang berdekatan ketika gilirannya tiba, Boris akan mendapatkan semua token yang tersisa. Berapakah banyaknya maksimum token yang dijamin diperoleh Boris?
+
+    % Jawaban: Anne has a winning strategy (iwymic 2024 individual bagian b nomor 3 esai)
+    \item (IWYMIC 2024 Individu B No. 3) Anne dan Bob akan memainkan sebuah permainan bilangan, di mana mereka menggunakan selembar kertas yang hanya bertuliskan bilangan 2024. Dimulai dengan Anne, setiap pemain bergantian menuliskan sebuah bilangan asli yang setidaknya sepertiga dari bilangan sebelumnya tetapi kurang dari bilangan sebelumnya. Untuk langkah pertama, Anne harus menulis bilangan yang kurang dari 2024 tetapi tidak kurang dari $\frac{2024}{3}$. Pemain yang menuliskan bilangan 1 memenangkan permainan. Tentukan, dengan bukti lengkap, pemain mana yang memiliki strategi kemenangan. Apakah strateginya?
+
+    % Jawaban: (soal pembuktian) (iwymic 2024 team nomor 10 esai)
+    \item (IWYMIC 2024 Beregu No. 10) Kapten Crook dan para perompaknya telah menyelamatkan 10 bata emas dari Pulau Emas. Kini, Kapten Crook dan para awaknya akan memainkan sebuah permainan tentang cara membagi jarahan di antara mereka. Para awak menyiapkan beberapa peti, masing-masing memuat paling banyak satu bata emas (dan semua orang dapat melihat bagian dalam peti). Para awak kemudian merantai peti-peti tersebut sehingga peti-peti dan rantai-rantainya membentuk sebuah pohon. Untuk memainkan permainan, kapten dan para awak akan bergantian mengambil peti, dengan kapten mengambil pertama, mengikuti aturan ini: kapan pun dimungkinkan, seseorang harus mengambil peti yang langsung dirantai ke peti yang telah diambil. Jika tidak dimungkinkan, seseorang dapat mengambil peti mana pun. (Secara khusus, kapten dapat mulai dengan peti mana pun yang ia sukai karena belum ada yang diambil.) Sebagai contoh, misalkan hanya ada 3 bata emas dan para awak merantai peti-peti seperti ini:
+
+    \begin{center}
+    \begin{tikzpicture}[x=1.1cm]
+        \foreach \l [count=\i] in {G,0,G,0,G} { \node (n\i) at (\i,0) {\l}; }
+        \draw (n1) -- (n2) -- (n3) -- (n4) -- (n5);
+    \end{tikzpicture}
+    \end{center}
+
+    di mana G menyatakan peti yang memuat bata emas, dan 0 menyatakan peti kosong. Maka kapten akan mengambil G paling kiri, memaksa para awak mengambil 0, lalu kapten G, awak 0, dan akhirnya kapten G.
+
+    Ambillah contoh lain. Misalkan para awak merantai peti-peti seperti ini:
+
+    \begin{center}
+    \begin{tikzpicture}[x=1.1cm, y=1cm]
+        \foreach \l [count=\i] in {G,0,G,0} { \node (n\i) at (\i,0) {\l}; }
+        \node (m) at (3,-1) {G};
+        \draw (n1) -- (n2) -- (n3) -- (n4) (n3) -- (m);
+    \end{tikzpicture}
+    \end{center}
+
+    Kapten akan menjamin dua bata emas dengan mulai dari G paling kiri atau G di antara 0-0.
+
+    Terakhir, jika para awak merantai seperti ini:
+
+    \begin{center}
+    \begin{tikzpicture}[x=1.1cm, y=1cm]
+        \foreach \l [count=\i] in {G,0,0,G} { \node (n\i) at (\i,0) {\l}; }
+        \node (m1) at (2,-1) {0};
+        \node (m2) at (3,-1) {G};
+        \draw (n1) -- (n2) -- (n3) -- (n4) (n2) -- (m1) -- (m2);
+    \end{tikzpicture}
+    \end{center}
+
+    maka kapten hanya akan mendapatkan satu bata emas.
+
+    Mungkinkah para awak merantai peti-peti dengan cara tertentu sehingga Kapten Crook akan mendapatkan paling banyak satu bata? Jika tidak, bagaimana para awak harus meminimalkan banyaknya bata yang dapat diperoleh Kapten Crook? Jelaskan strategi Anda secara lengkap dan terperinci.
+\end{enumerate}
+
+\subsection{C13. Proses dan Algoritma}
+\begin{enumerate}[resume]
+    % Jawaban: all integers $n \ge 5$ (pmo area 2024 number 21 essay)
+    \item (PMO Area 2024 No. 21) Misalkan Eisen dapat melakukan berikut ini sebanyak yang ia mau terhadap bilangan yang tertulis di papan tulis: pilih dua bilangan asli $m$ dan $n$ sehingga bilangan di papan tulis adalah $m \cdot n$, hapus bilangan ini di papan, dan ganti dengan $m + n$. Sebagai contoh, jika $12$ tertulis di papan tulis, Eisen dapat menggantinya dengan $7$, karena $12 = 3 \times 4$ dan $7 = 3 + 4$. Jika bilangan $2023$ awalnya tertulis di papan tulis, tentukan, dengan bukti, semua bilangan yang mungkin yang dapat ditulis Eisen di papan tulis.
+
+    % Jawaban: n \ge 3 (jjmo final 2022 number 2)
+    \item (JJMO Final 2022 No. 2) Misalkan $n$ adalah bilangan bulat lebih besar dari atau sama dengan $3$. Terdapat $n$ kotak yang disusun melingkar, dan satu batu diletakkan pada masing-masing kotak. Tentukan semua $n$ sehingga dimungkinkan untuk memiliki tepat satu kotak yang memuat $n-1$ batu dengan berhasil melakukan operasi berikut $n-2$ kali:
+    Pilih sebuah kotak $A$ yang memuat sedikitnya satu batu dan sebuah bilangan bulat $k$ antara $1$ dan $n-1$. Pindahkan semua batu dari kotak yang $k$ langkah berlawanan arah jarum jam dari $A$ ke kotak yang $k$ langkah searah jarum jam dari $A$.
+
+    % Jawaban: (soal pembuktian) (pmo national written 2023 number 5 essay)
+    \item (PMO National 2023 No. 5) Silverio sangat gembira atas tahun ke-25 PMO. Dalam kegembiraannya, ia akhirnya menulis barisan berhingga A dan G pada papan tulis di dekatnya. Ia kemudian melakukan operasi berikut: jika ia menemukan paling sedikit satu kemunculan untai ``AG'', ia memilih satu secara acak dan menggantinya dengan ``GAAA''. Ia melakukan operasi ini berulang-ulang sampai tidak ada lagi untai ``AG'' pada papan tulis. Tunjukkan bahwa untuk sebarang barisan awal A dan G, Silverio pada akhirnya tidak akan dapat melanjutkan operasi tersebut.
+\end{enumerate}
+
+\end{document}

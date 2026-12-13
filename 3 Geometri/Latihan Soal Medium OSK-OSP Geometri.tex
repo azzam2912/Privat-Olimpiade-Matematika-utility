@@ -1,0 +1,732 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,intersections,angles,quotes,patterns}
+
+\begin{document}
+
+\title{Latihan Soal Medium OSK-OSP Geometri}
+\maketitle
+
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+
+\newpage
+
+\section{Isian Singkat}
+\subsection{G2. Luas dan Keliling Bangun Gabungan}
+\begin{enumerate}[resume]
+    % Jawaban: B (amc12 2020 B problem 18)
+    \item (AMC 12B 2020 No. 18) Pada persegi $ABCD$, titik-titik $E$ dan $H$ berturut-turut terletak pada $\overline{AB}$ dan $\overline{DA}$, sehingga $AE=AH.$ Titik-titik $F$ dan $G$ berturut-turut terletak pada $\overline{BC}$ dan $\overline{CD}$, dan titik-titik $I$ dan $J$ terletak pada $\overline{EH}$ sehingga $\overline{FI} \perp \overline{EH}$ dan $\overline{GJ} \perp \overline{EH}$. Lihat gambar di bawah. Segitiga $AEH$, segiempat $BFIE$, segiempat $DHJG$, dan segilima $FCGJI$ masing-masing memiliki luas $1.$ Berapakah $FI^2$?
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.2]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4,0);
+    \coordinate (C) at (4,4);
+    \coordinate (D) at (0,4);
+    \coordinate (E) at ({2*sqrt(2)},0);
+    \coordinate (F) at (4,3.1580);
+    \coordinate (G) at (3.1580,4);
+    \coordinate (H) at (0,{2*sqrt(2)});
+    \coordinate (I) at (1.8352,0.9932);
+    \coordinate (J) at (0.9932,1.8352);
+    \draw (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw (H) -- (E);
+    \draw (J) -- (G);
+    \draw (F) -- (I);
+    \draw[line width=0.5pt] (1.0993,1.9413) -- (1.2053,1.8352) -- (1.0993,1.7291);
+    \draw[line width=0.5pt] (1.9413,1.0993) -- (2.0473,0.9932) -- (1.9413,0.8871);
+    \fill (A) circle (1.5pt);
+    \fill (B) circle (1.5pt);
+    \fill (C) circle (1.5pt);
+    \fill (D) circle (1.5pt);
+    \fill (E) circle (1.5pt);
+    \fill (F) circle (1.5pt);
+    \fill (G) circle (1.5pt);
+    \fill (H) circle (1.5pt);
+    \fill (I) circle (1.5pt);
+    \fill (J) circle (1.5pt);
+    \node[below] at (A) {$A$};
+    \node[below] at (B) {$B$};
+    \node[above] at (C) {$C$};
+    \node[above] at (D) {$D$};
+    \node[below] at (E) {$E$};
+    \node[right] at (F) {$F$};
+    \node[above] at (G) {$G$};
+    \node[left] at (H) {$H$};
+    \node[below left] at (I) {$I$};
+    \node[below left] at (J) {$J$};
+    \end{tikzpicture}
+    \end{figure}
+
+    $\textbf{(A) } \frac{7}{3} \qquad \textbf{(B) } 8-4\sqrt2 \qquad \textbf{(C) } 1+\sqrt2 \qquad \textbf{(D) } \frac{7}{4}\sqrt2 \qquad \textbf{(E) } 2\sqrt2$
+\end{enumerate}
+
+\subsection{G3. Teorema Pythagoras dan Perbandingan Trigonometri}
+\begin{enumerate}[resume]
+    % Jawaban: C (amc12 2024 B problem 20)
+    \item (AMC 12B 2024 No. 20) Misalkan $A$, $B$, dan $C$ adalah titik-titik pada bidang dengan $AB=40$ dan $AC=42$, dan misalkan $x$ adalah panjang dari segmen garis dari $A$ ke titik tengah $\overline{BC}$. Definisikan sebuah fungsi $f$ dengan $f(x)$ adalah luas $\triangle ABC$. Maka daerah asal dari $f$ adalah sebuah interval terbuka $(p,q)$, dan nilai maksimum $r$ dari $f(x)$ terjadi di $x=s$. Berapakah $p+q+r+s$?
+
+    $\textbf{(A) }909\qquad
+    \textbf{(B) }910\qquad
+    \textbf{(C) }911\qquad
+    \textbf{(D) }912\qquad
+    \textbf{(E) }913\qquad$
+
+    % Jawaban: C (amc12 2025 B problem 21)
+    \item (AMC 12B 2025 No. 21) Dua segitiga tak kongruen memiliki luas yang sama. Masing-masing segitiga memiliki sisi-sisi dengan panjang $8$ dan $9$, dan sisi ketiga dari masing-masing segitiga memiliki panjang bilangan bulat. Berapakah jumlah panjang dari sisi-sisi ketiga tersebut?
+
+    $\textbf{(A) } 20 \qquad \textbf{(B) } 22 \qquad \textbf{(C) } 24 \qquad \textbf{(D) } 26 \qquad \textbf{(E) } 28$
+
+    % Jawaban: C (amc12 2024 B problem 22)
+    \item (AMC 12B 2024 No. 22) Misalkan $\triangle ABC$ adalah sebuah segitiga dengan panjang sisi-sisi bilangan bulat dan sifat bahwa $\angle{B} = 2\angle{A}$. Berapakah keliling terkecil yang mungkin dari segitiga semacam itu?
+
+    $\textbf{(A) }13 \qquad
+    \textbf{(B) }14 \qquad
+    \textbf{(C) }15 \qquad
+    \textbf{(D) }16 \qquad
+    \textbf{(E) }17 \qquad$
+
+    % Jawaban: B (amc12 2020 A problem 24)
+    \item (AMC 12A 2020 No. 24) Misalkan $\triangle ABC$ adalah sebuah segitiga sama sisi dengan panjang sisi $s$, dengan sifat bahwa ada sebuah titik tunggal $P$ di dalam segitiga sehingga $AP = 1$, $BP = \sqrt{3}$, dan $CP = 2$. Berapakah $s?$
+
+    $\textbf{(A) } 1 + \sqrt{2} \qquad \textbf{(B) } \sqrt{7} \qquad \textbf{(C) } \frac{8}{3} \qquad \textbf{(D) } \sqrt{5 + \sqrt{5}} \qquad \textbf{(E) } 2\sqrt{2}$
+
+    % Jawaban: A (amc12 2021 B problem 24)
+    \item (AMC 12B 2021 No. 24) Misalkan $ABCD$ adalah sebuah jajar genjang dengan luas $15$. Titik-titik $P$ dan $Q$ berturut-turut adalah proyeksi dari $A$ dan $C,$ ke garis $BD;$ dan titik-titik $R$ dan $S$ berturut-turut adalah proyeksi dari $B$ dan $D,$ ke garis $AC.$ Lihat gambar, yang juga menunjukkan lokasi relatif dari titik-titik ini.
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+    \coordinate (A) at (-2.12,-1.325);
+    \coordinate (B) at (3.35,0);
+    \coordinate (C) at (2.12,1.325);
+    \coordinate (D) at (-3.35,0);
+    \coordinate (P) at (-2.12,0);
+    \coordinate (Q) at (2.12,0);
+    \coordinate (R) at (2.409,1.506);
+    \coordinate (S) at (-2.409,-1.506);
+    \draw[line width=0.8pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[line width=0.8pt] (B) -- (D);
+    \draw[line width=0.8pt] (R) -- (S);
+    \draw[line width=0.8pt] (-2.12,-0.15) -- (-2.27,-0.15) -- (-2.27,0);
+    \draw[line width=0.8pt] (2.12,0.15) -- (1.97,0.15) -- (1.97,0);
+    \draw[dashed,line width=0.8pt] (B) -- (R);
+    \draw[dashed,line width=0.8pt] (C) -- (Q);
+    \draw[dashed,line width=0.8pt] (A) -- (P);
+    \draw[dashed,line width=0.8pt] (D) -- (S);
+    \fill (A) circle (1.5pt);
+    \node[below,font=\footnotesize] at (A) {$A$};
+    \fill (B) circle (1.5pt);
+    \node[right,font=\footnotesize] at (B) {$B$};
+    \fill (C) circle (1.5pt);
+    \node[above,font=\footnotesize] at (C) {$C$};
+    \fill (D) circle (1.5pt);
+    \node[left,font=\footnotesize] at (D) {$D$};
+    \fill (P) circle (1.5pt);
+    \node[below right,font=\footnotesize] at (P) {$P$};
+    \fill (Q) circle (1.5pt);
+    \node[above right,font=\footnotesize] at (Q) {$Q$};
+    \fill (R) circle (1.5pt);
+    \node[above,font=\footnotesize] at (R) {$R$};
+    \fill (S) circle (1.5pt);
+    \node[below,font=\footnotesize] at (S) {$S$};
+    \end{tikzpicture}
+    \end{figure}
+
+    Misalkan $PQ=6$ dan $RS=8,$ dan misalkan $d$ menyatakan panjang $\overline{BD},$ diagonal yang lebih panjang dari $ABCD.$ Maka $d^2$ dapat ditulis dalam bentuk $m+n\sqrt p,$ dengan $m,n,$ dan $p$ bilangan asli dan $p$ tidak habis dibagi oleh kuadrat dari bilangan prima mana pun. Berapakah $m+n+p?$
+
+    $\textbf{(A) }81 \qquad \textbf{(B) }89 \qquad \textbf{(C) }97\qquad \textbf{(D) }105 \qquad \textbf{(E) }113$
+
+    % Jawaban: 075 (aime 2023 I problem 12)
+    \item (AIME I 2023 No. 12) Misalkan $\triangle ABC$ segitiga sama sisi dengan panjang sisi $55.$ Titik $D,$ $E,$ dan $F$ terletak berturut-turut pada $\overline{BC},$ $\overline{CA},$ dan $\overline{AB},$ dengan $BD = 7,$ $CE=30,$ dan $AF=40.$ Titik $P$ di dalam $\triangle ABC$ memiliki sifat bahwa
+    \[\angle AEP = \angle BFP = \angle CDP.\]
+    Tentukan $\tan^2(\angle AEP).$
+\end{enumerate}
+
+\subsection{G4. Garis-Garis Istimewa Segitiga}
+\begin{enumerate}[resume]
+    % Jawaban: A (amc12 2022 B problem 19)
+    \item (AMC 12B 2022 No. 19) Pada $\triangle{ABC}$ median-median $\overline{AD}$ dan $\overline{BE}$ berpotongan di $G$ dan $\triangle{AGE}$ sama sisi. Maka $\cos(C)$ dapat ditulis sebagai $\frac{m\sqrt p}n$, dengan $m$ dan $n$ bilangan asli yang relatif prima dan $p$ adalah bilangan asli yang tidak habis dibagi oleh kuadrat dari bilangan prima mana pun. Berapakah $m+n+p?$
+
+    $\textbf{(A) }44 \qquad \textbf{(B) }48 \qquad \textbf{(C) }52 \qquad \textbf{(D) }56 \qquad \textbf{(E) }60$
+
+    % Jawaban: B (amc12 2024 B problem 24)
+    \item (AMC 12B 2024 No. 24) Berapakah banyaknya tripel terurut $(a,b,c)$ dari bilangan-bilangan asli, dengan $a\le b\le c\le 9$, sehingga terdapat sebuah segitiga (tak degenerat) $\triangle ABC$ dengan jari-jari lingkaran dalam bulat yang memenuhi $a$, $b$, dan $c$ berturut-turut adalah panjang dari garis-garis tinggi dari $A$ ke $\overline{BC}$, $B$ ke $\overline{AC}$, dan $C$ ke $\overline{AB}$? (Ingat bahwa jari-jari lingkaran dalam dari sebuah segitiga adalah jari-jari dari lingkaran terbesar yang mungkin yang dapat termuat dalam segitiga.)
+
+    $\textbf{(A) }2\qquad
+    \textbf{(B) }3\qquad
+    \textbf{(C) }4\qquad
+    \textbf{(D) }5\qquad
+    \textbf{(E) }6\qquad$
+
+    % Jawaban: 245 (aime 2026 II problem 8)
+    \item (AIME II 2026 No. 8) Segitiga sama kaki ${}\triangle ABC$ memiliki $AB = BC.$ Misalkan $I$ pusat lingkaran dalam ${}\triangle ABC.$ Keliling ${}\triangle ABC$ dan ${}\triangle AIC$ berbanding $125:6,$ dan semua sisi kedua segitiga memiliki panjang bulat. Tentukan nilai terkecil yang mungkin dari $AB.$
+
+    % Jawaban: 468 (aime 2024 II problem 10)
+    \item (AIME II 2024 No. 10) Misalkan $\triangle ABC$ memiliki pusat lingkaran dalam $I$, pusat lingkaran luar $O$, jari-jari lingkaran dalam $6$, dan jari-jari lingkaran luar $13$. Misalkan $\overline{IA} \perp \overline{OI}$. Tentukan $AB \cdot AC$.
+
+    % Jawaban: 340 (aime 2026 II problem 10)
+    \item (AIME II 2026 No. 10) Misalkan $\triangle ABC{}$ segitiga dengan $D$ pada $\overline{BC}$ sedemikian sehingga $\overline{AD}{}$ membagi dua $\angle BAC.$ Misalkan $\omega{}$ lingkaran yang melalui $A$ dan menyinggung ruas $\overline{BC}{}$ di $D.$ Misalkan $E \neq A$ dan $F \neq A$ sebagai perpotongan $\omega{}$ berturut-turut dengan ruas $\overline{AB}{}$ dan $\overline{AC}.$ Misalkan $AB = 200, AC = 225,$ dan semua $AE, AF, BD,$ dan $CD{}$ adalah bilangan asli. Tentukan nilai terbesar yang mungkin dari $BC.$
+\end{enumerate}
+
+\subsection{G5. Lingkaran}
+\begin{enumerate}[resume]
+    % Jawaban: E (amc12 2022 B problem 21)
+    \item (AMC 12B 2022 No. 21) Misalkan $S$ adalah himpunan lingkaran-lingkaran pada bidang koordinat yang menyinggung masing-masing dari tiga lingkaran dengan persamaan $x^{2}+y^{2}=4$, $x^{2}+y^{2}=64$, dan $(x-5)^{2}+y^{2}=3$. Berapakah jumlah luas dari semua lingkaran di $S$?
+
+    $\textbf{(A) } 48 \pi \qquad
+    \textbf{(B) } 68 \pi \qquad
+    \textbf{(C) } 96 \pi \qquad
+    \textbf{(D) } 102 \pi \qquad
+    \textbf{(E) } 136 \pi \qquad$
+
+    % Jawaban: E (amc12 2022 A problem 25)
+    \item (AMC 12A 2022 No. 25) Sebuah lingkaran dengan jari-jari bulat $r$ berpusat di $(r, r)$. Segmen-segmen garis berbeda dengan panjang $c_i$ menghubungkan titik-titik $(0, a_i)$ ke $(b_i, 0)$ untuk $1 \le i \le 14$ dan menyinggung lingkaran, dengan $a_i$, $b_i$, dan $c_i$ semuanya bilangan asli dan $c_1 \le c_2 \le \cdots \le c_{14}$. Berapakah rasio $\frac{c_{14}}{c_1}$ untuk nilai $r$ terkecil yang mungkin?
+
+    $\textbf{(A)} ~\frac{21}{5} \qquad\textbf{(B)} ~\frac{85}{13} \qquad\textbf{(C)} ~7 \qquad\textbf{(D)} ~\frac{39}{5} \qquad\textbf{(E)} ~17$
+
+    % Jawaban: 378 (aime 2022 I problem 8)
+    \item (AIME I 2022 No. 8) Segitiga sama sisi $\triangle ABC$ terinskripsi dalam lingkaran $\omega$ berjari-jari $18.$ Lingkaran $\omega_A$ menyinggung sisi $\overline{AB}$ dan $\overline{AC}$ dan bersinggungan dalam dengan $\omega.$ Lingkaran $\omega_B$ dan $\omega_C$ didefinisikan serupa. Lingkaran $\omega_A,$ $\omega_B,$ dan $\omega_C$ bertemu di enam titik, dua titik untuk setiap pasang lingkaran. Tiga titik perpotongan terdekat dengan titik-titik sudut $\triangle ABC$ adalah titik-titik sudut sebuah segitiga sama sisi besar di bagian dalam $\triangle ABC,$ dan tiga titik perpotongan lainnya adalah titik-titik sudut sebuah segitiga sama sisi kecil di bagian dalam $\triangle ABC.$ Panjang sisi segitiga sama sisi kecil dapat ditulis sebagai $\sqrt{a} - \sqrt{b},$ dengan $a$ dan $b$ bilangan asli. Tentukan $a+b.$
+
+    % Jawaban: 197 (aime 2024 I problem 8)
+    \item (AIME I 2024 No. 8) Delapan lingkaran berjari-jari $34$ dapat ditempatkan menyinggung $\overline{BC}$ dari $\triangle ABC$ sehingga lingkaran-lingkaran berurutan saling bersinggungan, dengan lingkaran pertama menyinggung $\overline{AB}$ dan lingkaran terakhir menyinggung $\overline{AC}$, seperti yang ditunjukkan. Serupa, $2024$ lingkaran berjari-jari $1$ dapat ditempatkan menyinggung $\overline{BC}$ dengan cara yang sama. Jari-jari lingkaran dalam $\triangle ABC$ dapat dinyatakan sebagai $\frac{m}{n}$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=2]
+        \draw (2,1) -- (0,0) -- (3,0) -- cycle;
+        \foreach \x in {0.62,0.91,1.2,1.49,1.78,2.07,2.36,2.65} {
+            \draw (\x,0.145) circle (0.145);
+        }
+        \fill (2,1) circle (1.5pt);
+        \fill (0,0) circle (1.5pt);
+        \fill (3,0) circle (1.5pt);
+        \node at (2,1) [anchor=south] {$A$};
+        \node at (0,0) [anchor=north] {$B$};
+        \node at (3,0) [anchor=north] {$C$};
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 150 (aime 2022 I problem 11)
+    \item (AIME I 2022 No. 11) Misalkan $ABCD$ jajar genjang dengan $\angle BAD < 90^\circ.$ Lingkaran yang menyinggung sisi $\overline{DA},$ $\overline{AB},$ dan $\overline{BC}$ memotong diagonal $\overline{AC}$ di titik $P$ dan $Q$ dengan $AP < AQ,$ seperti yang ditunjukkan. Misalkan $AP=3,$ $PQ=9,$ dan $QC=16.$ Maka luas $ABCD$ dapat dinyatakan dalam bentuk $m\sqrt{n},$ dengan $m$ dan $n$ bilangan asli, dan $n$ tidak habis dibagi kuadrat dari bilangan prima mana pun. Tentukan $m+n.$
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.27,line width=0.6pt]
+        \draw (0,0) -- (6,15) -- (30,15) -- (24,0) -- cycle;
+        \draw (30,15) -- (0,0);
+        \draw (10.95,7.45) circle (7.45);
+        \fill (0,0) circle (1.5pt);
+        \fill (6,15) circle (1.5pt);
+        \fill (30,15) circle (1.5pt);
+        \fill (24,0) circle (1.5pt);
+        \fill (5.2,2.6) circle (1.5pt);
+        \fill (18.3,9.1) circle (1.5pt);
+        \node at (0,0) [anchor=north east] {$A$};
+        \node at (6,15) [anchor=south east] {$B$};
+        \node at (30,15) [anchor=south west] {$C$};
+        \node at (24,0) [anchor=north west] {$D$};
+        \node at (5.8,2.6) [anchor=south] {$P$};
+        \node at (18.1,9.7) [anchor=east] {$Q$};
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 247 (aime 2023 II problem 12)
+    \item (AIME II 2023 No. 12) Pada $\triangle ABC$ dengan panjang sisi $AB = 13,$ $BC = 14,$ dan $CA = 15,$ misalkan $M$ titik tengah $\overline{BC}.$ Misalkan $P$ titik pada lingkaran luar $\triangle ABC$ sedemikian sehingga $M$ terletak pada $\overline{AP}.$ Terdapat titik unik $Q$ pada ruas $\overline{AM}$ sedemikian sehingga $\angle PBQ = \angle PCQ.$ Maka $AQ$ dapat ditulis sebagai $\frac{m}{\sqrt{n}},$ dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n.$
+\end{enumerate}
+
+\subsection{G6. Segiempat dan Poligon}
+\begin{enumerate}[resume]
+    % Jawaban: B (amc12 2022 A problem 20)
+    \item (AMC 12A 2022 No. 20) Trapesium sama kaki $ABCD$ memiliki sisi-sisi sejajar $\overline{AD}$ dan $\overline{BC},$ dengan $BC < AD$ dan $AB = CD.$ Ada sebuah titik $P$ pada bidang sehingga $PA=1, PB=2, PC=3,$ dan $PD=4.$ Berapakah $\tfrac{BC}{AD}?$
+
+    $\textbf{(A) }\frac{1}{4}\qquad\textbf{(B) }\frac{1}{3}\qquad\textbf{(C) }\frac{1}{2}\qquad\textbf{(D) }\frac{2}{3}\qquad\textbf{(E) }\frac{3}{4}$
+
+    % Jawaban: B (amc12 2022 B problem 25)
+    \item (AMC 12B 2022 No. 25) Empat segienam beraturan mengelilingi sebuah persegi dengan panjang sisi $1$, masing-masing berbagi sebuah sisi dengan persegi, seperti yang ditunjukkan pada gambar di bawah. Luas dari poligon luar 12-sisi takcembung yang dihasilkan dapat ditulis sebagai $m\sqrt{n} + p$, dengan $m$, $n$, dan $p$ bilangan-bilangan bulat dan $n$ tidak habis dibagi oleh kuadrat dari bilangan prima mana pun. Berapakah $m + n + p$?
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=3]
+    \draw (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+    \draw ({1.5},{1-sqrt(3)/2}) -- (1,1) -- (0,1) -- ({-0.5},{1-sqrt(3)/2}) -- (0,{1-sqrt(3)}) -- (1,{1-sqrt(3)}) -- cycle;
+    \draw ({1.5},{sqrt(3)/2}) -- (1,{sqrt(3)}) -- (0,{sqrt(3)}) -- ({-0.5},{sqrt(3)/2}) -- (0,0) -- (1,0) -- cycle;
+    \draw ({sqrt(3)/2},{1.5}) -- (0,1) -- (0,0) -- ({sqrt(3)/2},{-0.5}) -- ({sqrt(3)},0) -- ({sqrt(3)},1) -- cycle;
+    \draw ({1-sqrt(3)/2},{1.5}) -- ({1-sqrt(3)},1) -- ({1-sqrt(3)},0) -- ({1-sqrt(3)/2},{-0.5}) -- (1,0) -- (1,1) -- cycle;
+    \draw[line width=2pt] (0,{1-sqrt(3)}) -- (1,{1-sqrt(3)}) -- ({3-sqrt(3)},{sqrt(3)-2}) -- ({sqrt(3)},0) -- ({sqrt(3)},1) -- ({3-sqrt(3)},{3-sqrt(3)}) -- (1,{sqrt(3)}) -- (0,{sqrt(3)}) -- ({sqrt(3)-2},{3-sqrt(3)}) -- ({1-sqrt(3)},1) -- ({1-sqrt(3)},0) -- ({sqrt(3)-2},{sqrt(3)-2}) -- cycle;
+    \end{tikzpicture}
+    \end{figure}
+
+    $\textbf{(A) } -12 \qquad
+    \textbf{(B) }-4 \qquad
+    \textbf{(C) } 4 \qquad
+    \textbf{(D) }24 \qquad
+    \textbf{(E) }32$
+
+    % Jawaban: B (amc12 2023 B problem 25)
+    \item (AMC 12B 2023 No. 25) Sebuah segilima beraturan dengan luas $\sqrt{5}+1$ dicetak di kertas dan digunting. Kelima titik sudut dari segilima tersebut dilipat ke pusat segilima, membentuk sebuah segilima yang lebih kecil. Berapakah luas segilima yang baru?
+
+    $\textbf{(A)}~4-\sqrt{5}\qquad\textbf{(B)}~\sqrt{5}-1\qquad\textbf{(C)}~8-3\sqrt{5}\qquad\textbf{(D)}~\frac{\sqrt{5}+1}{2}\qquad\textbf{(E)}~\frac{2+\sqrt{5}}{3}$
+
+    % Jawaban: 504 (aime 2025 I problem 6)
+    \item (AIME I 2025 No. 6) Sebuah trapesium sama kaki memiliki lingkaran dalam yang menyinggung keempat sisinya. Jari-jari lingkaran adalah $3$, dan luas trapesium adalah $72$. Misalkan sisi-sisi sejajar trapesium memiliki panjang $r$ dan $s$, dengan $r \neq s$. Tentukan $r^2 + s^2$.
+
+    % Jawaban: 125 (aime 2023 I problem 8)
+    \item (AIME I 2023 No. 8) Belah ketupat $ABCD$ memiliki $\angle BAD < 90^\circ.$ Terdapat titik $P$ pada lingkaran dalam belah ketupat sedemikian sehingga jarak dari $P$ ke garis $DA,AB,$ dan $BC$ berturut-turut adalah $9,5,$ dan $16.$ Tentukan keliling $ABCD.$
+
+    % Jawaban: 019 (aime 2025 II problem 12)
+    \item (AIME II 2025 No. 12) Misalkan $A_1A_2\dots A_{11}$ poligon sederhana tak cembung bersisi-$11$ dengan sifat-sifat berikut:
+    \begin{itemize}
+        \item Untuk setiap bilangan bulat $2 \leq i \leq 10$, luas $A_iA_1A_{i+1}$ adalah $1$,
+        \item Untuk setiap bilangan bulat $2 \leq i \leq 10$, $\cos(\angle A_iA_1A_{i+1})=\frac{12}{13}$,
+        \item Keliling $11$-gon $A_1A_2\dots A_{11}$ sama dengan $20$.
+    \end{itemize}
+    Maka $A_1A_2+A_1A_{11}$ dapat dinyatakan sebagai $\frac{m\sqrt{n}-p}{q}$ dengan $m,n,p,q$ bilangan asli, $n$ tidak habis dibagi sebarang kuadrat, dan tidak ada bilangan prima yang membagi semua $m$,$p$, dan $q$. Tentukan $m+n+p+q$.
+\end{enumerate}
+
+\subsection{G7. Geometri Analitik}
+\begin{enumerate}[resume]
+    % Jawaban: B (amc12 2021 A problem 20)
+    \item (AMC 12A 2021 No. 20) Misalkan pada sebuah parabola dengan titik puncak $V$ dan sebuah fokus $F$ terdapat sebuah titik $A$ sehingga $AF=20$ dan $AV=21$. Berapakah jumlah dari semua nilai yang mungkin dari panjang $FV?$
+
+    $\textbf{(A) }13 \qquad \textbf{(B) }\frac{40}3 \qquad \textbf{(C) }\frac{41}3 \qquad \textbf{(D) }14\qquad \textbf{(E) }\frac{43}3$
+
+    % Jawaban: 050 (aime 2026 II problem 6)
+    \item (AIME II 2026 No. 6) Tentukan jumlah semua bilangan real $r$ sedemikian sehingga terdapat setidaknya satu titik tempat lingkaran berjari-jari $r$ berpusat di $(4, 39)$ bersinggungan dengan parabola dengan persamaan $2y = x^2 - 8x + 12.$
+
+    % Jawaban: 480 (aime 2024 I problem 9)
+    \item (AIME I 2024 No. 9) Misalkan $A$, $B$, $C$, $D$ titik-titik pada hiperbola $\tfrac{x^2}{20}-\tfrac{y^2}{24}=1$ sedemikian sehingga $ABCD$ adalah belah ketupat yang diagonal-diagonalnya berpotongan di titik asal. Tentukan bilangan terbesar yang kurang dari $BD^2$ untuk semua belah ketupat $ABCD$.
+
+    % Jawaban: 023 (aime 2022 II problem 12)
+    \item (AIME II 2022 No. 12) Misalkan $a, b, x,$ dan $y$ bilangan real dengan $a>4$ dan $b>1$ sedemikian sehingga
+    \[\frac{x^2}{a^2}+\frac{y^2}{a^2-16}=\frac{(x-20)^2}{b^2-1}+\frac{(y-11)^2}{b^2}=1.\]
+    Tentukan nilai terkecil yang mungkin dari $a+b.$
+
+    % Jawaban: 023 (aime 2024 II problem 12)
+    \item (AIME II 2024 No. 12) Misalkan $O(0,0),A(\tfrac{1}{2},0),$ dan $B(0,\tfrac{\sqrt{3}}{2})$ titik-titik pada bidang koordinat. Misalkan $\mathcal{F}$ keluarga ruas $\overline{PQ}$ yang panjangnya satuan yang terletak di kuadran pertama dengan $P$ pada sumbu-$x$ dan $Q$ pada sumbu-$y$. Terdapat titik unik $C$ pada $\overline{AB},$ berbeda dari $A$ dan $B,$ yang tidak termasuk dalam sebarang ruas dari $\mathcal{F}$ selain $\overline{AB}$. Maka $OC^2=\tfrac{p}{q}$, dengan $p$ dan $q$ bilangan asli yang relatif prima. Tentukan $p+q$.
+\end{enumerate}
+
+\subsection{G8. Geometri Ruang}
+\begin{enumerate}[resume]
+    % Jawaban: C (amc12 2025 A problem 20)
+    \item (AMC 12A 2025 No. 20) Alas dari pentahedron yang ditunjukkan di bawah adalah sebuah persegi panjang $13 \times 8$, dan sisi-sisi tegaknya adalah dua segitiga sama kaki dengan alas sepanjang $8$ dan sisi-sisi kongruen sepanjang $13$, serta dua trapesium sama kaki dengan alas-alas sepanjang $7$ dan $13$ dan sisi-sisi tak sejajar sepanjang $13$.
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.85,line width=1pt]
+    \coordinate (O1) at (0,0);
+    \coordinate (O2) at (6.5,0);
+    \coordinate (O4) at (1.5,1.8);
+    \coordinate (O3) at (8,1.8);
+    \coordinate (T1) at (2.25,4.4);
+    \coordinate (T2) at (5.75,4.4);
+    \draw (O4) -- (O1) -- (O2);
+    \draw[dashed] (O2) -- (O3) -- (O4);
+    \draw[dashed] (O3) -- (T2);
+    \draw (O1) -- (T1);
+    \draw (O4) -- (T1);
+    \draw (O2) -- (T2);
+    \draw (T1) -- (T2);
+    \path (O1) -- (O2) node[midway,below] {13};
+    \path (O2) -- (T2) node[midway,right] {13};
+    \path (O4) -- (T1) node[midway,left] {13};
+    \path (O1) -- (O4) node[midway,left] {8};
+    \path (T1) -- (T2) node[midway,above] {7};
+    \end{tikzpicture}
+    \end{figure}
+
+    Berapakah volume pentahedron tersebut?
+
+    $\textbf{(A)}~416\qquad\textbf{(B)}~520\qquad\textbf{(C)}~528\qquad\textbf{(D)}~676\qquad\textbf{(E)}~832$
+
+    % Jawaban: B (amc12 2024 B problem 23)
+    \item (AMC 12B 2024 No. 23) Sebuah limas tegak memiliki segidelapan beraturan $ABCDEFGH$ dengan panjang sisi $1$ sebagai alasnya dan puncak $V.$ Segmen-segmen $\overline{AV}$ dan $\overline{DV}$ tegak lurus. Berapakah kuadrat dari tinggi limas tersebut?
+
+    $\textbf{(A) }1 \qquad
+    \textbf{(B) }\frac{1+\sqrt2}{2} \qquad
+    \textbf{(C) }\sqrt2 \qquad
+    \textbf{(D) }\frac32 \qquad
+    \textbf{(E) }\frac{2+\sqrt2}{3} \qquad$
+
+    % Jawaban: 173 (aime 2020 I problem 6)
+    \item (AIME I 2020 No. 6) Sebuah papan datar memiliki lubang lingkaran berjari-jari $1$ dan lubang lingkaran berjari-jari $2$ sedemikian sehingga jarak antara pusat kedua lubang adalah $7$. Dua bola berjari-jari sama duduk di kedua lubang sedemikian sehingga bola-bola tersebut saling bersinggungan. Kuadrat dari jari-jari bola-bola tersebut adalah $\tfrac{m}{n}$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+
+    % Jawaban: 192 (aime 2021 I problem 6)
+    \item (AIME I 2021 No. 6) Ruas $\overline{AB}, \overline{AC},$ dan $\overline{AD}$ adalah rusuk-rusuk sebuah kubus dan $\overline{AG}$ adalah diagonal melalui pusat kubus. Titik $P$ memenuhi $BP=60\sqrt{10}$, $CP=60\sqrt{5}$, $DP=120\sqrt{2}$, dan $GP=36\sqrt{7}$. Tentukan $AP.$
+
+    % Jawaban: 756 (aime 2022 I problem 10)
+    \item (AIME I 2022 No. 10) Tiga bola berjari-jari $11,$ $13,$ dan $19$ saling bersinggungan luar. Sebuah bidang memotong bola-bola dalam tiga lingkaran kongruen berturut-turut berpusat di $A,$ $B,$ dan $C,$ dan pusat-pusat bola semuanya terletak pada sisi yang sama dari bidang ini. Misalkan $AB^2 = 560.$ Tentukan $AC^2.$
+
+    % Jawaban: 161 (aime 2026 I problem 12)
+    \item (AIME I 2026 No. 12) Segitiga $\triangle ABC$ terletak pada bidang $\mathcal{P}$ dengan $AB=6$, $AC=4$, dan $\angle BAC=90^{\circ}$. Misalkan $D$ refleksi terhadap $\overline{BC}$ dari titik berat $\triangle ABC$. Empat bola, semuanya pada sisi yang sama dari $\mathcal{P}$, berjari-jari $1$, $2$, $3$, dan $r$ dan menyinggung $\mathcal{P}$ berturut-turut di titik $A$, $B$, $C$, dan $D$. Keempat bola juga masing-masing menyinggung bidang kedua $\mathcal{T}$ dan semuanya pada sisi yang sama dari $\mathcal{T}$. Nilai $r$ dapat ditulis sebagai $\frac{m}{n}$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+
+    % Jawaban: 223 (aime 2026 II problem 12)
+    \item (AIME II 2026 No. 12) Perhatikan tetrahedron dengan dua sisi segitiga sama kaki dengan panjang sisi $5\sqrt{10}, \,5\sqrt{10},$ dan $10$ serta dua sisi segitiga sama kaki dengan panjang sisi $5\sqrt{10},\, 5\sqrt{10},$ dan $18.$ Keempat titik sudut tetrahedron terletak pada bola berpusat $S,$ dan keempat sisi tetrahedron menyinggung bola berpusat $R.$ Jarak $RS$ dapat ditulis sebagai $\tfrac mn,$ dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan ${}m + n.$
+\end{enumerate}
+
+\subsection{G9. Transformasi Geometri}
+\begin{enumerate}[resume]
+    % Jawaban: A (amc12 2022 A problem 18)
+    \item (AMC 12A 2022 No. 18) Misalkan $T_k$ adalah transformasi dari bidang koordinat yang pertama-tama memutar bidang $k$ derajat berlawanan arah jarum jam mengelilingi titik asal lalu mencerminkan bidang terhadap sumbu-$y$. Berapakah bilangan asli terkecil $n$ sehingga melakukan barisan transformasi $T_1, T_2, T_3, \dots, T_n$ mengembalikan titik $(1,0)$ ke dirinya sendiri?
+
+    $\textbf{(A) } 359 \qquad \textbf{(B) } 360\qquad \textbf{(C) } 719 \qquad \textbf{(D) } 720 \qquad \textbf{(E) } 721$
+
+    % Jawaban: A (amc12 2024 A problem 18)
+    \item (AMC 12A 2024 No. 18) Di atas sebuah kartu persegi panjang dengan panjang sisi-sisi $1$ dan $2+\sqrt{3}$, sebuah kartu identik ditempatkan sehingga dua dari diagonal-diagonalnya segaris, seperti yang ditunjukkan ($\overline{AC}$, dalam kasus ini).
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.8]
+    \coordinate (L) at (0,1.3472);
+    \coordinate (B) at (0,2.25);
+    \coordinate (A) at (1,2.25);
+    \coordinate (Dp) at (-0.6701,0.7423);
+    \coordinate (C) at (0,0);
+    \coordinate (Bp) at (1.6701,1.5077);
+    \coordinate (D) at (1,0);
+    \coordinate (R) at (1,0.9028);
+    \draw (L) -- (B) -- (A) -- (Dp) -- (C) -- (Bp) -- (A);
+    \draw (C) -- (D) -- (R);
+    \draw[dashed] (L) -- (C);
+    \draw[dashed] (R) -- (A);
+    \draw (A) -- (C);
+    \fill (C) circle (1.5pt);
+    \fill (A) circle (1.5pt);
+    \fill (B) circle (1.5pt);
+    \node[below left] at (C) {$C$};
+    \node[above right] at (A) {$A$};
+    \node[above left] at (B) {$B$};
+    \end{tikzpicture}
+    \end{figure}
+
+    Lanjutkan proses tersebut, menambahkan kartu ketiga ke kartu kedua, dan seterusnya, menyegariskan diagonal-diagonal berurutan setelah memutar searah jarum jam. Secara total, ada berapa banyak kartu yang harus digunakan sampai sebuah titik sudut dari sebuah kartu baru mendarat tepat pada titik sudut yang dilabeli $B$ pada gambar?
+
+    $\textbf{(A) }6\qquad\textbf{(B) }8\qquad\textbf{(C) }10\qquad\textbf{(D) }12\qquad\textbf{(E) }\text{Tidak ada titik sudut baru yang akan mendarat di }B.$
+
+    % Jawaban: C (amc12 2020 B problem 19)
+    \item (AMC 12B 2020 No. 19) Persegi $ABCD$ pada bidang koordinat memiliki titik-titik sudut di $A(1,1), B(-1,1), C(-1,-1),$ dan $D(1,-1).$ Perhatikan empat transformasi berikut:
+
+    $\quad\bullet\qquad$ $L,$ rotasi $90^{\circ}$ berlawanan arah jarum jam mengelilingi titik asal;
+
+    $\quad\bullet\qquad$ $R,$ rotasi $90^{\circ}$ searah jarum jam mengelilingi titik asal;
+
+    $\quad\bullet\qquad$ $H,$ refleksi terhadap sumbu-$x$; dan
+
+    $\quad\bullet\qquad$ $V,$ refleksi terhadap sumbu-$y$.
+
+    Masing-masing transformasi ini memetakan persegi ke dirinya sendiri, tetapi posisi titik-titik sudut yang dilabeli akan berubah. Sebagai contoh, menerapkan $R$ lalu $V$ akan mengirim titik sudut $A$ di $(1,1)$ ke $(-1,-1)$ dan akan mengirim titik sudut $B$ di $(-1,1)$ ke dirinya sendiri. Ada berapa banyak barisan $20$ transformasi yang dipilih dari $\{L, R, H, V\}$ yang akan mengirim semua titik sudut yang dilabeli kembali ke posisi semula? (Sebagai contoh, $R, R, V, H$ adalah satu barisan $4$ transformasi yang akan mengirim titik-titik sudut kembali ke posisi semula.)
+
+    $\textbf{(A)}\ 2^{37} \qquad\textbf{(B)}\ 3\cdot 2^{36} \qquad\textbf{(C)}\  2^{38} \qquad\textbf{(D)}\ 3\cdot 2^{37} \qquad\textbf{(E)}\ 2^{39}$
+
+    % Jawaban: A (amc12 2020 A problem 20)
+    \item (AMC 12A 2020 No. 20) Misalkan $T$ adalah segitiga pada bidang koordinat dengan titik-titik sudut $\left(0,0\right)$, $\left(4,0\right)$, dan $\left(0,3\right)$. Perhatikan lima isometri (transformasi kaku) bidang berikut: rotasi-rotasi $90^{\circ}$, $180^{\circ}$, dan $270^{\circ}$ berlawanan arah jarum jam mengelilingi titik asal, refleksi terhadap sumbu-$x$, dan refleksi terhadap sumbu-$y$. Ada berapa banyak dari $125$ barisan tiga transformasi ini (tidak harus berbeda) yang akan mengembalikan $T$ ke posisi semula? (Sebagai contoh, sebuah rotasi $180^{\circ}$, diikuti oleh sebuah refleksi terhadap sumbu-$x$, diikuti oleh sebuah refleksi terhadap sumbu-$y$ akan mengembalikan $T$ ke posisi semula, tetapi sebuah rotasi $90^{\circ}$, diikuti oleh sebuah refleksi terhadap sumbu-$x$, diikuti oleh sebuah refleksi lain terhadap sumbu-$x$ tidak akan mengembalikan $T$ ke posisi semula.)
+
+    $\textbf{(A) } 12\qquad\textbf{(B) } 15\qquad\textbf{(C) }17 \qquad\textbf{(D) }20 \qquad\textbf{(E) }25$
+
+    % Jawaban: E (amc12 2025 B problem 25)
+    \item (AMC 12B 2025 No. 25) Tiga lingkaran sepusat berjari-jari $1,2,3$. Sebuah segitiga sama sisi dengan panjang sisi $s$ memiliki satu titik sudut pada masing-masing lingkaran. Berapakah $s^2?$
+
+    $\textbf{(A) } 6 \qquad\textbf{(B) } \frac{25}{4} \qquad\textbf{(C) } \frac{13}{2} \qquad\textbf{(D) } \frac{27}{4} \qquad\textbf{(E) } 7$
+
+    % Jawaban: 062 (aime 2025 I problem 9)
+    \item (AIME I 2025 No. 9) Parabola dengan persamaan $y = x^2 - 4$ diputar $60^{\circ}$ berlawanan arah jarum jam terhadap titik asal. Titik unik di kuadran keempat tempat parabola semula dan bayangannya berpotongan memiliki koordinat-$y$ $\frac{a - \sqrt{b}}{c}$, dengan $a$, $b$, dan $c$ bilangan asli, dan $a$ dan $c$ relatif prima. Tentukan $a + b + c$.
+\end{enumerate}
+
+\subsection{G12. Segiempat Konsiklis}
+\begin{enumerate}[resume]
+    % Jawaban: D (amc12 2024 A problem 19)
+    \item (AMC 12A 2024 No. 19) Segiempat konsiklis $ABCD$ memiliki panjang $BC=CD=3$ dan $DA=5$ dengan $\angle CDA=120^\circ$. Berapakah panjang dari diagonal yang lebih pendek dari $ABCD$?
+
+    $\textbf{(A) }\frac{31}7 \qquad
+    \textbf{(B) }\frac{33}7 \qquad
+    \textbf{(C) }5 \qquad
+    \textbf{(D) }\frac{39}7 \qquad
+    \textbf{(E) }\frac{41}7 \qquad$
+
+    % Jawaban: 301 (aime 2021 I problem 11)
+    \item (AIME I 2021 No. 11) Misalkan $ABCD$ segiempat siklik dengan $AB=4,BC=5,CD=6,$ dan $DA=7.$ Misalkan $A_1$ dan $C_1$ kaki-kaki garis tegak lurus berturut-turut dari $A$ dan $C,$ ke garis $BD,$ dan misalkan $B_1$ dan $D_1$ kaki-kaki garis tegak lurus berturut-turut dari $B$ dan $D,$ ke garis $AC.$ Keliling $A_1B_1C_1D_1$ adalah $\frac mn,$ dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n.$
+\end{enumerate}
+
+\subsection{G14. Geometri Kombinatorial}
+\begin{enumerate}[resume]
+    % Jawaban: E (amc12 2021 Fall B problem 19)
+    \item (AMC 12B Fall 2021 No. 19) Poligon-poligon beraturan bersisi $5,6,7,$ dan $8$ termuat dalam lingkaran yang sama. Tidak ada dua dari poligon-poligon tersebut berbagi sebuah titik sudut, dan tidak ada tiga dari sisi-sisinya berpotongan di sebuah titik sekutu. Pada berapa banyak titik di dalam lingkaran dua dari sisi-sisinya berpotongan?
+
+    $(\textbf{A})\: 52\qquad(\textbf{B}) \: 56\qquad(\textbf{C}) \: 60\qquad(\textbf{D}) \: 64\qquad(\textbf{E}) \: 68$
+\end{enumerate}
+
+\section{Esai}
+\subsection{G1. Garis, Sudut, dan Segitiga}
+\begin{enumerate}[resume]
+    % Jawaban: 90^\circ (jjmo final 2020 number 2)
+    \item (JJMO Final 2020 No. 2) Misalkan $ABC$ adalah segitiga sama kaki dengan $AB=AC$. Misalkan $H$ adalah kaki garis tegak lurus dari $B$ ke garis $AC$. Jika titik $D$ pada ruas garis $BH$ memenuhi $AB=2BD$ dan $BC=2CD$, tentukan besar dari $\angle BCD$. (Catatan: $XY$ menyatakan panjang ruas garis $XY$.)
+\end{enumerate}
+
+\subsection{G4. Garis-Garis Istimewa Segitiga}
+\begin{enumerate}[resume]
+    % Jawaban: 14 (iwymic 2021 individual bagian b nomor 1 esai)
+    \item (IWYMIC 2021 Individu B No. 1) Misalkan $P$ adalah titik di dalam segitiga lancip $ABC$ sehingga $CP=BP$ dan $\angle BPC=2\angle BAC$. Misalkan garis bagi sudut dari $\angle ACB$ dan $AB$ berpotongan di $L$ dan titik $H$ berada pada $AB$ sehingga $CH\perp AB$, di mana $L$ berada di antara titik $A$ dan $H$, seperti ditunjukkan pada gambar di bawah ini. Jika $CP=CH=28\text{ cm}$ dan luas segitiga $CPL$ adalah $196\text{ cm}^2$, maka tentukan panjang, dalam cm, dari $LH$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.2]
+        \coordinate (A) at (0.000,0.000);
+        \coordinate (B) at (4.500,0.000);
+        \coordinate (C) at (3.513,2.281);
+        \coordinate (P) at (2.250,0.381);
+        \coordinate (L) at (2.824,0.000);
+        \coordinate (H) at (3.513,0.000);
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (C) -- (P) -- (B) (P) -- (L) -- (C) (C) -- (H);
+        \tkzMarkRightAngle[size=0.12](C,H,B)
+        \node[below left] at (A) {$A$};
+        \node[below right] at (B) {$B$};
+        \node[above] at (C) {$C$};
+        \node[above left] at (P) {$P$};
+        \node[below] at (L) {$L$};
+        \node[below] at (H) {$H$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: (soal pembuktian) (iwymic 2024 team nomor 4 esai)
+    \item (IWYMIC 2024 Beregu No. 4) Pada gambar di bawah ini, $ABC$ adalah segitiga, di mana titik $I$ adalah perpotongan dari garis-garis bagi sudut dalam dari $\angle ABC$ dan $\angle ACB$. Jika $BI+AC=CI+AB$, tunjukkan bahwa segitiga $ABC$ adalah sama kaki.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1]
+        \coordinate (A) at (1.3,1.8);
+        \coordinate (B) at (0,0);
+        \coordinate (C) at (2.6,-0.15);
+        \coordinate (I) at (1.278,0.607);
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (B) -- (I) -- (C);
+        \node[above] at (A) {$A$};
+        \node[below left] at (B) {$B$};
+        \node[below right] at (C) {$C$};
+        \node[above] at (I) {$I$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: (soal pembuktian) (iwymic 2026 team nomor 10 esai)
+    \item (IWYMIC 2026 Beregu No. 10) Seperti ditunjukkan pada gambar di bawah ini, segitiga $ABC$ adalah segitiga lancip dengan garis-garis tinggi $AX$, $BY$, dan $CZ$. Misalkan $P$ adalah titik potong antara $XY$ dan $CZ$. Garis melalui $P$ yang sejajar dengan $AX$ memotong sisi $AC$ di $T$ dan garis $XZ$ di $Q$. Misalkan $H$ adalah titik tinggi dari segitiga $ABC$. Buktikan bahwa $\angle HCB=\angle BCQ$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.4]
+        \coordinate (A) at (0.000,0.000);
+        \coordinate (B) at (3.740,0.000);
+        \coordinate (C) at (2.760,3.040);
+        \coordinate (X) at (3.388,1.092);
+        \coordinate (Y) at (1.690,1.861);
+        \coordinate (Z) at (2.760,0.000);
+        \coordinate (H) at (2.760,0.890);
+        \coordinate (P) at (2.760,1.377);
+        \coordinate (T) at (0.625,0.688);
+        \coordinate (Q) at (3.732,1.690);
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (A) -- (X) (B) -- (Y) (C) -- (Z);
+        \draw (X) -- (Y) (Z) -- (Q) (T) -- (Q) (C) -- (Q);
+        \node[left] at (A) {$A$};
+        \node[right] at (B) {$B$};
+        \node[above] at (C) {$C$};
+        \node[right] at (X) {$X$};
+        \node[above left] at (Y) {$Y$};
+        \node[below] at (Z) {$Z$};
+        \node[below left] at (H) {$H$};
+        \node[above left] at (P) {$P$};
+        \node[above left] at (T) {$T$};
+        \node[right] at (Q) {$Q$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: (soal pembuktian) (pmo area 2023 number 22 essay)
+    \item (PMO Area 2023 No. 22) Misalkan $ABC$ adalah segitiga lancip sebarang dengan titik tinggi $H$. Misalkan $M$ adalah titik tengah $BC$, dan misalkan garis melalui $H$ yang tegak lurus terhadap $AM$ memotong $AB$ dan $AC$ berturut-turut di titik-titik $E$ dan $F$. Misalkan $O$ menyatakan titik pusat lingkaran luar segitiga $AEF$, dan $D$ kaki garis tegak lurus dari $H$ ke $AM$. Buktikan bahwa garis $AO$ memotong garis tegak lurus dari $D$ ke $BC$ di suatu titik pada lingkaran luar segitiga $ABC$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2022 number 1 essay)
+    \item (KJMO Second Round 2022 No. 1) Lingkaran dalam segitiga lancip $ABC$ yang bukan segitiga sama kaki menyinggung sisi $AB$ dan $BC$ berturut-turut di titik $D$ dan $E$. Jika $I$ titik pusat lingkaran dalam segitiga $ABC$, tunjukkan bahwa perpotongan garis $AI$ dengan $DE$ terletak pada lingkaran yang berdiameter $AC$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2020 number 2 essay)
+    \item (KJMO Second Round 2020 No. 2) Pada segitiga lancip $ABC$ $(\overline{AB} < \overline{AC})$, misalkan garis bagi sudut $A$ bertemu lingkaran luar $\Omega$ dari segitiga $ABC$ di $D$ $(\ne A)$, dan misalkan garis yang melalui $D$ dan tegak lurus garis $BC$ bertemu lingkaran $\Omega$ di $E$ $(\ne D)$. Misalkan lingkaran berpusat di $A$ yang melalui $E$ bertemu garis $DE$ di $F$ $(\ne E)$, dan misalkan $K$ titik pusat lingkaran luar segitiga $ADF$. Tunjukkan bahwa garis $AK$ dan $BC$ saling tegak lurus.
+\end{enumerate}
+
+\subsection{G5. Lingkaran}
+\begin{enumerate}[resume]
+    % Jawaban: 8 (iwymic 2022 individual bagian b nomor 2 esai)
+    \item (IWYMIC 2022 Individu B No. 2) Misalkan $OA$ dan $OB$ adalah dua jari-jari dari sebuah lingkaran dengan pusat $O$, sehingga $OA\perp OB$, seperti ditunjukkan pada gambar di bawah ini. Misalkan $P$ adalah titik pada keliling dan $Q$ adalah titik pada $AP$ sehingga $AP=4AQ$. Jika $OA=8\text{ cm}$, maka berapakah panjang minimum yang mungkin, dalam cm, dari $BQ$?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1]
+        \coordinate (O) at (0,0);
+        \coordinate (A) at (1.6,0);
+        \coordinate (B) at (0,1.6);
+        \coordinate (P) at (-0.918,-1.311);
+        \coordinate (Q) at (0.971,-0.328);
+        \draw (O) circle (1.6);
+        \draw (B) -- (O) -- (A) -- (P) (B) -- (Q);
+        \tkzMarkRightAngle[size=0.15](A,O,B)
+        \node[below left] at (O) {$O$};
+        \node[right] at (A) {$A$};
+        \node[above] at (B) {$B$};
+        \node[below left] at (P) {$P$};
+        \node[below] at (Q) {$Q$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: 5\sqrt{5}+5 (iwymic 2025 individual bagian b nomor 2 esai)
+    \item (IWYMIC 2025 Individu B No. 2) Pada gambar di bawah ini, lingkaran $O$ adalah lingkaran luar dari segitiga sama sisi $ABC$. Titik $P$ dan $Q$ berturut-turut adalah titik tengah dari $AB$ dan $AC$. Garis $PQ$ memotong lingkaran $O$ di titik $S$ dan $R$. Jika $AR=10\text{ cm}$, berapakah panjang, dalam cm, dari $BR$?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.3]
+        \coordinate (A) at (0.000,1.600);
+        \coordinate (B) at (-1.386,-0.800);
+        \coordinate (C) at (1.386,-0.800);
+        \coordinate (P) at (-0.693,0.400);
+        \coordinate (Q) at (0.693,0.400);
+        \coordinate (S) at (-1.549,0.400);
+        \coordinate (R) at (1.549,0.400);
+        \draw (0,0) circle (1.6);
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (S) -- (R) (A) -- (R) -- (B);
+        \node[above] at (A) {$A$};
+        \node[below left] at (B) {$B$};
+        \node[below right] at (C) {$C$};
+        \node[above left] at (P) {$P$};
+        \node[above right] at (Q) {$Q$};
+        \node[left] at (S) {$S$};
+        \node[right] at (R) {$R$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: (soal pembuktian) (iwymic 2023 individual bagian b nomor 3 esai)
+    \item (IWYMIC 2023 Individu B No. 3) Pada segitiga $ABC$, $M$ adalah titik tengah dari $BC$. Kita menggambar lingkaran dengan pusat $O$ yang melalui titik $A$ dan $C$ dan menyinggung garis $AM$. Perpanjangan $BA$ memotong lingkaran di $D$ dan perpanjangan $CD$ memotong perpanjangan $MA$ di $P$, seperti ditunjukkan pada gambar di bawah ini. Buktikan bahwa $OP\perp BC$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.1]
+        \coordinate (A) at (2.800,2.060);
+        \coordinate (B) at (0.000,0.000);
+        \coordinate (C) at (3.600,0.000);
+        \coordinate (M) at (1.800,0.000);
+        \coordinate (O) at (4.157,1.401);
+        \coordinate (D) at (3.932,2.893);
+        \coordinate (P) at (4.157,4.855);
+        \draw (O) circle (1.508);
+        \draw (B) -- (C) -- (A) -- cycle;
+        \draw (A) -- (D) (C) -- (P) -- (M) (O) -- (P);
+        \fill (O) circle (1.2pt);
+        \node[above left] at (A) {$A$};
+        \node[below left] at (B) {$B$};
+        \node[below] at (C) {$C$};
+        \node[below] at (M) {$M$};
+        \node[right] at (O) {$O$};
+        \node[above left] at (D) {$D$};
+        \node[above] at (P) {$P$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: (soal pembuktian) (iwymic 2022 team nomor 8 esai)
+    \item (IWYMIC 2022 Beregu No. 8) Pada gambar di bawah ini, $ABC$ adalah segitiga sama sisi, di mana $M$ dan $N$ adalah titik pada $AC$ dan $BM$, berturut-turut, sehingga $\angle ABM=15^\circ$ dan $\angle BAN=30^\circ$. Misalkan $P$ adalah titik potong antara garis $AN$ dengan lingkaran luar dari segitiga $ABM$. Buktikan bahwa $AN=NP$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.1]
+        \coordinate (B) at (0,0);
+        \coordinate (C) at (3.6,0);
+        \coordinate (A) at (1.8,3.118);
+        \coordinate (M) at (2.282,2.282);
+        \coordinate (N) at (1.800,1.800);
+        \coordinate (P) at (1.800,0.482);
+        \draw (0.482,1.800) circle (1.8635);
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (B) -- (M) (A) -- (P);
+        \node[above] at (A) {$A$};
+        \node[below left] at (B) {$B$};
+        \node[below right] at (C) {$C$};
+        \node[right] at (M) {$M$};
+        \node[right] at (N) {$N$};
+        \node[right] at (P) {$P$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: 90^\circ (jjmo final 2024 number 2)
+    \item (JJMO Final 2024 No. 2) Misalkan $ABC$ adalah segitiga dengan $AB<AC$. Misalkan $M$ adalah titik tengah sisi $BC$, dan misalkan $N$ adalah titik tengah busur $BC$ yang memuat $A$ pada lingkaran luar segitiga $ABC$. Misalkan $D$ adalah titik potong garis bagi $\angle BAC$ dengan sisi $BC$, dan misalkan $M^{\prime}$ adalah cerminan $M$ terhadap garis $DN$. Jika $M^{\prime}$ berada di dalam segitiga $ABC$ (tidak termasuk batas) dan garis $AM'$ tegak lurus terhadap garis $BC$, tentukan besar dari $\angle BAC$.
+    (Catatan: $XY$ menyatakan panjang ruas garis $XY$.)
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2021 number 3 essay)
+    \item (KJMO Second Round 2021 No. 3) Misalkan $X$ perpotongan kedua diagonal $AC$ dan $BD$ dari segiempat $ABCD$ yang terletak pada lingkaran $O$. Segiempat $AEFB$ terletak pada lingkaran luar segitiga $ABX$, dan garis $EF$ dan $AB$ sejajar. Misalkan perpotongan lingkaran luar segitiga $CDX$ dengan garis $FX$ adalah $G(\ne X)$, misalkan perpotongan garis $EX$ dengan $AB$ adalah $P$, dan misalkan perpotongan garis $XG$ dengan $CD$ adalah $Q$. Jika titik dari dua perpotongan garis sumbu ruas garis $EG$ dengan lingkaran $O$ yang lebih dekat ke $A$ daripada ke $B$ adalah $S$, tunjukkan bahwa garis yang melalui $S$ dan sejajar garis $PQ$ menyinggung lingkaran $O$.
+\end{enumerate}
+
+\subsection{G11. Kolinearitas dan Kesegarisan}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (kjmo second round 2024 number 3 essay)
+    \item (KJMO Second Round 2024 No. 3) Pada segitiga lancip $ABC$, $\angle A > \angle C$. Misalkan lingkaran dalam segitiga $ABC$ bertemu sisi $BC$, $CA$, $AB$ berturut-turut di $D$, $E$, $F$, dan ambil titik $P$ $(\ne F)$ pada ruas garis $AF$. Misalkan garis bagi sudut $ABC$ bertemu lingkaran luar $O$ dari segitiga $PEF$ di dua titik; sebut titik-titik itu $L$ dan $R$ mulai dari yang lebih dekat ke $B$. Ketika lingkaran $O$ bertemu garis $DF$ dan $DR$ berturut-turut di $Q(\ne F, L)$ dan $S(\ne R)$, dan garis $PS$ bertemu ruas garis $BC$ di $T$, tunjukkan bahwa ketiga titik $T$, $Q$, $L$ segaris.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2020 number 4 essay)
+    \item (KJMO Second Round 2020 No. 4) Pada segitiga lancip $ABC$ $(\overline{AB} > \overline{AC})$, misalkan $D$, $E$, $F$ berturut-turut kaki garis tegak lurus dari titik sudut $A$, $B$, $C$ ke sisi di hadapannya. Misalkan $P$ perpotongan garis $EF$ dengan $BC$, dan misalkan $Q$ titik pada ruas garis $BD$ yang memenuhi $\angle QFD = \angle EPC$. Misalkan $O$ titik pusat lingkaran luar dan $H$ titik tinggi dari segitiga $ABC$. Jika garis $OH$ dan $AQ$ saling tegak lurus, tunjukkan bahwa ketiga titik $P$, $O$, $H$ terletak pada satu garis.
+\end{enumerate}
+
+\subsection{G12. Segiempat Konsiklis}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (iwymic 2026 individual bagian b nomor 3 esai)
+    \item (IWYMIC 2026 Individu B No. 3) Seperti ditunjukkan pada gambar di bawah ini, $ABCD$ adalah segiempat cembung sehingga $BD$ membagi dua $\angle ABC$, lingkaran luar dari segitiga $ABC$ memotong $AD$ dan $CD$ berturut-turut di $P$ dan $Q$. Sebuah garis yang ditarik melalui $D$ sejajar dengan $AC$ bertemu perpanjangan dari $BC$ dan $AB$ berturut-turut di $R$ dan $S$. Buktikan bahwa $P$, $Q$, $R$, dan $S$ konsiklis.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.3]
+        \coordinate (A) at (-0.920,3.481);
+        \coordinate (B) at (0.000,0.000);
+        \coordinate (C) at (-2.500,0.000);
+        \coordinate (D) at (-3.280,2.526);
+        \coordinate (P) at (-2.842,2.703);
+        \coordinate (Q) at (-3.146,2.091);
+        \coordinate (R) at (-4.427,0.000);
+        \coordinate (S) at (-1.628,6.163);
+        \coordinate (O) at (-1.250,1.532);
+        \coordinate (O2) at (-18.806,10.246);
+        \draw (O) circle (1.977);
+        \draw[dashed] ($(O2)+(-10.5:17.656)$) arc (-10.5:-37.5:17.656);
+        \draw (S) -- (R) -- (B) -- cycle;
+        \draw (A) -- (D) -- (C) (A) -- (C) (B) -- (D);
+        \node[above right] at (S) {$S$};
+        \node[above right] at (A) {$A$};
+        \node[below right] at (B) {$B$};
+        \node[below] at (C) {$C$};
+        \node[left] at (D) {$D$};
+        \node[above] at (P) {$P$};
+        \node[below left] at (Q) {$Q$};
+        \node[left] at (R) {$R$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: (soal pembuktian) (pmo area 2020 number 23 essay)
+    \item (PMO Area 2020 No. 23) Pada $\triangle ABC$, $AB = AC$. Garis yang sejajar dengan $BC$ bertemu sisi-sisi $AB$ dan $AC$ berturut-turut di $D$ dan $E$. Garis bagi sudut $\angle BAC$ bertemu lingkaran-lingkaran luar $\triangle ABC$ dan $\triangle ADE$ berturut-turut di titik-titik $X$ dan $Y$. Misalkan $F$ dan $G$ berturut-turut adalah titik-titik tengah $BY$ dan $XY$. Misalkan $T$ adalah perpotongan garis-garis $CY$ dan $DF$. Buktikan bahwa titik pusat lingkaran luar $\triangle FGT$ terletak pada garis $XY$.
+
+    % Jawaban: (soal pembuktian) (jjmo final 2026 number 2)
+    \item (JJMO Final 2026 No. 2) Pada segitiga $ABC$, misalkan $D$ adalah titik potong garis bagi dari $\angle BAC$ dengan sisi $BC$, dan misalkan $P$ dan $Q$ adalah titik potong garis sumbu ruas garis $AD$ berturut-turut dengan sisi $AB$ dan $AC$. Misalkan $X$ adalah sebuah titik pada ruas garis $AP$ dan $Y$ adalah sebuah titik pada ruas garis $AQ$ sehingga $\angle BQP=\angle XQP$ dan $\angle CPQ=\angle YPQ$. Buktikan bahwa keempat titik $B, C, Y, X$ terletak pada satu lingkaran.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2023 number 2 essay)
+    \item (KJMO Second Round 2023 No. 2) Pada sisi $AB$ segiempat siklik $ABCD$ $(\overline{AD} < \overline{BC})$ terdapat titik $H$ $(\ne A, B)$. Misalkan lingkaran luar segitiga $BCH$ bertemu ruas garis $BD$ di $E$ $(\ne B)$, dan misalkan $F$ perpotongan garis $HE$ dengan garis $AD$. Andaikan lingkaran yang melalui $C$ dan menyinggung garis $BD$ di $E$ bertemu ruas garis $EF$ di $G$ $(\ne E, F)$. Tunjukkan bahwa $\angle DFG = \angle FCG$.
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2021 number 4 essay)
+    \item (KJMO Second Round 2021 No. 4) Pada segitiga lancip $ABC$ $(\overline{AB} < \overline{AC})$, misalkan $D$ perpotongan garis bagi sudut $A$ dengan garis sumbu sisi $BC$. Untuk titik $P$ di dalam segitiga $ABC$, garis $CP$ bertemu lingkaran luar segitiga $ABP$ di $K(\ne P)$. Tunjukkan bahwa dua pernyataan berikut ekuivalen.
+
+        (i) Titik $B$, $D$, $K$ terletak pada satu garis.
+
+        (ii) Perpotongan ruas garis $AD$ dengan $BC$ terletak pada lingkaran luar segitiga $APC$.
+
+    % Jawaban: (soal pembuktian) (pmo national written 2021 number 1 essay)
+    \item (PMO National 2021 No. 1) Pada segiempat konveks $ABCD$, $\angle CAB = \angle BCD$. $P$ terletak pada garis $BC$ sehingga $AP = PC$, $Q$ terletak pada garis $AP$ sehingga $AC$ dan $DQ$ sejajar, $R$ adalah titik potong garis-garis $AB$ dan $CD$, dan $S$ adalah titik potong garis-garis $AC$ dan $QR$. Garis $AD$ bertemu lingkaran luar $AQS$ lagi di $T$. Buktikan bahwa $AB$ dan $QT$ sejajar.
+\end{enumerate}
+
+\subsection{G15. Kesamaan Panjang dan Rasio}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (jjmo final 2025 number 3)
+    \item (JJMO Final 2025 No. 3) Misalkan $E$ adalah sebuah titik pada diagonal $AC$ (tidak termasuk titik-titik ujung) dari jajar genjang $ABCD$. Lingkaran luar segitiga $ABE$ memotong sisi $AD$ (tidak termasuk titik-titik ujung) di sebuah titik $P$, dan lingkaran luar segitiga $ADE$ memotong sisi $AB$ (tidak termasuk titik-titik ujung) di sebuah titik $Q$. Misalkan $P'$ adalah cerminan $P$ terhadap garis $CD$, dan misalkan $Q'$ adalah cerminan $Q$ terhadap garis $BC$. Buktikan bahwa $PQ^{\prime}=P^{\prime}Q$ berlaku. (Catatan: $XY$ menyatakan panjang ruas garis $XY$.)
+
+    % Jawaban: (soal pembuktian) (kjmo second round 2025 number 1 essay)
+    \item (KJMO Second Round 2025 No. 1) Segitiga lancip $ABC$ memenuhi $\angle BAC > \angle CBA$. Titik $P$ $(\ne A, B)$ pada sisi $AB$ dan titik $Q(\ne A, C)$ pada sisi $AC$ diberikan sehingga $\angle APQ + \angle ACB = 180^\circ$. Misalkan garis $BQ$ bertemu lingkaran luar segitiga $ABC$ di $D(\ne B)$, dan misalkan garis $CD$ bertemu lingkaran luar segitiga $AQD$ di $E(\ne D)$. Tunjukkan bahwa $\overline{PQ} = \overline{QE}$.
+\end{enumerate}
+
+\subsection{G16. Kesebangunan dan Kekongruenan}
+\begin{enumerate}[resume]
+    % Jawaban: (soal pembuktian) (jjmo final 2023 number 1)
+    \item (JJMO Final 2023 No. 1) Misalkan $ABC$ adalah segitiga lancip dengan $AB<BC$ dan $AC<BC$, dan misalkan $\Gamma$ adalah lingkaran luarnya. Misalkan $\Gamma_{1}$ dan $\Gamma_{2}$ berturut-turut adalah lingkaran yang berpusat di $B$ dan $C$, yang melalui $A$. Misalkan $D, E, F$ berturut-turut adalah titik potong selain $A$ dari $\Gamma_{1}$ dan $\Gamma$, $\Gamma_{1}$ dan $\Gamma_{2}$, serta $\Gamma_{2}$ dan $\Gamma$. Buktikan bahwa segitiga $ABC$ dan segitiga $DEF$ sebangun. (Catatan: $XY$ menyatakan panjang ruas garis $XY$.)
+\end{enumerate}
+
+\end{document}
