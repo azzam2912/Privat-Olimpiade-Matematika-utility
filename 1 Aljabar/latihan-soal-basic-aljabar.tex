@@ -1,0 +1,626 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,intersections,angles,quotes,patterns}
+
+\begin{document}
+
+\title{Latihan Soal Basic Aljabar}
+\maketitle
+
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+
+\newpage
+
+\section{A1. Bilangan Real, Eksponen, dan Bentuk Akar}
+\begin{enumerate}[resume]
+    % Jawaban: 2022 (emic 2022 individual nomor 10 isian singkat)
+    \item (EMIC 2022 Individu No. 10) Misalkan $A=\dfrac{2021^{2022}+2022^{2023}+2023^{2024}}{2021^{2021}+2022^{2022}+2023^{2023}}$. Berapa bilangan bulat terbesar yang tidak melebihi $A$?
+
+    % Jawaban: C (amc10 2022 A problem 11)
+    \item (AMC 10A 2022 No. 11) Ted keliru menulis $2^m\cdot\sqrt{\frac{1}{4096}}$ sebagai $2\cdot\sqrt[m]{\frac{1}{4096}}.$ Berapakah jumlah semua bilangan real $m$ sehingga kedua pernyataan ini bernilai sama?
+
+    $\textbf{(A) } 5 \qquad \textbf{(B) } 6 \qquad \textbf{(C) } 7 \qquad \textbf{(D) } 8 \qquad \textbf{(E) } 9$
+
+    % Jawaban: B (amc12 2020 A problem 13)
+    \item (AMC 12A 2020 No. 13) Ada bilangan-bilangan bulat $a$, $b$, dan $c$, masing-masing lebih besar dari 1, sehingga\[\sqrt[a]{N \sqrt[b]{N \sqrt[c]{N}}} = \sqrt[36]{N^{25}}\]untuk semua $N > 1$. Berapakah $b$?
+
+    $\textbf{(A)}\ 2\qquad\textbf{(B)}\ 3\qquad\textbf{(C)}\ 4\qquad\textbf{(D)}\ 5\qquad\textbf{(E)}\ 6$
+\end{enumerate}
+
+\section{A2. Logaritma}
+\begin{enumerate}[resume]
+    % Jawaban: 881 (aime 2023 I problem 2)
+    \item (AIME I 2023 No. 2) Bilangan real positif $b \not= 1$ dan $n$ memenuhi persamaan
+    \[\sqrt{\log_b n} = \log_b \sqrt{n} \qquad \text{dan} \qquad b \cdot \log_b n = \log_b (bn).\]
+    Nilai $n$ adalah $\frac{j}{k},$ dengan $j$ dan $k$ bilangan asli yang relatif prima. Tentukan $j+k.$
+
+    % Jawaban: 025 (aime 2024 I problem 2)
+    \item (AIME I 2024 No. 2) Terdapat bilangan real $x$ dan $y$, keduanya lebih besar dari 1, sedemikian sehingga $\log_x(y^x) = \log_y(x^{4y}) = 10.$ Tentukan $xy$.
+
+    % Jawaban: 103 (aime 2020 II problem 3)
+    \item (AIME II 2020 No. 3) Nilai $x$ yang memenuhi $\log_{2^x} 3^{20} = \log_{2^{x+3}} 3^{2020}$ dapat ditulis sebagai $\frac{m}{n}$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+
+    % Jawaban: 112 (aime 2022 II problem 4)
+    \item (AIME II 2022 No. 4) Terdapat bilangan real positif $x$ yang tidak sama dengan $\tfrac{1}{20}$ maupun $\tfrac{1}{2}$ sedemikian sehingga
+    \[\log_{20x} (22x)=\log_{2x} (202x).\]
+    Nilai $\log_{20x} (22x)$ dapat ditulis sebagai $\log_{10} (\tfrac{m}{n})$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+
+    % Jawaban: 106 (aime 2025 II problem 4)
+    \item (AIME II 2025 No. 4) Hasil kali
+    \[\prod^{63}_{k=4} \frac{\log_k (5^{k^2 - 1})}{\log_{k + 1} (5^{k^2 - 4})} = \frac{\log_4 (5^{15})}{\log_5 (5^{12})} \cdot \frac{\log_5 (5^{24})}{\log_6 (5^{21})}\cdot \frac{\log_6 (5^{35})}{\log_7 (5^{32})} \cdots \frac{\log_{63} (5^{3968})}{\log_{64} (5^{3965})}\]
+    sama dengan $\tfrac mn,$ dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m + n.$
+\end{enumerate}
+
+\section{A3. Manipulasi Aljabar dan Identitas}
+\begin{enumerate}[resume]
+    % Jawaban: 760 (iwymic 2024 individual bagian a nomor 2 isian singkat)
+    \item (IWYMIC 2024 Individu A No. 2) Misalkan $a$ dan $b$ adalah bilangan real positif sehingga $\dfrac{a}{a+b^2}+\dfrac{b}{b+a^2}=\dfrac{7}{8}$ dan $ab=2$. Berapakah nilai dari $a^9+b^9$?
+
+    % Jawaban: 20 (iwymic 2025 individual bagian a nomor 3 isian singkat)
+    \item (IWYMIC 2025 Individu A No. 3) Misalkan $x$, $y$, dan $z$ adalah bilangan asli sehingga
+    \[\begin{cases} z^3-x^3-y^3=3xyz\\ x^2+y^2+z^2\le150\end{cases}\]
+    Berapakah nilai maksimum yang mungkin dari $x+y+z$?
+
+    % Jawaban: 97 (kjmo first round 2020 nomor 10 isian singkat)
+    \item (KJMO 2020 No. 10) Untuk bilangan asli $n$, misalkan $a_n = \dfrac{n^2 - 2}{n^2 - 3 + 2\sqrt{2}}$.
+        \[a_1 \times a_2 \times \cdots \times a_{10} = \frac{p + q\sqrt{2}}{11 - \sqrt{2}}\]
+        Tentukan nilai dari $p^2 + q^2$. (dengan $p$, $q$ bilangan rasional.)
+
+    % Jawaban: 63 (kjmo first round 2020 nomor 18 isian singkat)
+    \item (KJMO 2020 No. 18) Tiga bilangan bulat $a$, $b$, $c$ memenuhi $-5 \le a < b < c \le 5$. Jika nilai terbesar kedua dari $ab + bc + ca$ adalah $M$ dan nilai terkecilnya $m$, tentukan nilai dari $M - m$.
+
+    % Jawaban: 3215 (kjmo first round 2021 nomor 18 isian singkat)
+    \item (KJMO 2021 No. 18) Misalkan $a$ jumlah dari semua bilangan yang diperoleh dengan mengalikan $2$ bilangan berbeda yang dipilih dari lima bilangan asli $2$, $3$, $5$, $7$, $11$, dan misalkan $b$ jumlah dari semua bilangan yang diperoleh dengan mengalikan $4$ bilangan berbeda yang dipilih darinya. Tentukan nilai dari $a + b$.
+\end{enumerate}
+
+\section{A4. Persamaan, Pertidaksamaan, dan Sistem Persamaan}
+\begin{enumerate}[resume]
+    % Jawaban: 15 (emic 2021 individual nomor 7 isian singkat)
+    \item (EMIC 2021 Individu No. 7) Rombongan wisatawan yang terdiri dari 48 anggota akan menginap di sebuah hotel. Selain 5 kamar yang dipesan oleh rombongan lain, semua kamar lainnya kosong. Dengan mengambil semua kamar yang tersisa, dimungkinkan untuk menempatkan tidak lebih dari 5 anggota di setiap kamar. Tiba-tiba, rombongan lain membatalkan pesanannya dan 5 kamar tersebut kini tersedia bagi rombongan. Namun, tetap perlu menempatkan sedikitnya 4 anggota di beberapa kamar. Berapa banyak kamar yang dimiliki hotel seluruhnya?
+
+    % Jawaban: 3 (emic 2021 individual nomor 9 isian singkat)
+    \item (EMIC 2021 Individu No. 9) Teka-teki di bawah terdiri dari lingkaran-lingkaran dan panah-panah. Panah putus-putus menunjukkan penjumlahan, sedangkan panah tegas menunjukkan perkalian. Sebagai contoh, solusi diagram di kiri adalah bilangan yang jumlahnya adalah $5+9$, yaitu 14. Solusi diagram di kanan adalah bilangan yang, ketika dikalikan 6, menghasilkan 12, yang dengan bekerja mundur, menghasilkan solusi 2. Perhatikan bahwa bisa ada lebih dari 2 panah yang menunjuk ke sebuah lingkaran, dalam hal ini ada satu operasi (penjumlahan atau perkalian) yang melibatkan lebih dari 2 bilangan.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[>=stealth, circ/.style={circle, draw, thick, minimum size=1cm, font=\large}]
+            \node[circ] (a5) at (0,0) {5};
+            \node[circ] (a9) at (2.4,0) {9};
+            \node[circ] (aq) at (1.2,2.2) {?};
+            \draw[->, thick, dashed] (a5) -- (aq);
+            \draw[->, thick, dashed] (a9) -- (aq);
+            \node[circ] (bq) at (4.8,0) {?};
+            \node[circ] (b6) at (7.2,0) {6};
+            \node[circ] (b12) at (6,2.2) {12};
+            \draw[->, thick] (bq) -- (b12);
+            \draw[->, thick] (b6) -- (b12);
+        \end{tikzpicture}
+    \end{figure}
+
+    Pada teka-teki berikut di bawah, jika semua lingkaran harus memuat bilangan asli, bilangan berapa yang harus ditempatkan di lingkaran bertanda tanya?
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[>=stealth, circ/.style={circle, draw, thick, minimum size=1.1cm, font=\large}]
+            \node[circ] (c) at (0,0) {41};
+            \node[circ] (top) at (0,2.6) {};
+            \node[circ] (ur) at (2.25,1.3) {10};
+            \node[circ] (lr) at (2.25,-1.3) {};
+            \node[circ] (bot) at (0,-2.6) {};
+            \node[circ] (ll) at (-2.25,-1.3) {?};
+            \node[circ] (ul) at (-2.25,1.3) {};
+            \draw[->, thick] (top) -- (ul);
+            \draw[->, thick] (top) -- (ur);
+            \draw[->, thick, dashed] (top) -- (c);
+            \draw[->, thick, dashed] (ul) -- (c);
+            \draw[->, thick, dashed] (ur) -- (c);
+            \draw[->, thick] (ll) -- (ul);
+            \draw[->, thick, dashed] (ll) -- (c);
+            \draw[->, thick] (ll) -- (bot);
+            \draw[->, thick] (lr) -- (ur);
+            \draw[->, thick, dashed] (lr) -- (c);
+            \draw[->, thick] (lr) -- (bot);
+            \draw[->, thick, dashed] (bot) -- (c);
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 67 (emic 2026 team nomor 9 isian singkat)
+    \item (EMIC 2026 Beregu No. 9) Seorang penggembala yak Mongolia mengelola dua daerah penggembalaan yang berbeda: Padang Rumput A dan Padang Rumput B. Pada setiap padang rumput, rumput tumbuh dengan laju harian yang tetap, walaupun laju pertumbuhannya mungkin berbeda antara kedua padang rumput. Setiap yak mengonsumsi rumput dengan laju tetap yang sama. Melalui pengalaman bertahun-tahun, penggembala tersebut telah membuat pengamatan berikut.
+
+    Untuk Padang Rumput A:
+    \begin{itemize}
+        \item 29 yak dapat menghabiskan seluruh rumput dalam tepat 7 hari,
+        \item 17 yak dapat menghabiskan seluruh rumput dalam tepat 28 hari.
+    \end{itemize}
+    Untuk Padang Rumput B:
+    \begin{itemize}
+        \item 41 yak dapat menghabiskan seluruh rumput dalam tepat 6 hari,
+        \item 21 yak dapat menghabiskan seluruh rumput dalam tepat 26 hari.
+    \end{itemize}
+    Penggembala saat ini memiliki 32 yak, yang semuanya harus merumput setiap hari. Pada hari mana pun, ia boleh membagi yak-yak tersebut di antara kedua padang rumput dengan cara apa pun yang dipilihnya, dan pembagian yak dapat berubah dari hari ke hari. Berapa banyak hari maksimum 32 yak tersebut dapat terus merumput sebelum rumput di kedua padang rumput habis sepenuhnya?
+
+    % Jawaban: 98 (kjmo first round 2021 nomor 1 isian singkat)
+    \item (KJMO 2021 No. 1) Bilangan real $a$, $b$ memenuhi kedua persamaan berikut. Tentukan nilai dari $18(a+b)^2$.
+        \[5a^2 + ab + 8a = -2, \qquad 2b^2 + ab + 8b + 2a = -8\]
+
+    % Jawaban: 91 (kjmo first round 2020 nomor 2 isian singkat)
+    \item (KJMO 2020 No. 2) Untuk bilangan asli $x$, $y$ yang memenuhi persamaan $x + 2y = 40$, tentukan nilai maksimum dari $|(x - 33)(y - 17)|$.
+\end{enumerate}
+
+\section{A5. Persamaan dan Fungsi Kuadrat}
+\begin{enumerate}[resume]
+    % Jawaban: 5 (iwymic 2024 team nomor 2 isian singkat)
+    \item (IWYMIC 2024 Beregu No. 2) Misalkan $f(x)=ax^2+bx+c$ adalah sebuah fungsi, di mana $a$, $b$, dan $c$ adalah bilangan bulat dan $a>0$. Jika $x_1$ dan $x_2$ adalah dua akar dari $f(x)=0$, di mana $0<x_1<x_2<1$, berapakah nilai minimum yang mungkin dari $a$?
+
+    % Jawaban: 16160 (iwymic 2022 individual bagian a nomor 7 isian singkat)
+    \item (IWYMIC 2022 Individu A No. 7) Misalkan $a$ dan $b$ adalah dua akar berbeda dari $x^2+2018x+1=0$, sedangkan $c$ dan $d$ adalah dua akar berbeda dari $x^2-2022x+1=0$. Tentukan nilai dari $(a+c)(a-d)(b+c)(b-d)$.
+
+    % Jawaban: 21 (kjmo first round 2020 nomor 6 isian singkat)
+    \item (KJMO 2020 No. 6) Fungsi kuadrat $y = f(x)$ memenuhi kondisi berikut.
+        \[f(f(-1)) = f(f(5)) = f(f(17))\]
+        Tentukan jumlah dari semua absis titik puncak grafik fungsi kuadrat ini yang mungkin.
+
+    % Jawaban: 116 (aime 2022 I problem 1)
+    \item (AIME I 2022 No. 1) Polinomial kuadrat $P(x)$ dan $Q(x)$ memiliki koefisien utama berturut-turut $2$ dan $-2.$ Grafik kedua polinomial melalui dua titik $(16,54)$ dan $(20,53).$ Tentukan $P(0) + Q(0).$
+\end{enumerate}
+
+\section{A6. Polinomial}
+\begin{enumerate}[resume]
+    % Jawaban: 37 (iwymic 2023 team nomor 1 isian singkat)
+    \item (IWYMIC 2023 Beregu No. 1) Persamaan $x^3-9x^2+11x-1=0$ memiliki akar-akar real tak negatif $p$, $q$, dan $r$. Jika $s=\sqrt{p}+\sqrt{q}+\sqrt{r}$, berapakah nilai dari $|s^4-18s^2-8s|$?
+
+    % Jawaban: 14 (iwymic 2021 individual bagian a nomor 3 isian singkat)
+    \item (IWYMIC 2021 Individu A No. 3) Misalkan $P(x)$ dan $Q(x)$ adalah dua polinomial kuadrat dengan koefisien bulat dan koefisien utama keduanya adalah 1. Diketahui bahwa $P(Q(0))=Q(P(0))=1$ dan $P(0)+Q(0)=2$. Tentukan nilai dari $P(3)+Q(3)$.
+
+    % Jawaban: 330 (kjmo first round 2021 nomor 11 isian singkat)
+    \item (KJMO 2021 No. 11) Polinomial $p(x)$ berderajat sedikitnya $1$ dengan semua koefisien real memenuhi
+        \[(x - 32)p(2x) = 32(x - 1)p(x)\]
+        untuk setiap bilangan real $x$. Tentukan nilai dari $\dfrac{24 \times p(24)}{p(0)}$.
+
+    % Jawaban: A (amc12 2023 B problem 14)
+    \item (AMC 12B 2023 No. 14) Untuk berapa banyak pasangan terurut $(a,b)$ dari bilangan-bilangan bulat sehingga polinomial $x^3+ax^2+bx+6$ memiliki $3$ akar bulat berbeda?
+
+    $\textbf{(A)}\ 5 \qquad\textbf{(B)}\ 6 \qquad\textbf{(C)}\ 8 \qquad\textbf{(D)}\ 7 \qquad\textbf{(E)}\ 4$
+
+    % Jawaban: 330 (aime 2021 II problem 4)
+    \item (AIME II 2021 No. 4) Terdapat bilangan real $a, b, c,$ dan $d$ sedemikian sehingga $-20$ adalah akar dari $x^3 + ax + b$ dan $-21$ adalah akar dari $x^3 + cx^2 + d.$ Kedua polinomial ini berbagi akar kompleks $m + \sqrt{n} \cdot i,$ dengan $m$ dan $n$ bilangan asli dan $i = \sqrt{-1}.$ Tentukan $m+n.$
+\end{enumerate}
+
+\section{A7. Relasi, Fungsi, dan Persamaan Fungsional}
+\begin{enumerate}[resume]
+    % Jawaban: 4041 (iwymic 2022 team nomor 2 isian singkat)
+    \item (IWYMIC 2022 Beregu No. 2) Fungsi $f(x)$ didefinisikan untuk setiap bilangan real $x$ dan memenuhi syarat berikut: $f(x)+2f(y)=3f\left(\dfrac{x+2y}{3}\right)$ untuk setiap dua bilangan real $x$ dan $y$. Jika $f(2)=1$ dan $f(5)=7$, maka tentukan $f(2022)$.
+
+    % Jawaban: E (amc10 2021 A problem 18)
+    \item (AMC 10A 2021 No. 18) Misalkan $f$ adalah fungsi yang didefinisikan pada himpunan bilangan rasional positif dengan sifat bahwa $f(a\cdot b)=f(a)+f(b)$ untuk semua bilangan rasional positif $a$ dan $b$. Selain itu, misalkan $f$ juga memiliki sifat bahwa $f(p)=p$ untuk setiap bilangan prima $p$. Untuk bilangan $x$ manakah dari berikut ini berlaku $f(x)<0$?
+
+    $\textbf{(A)} ~\frac{17}{32}\qquad\textbf{(B)} ~\frac{11}{16}\qquad\textbf{(C)} ~\frac{7}{9}\qquad\textbf{(D)} ~\frac{7}{6} \qquad\textbf{(E)} ~\frac{25}{11}$
+
+    % Jawaban: D (amc12 2024 A problem 13)
+    \item (AMC 12A 2024 No. 13) Grafik dari $y=e^{x+1}+e^{-x}-2$ memiliki sebuah sumbu simetri. Berapakah bayangan dari titik $(-1,\tfrac{1}{2})$ terhadap sumbu ini?
+
+    $\textbf{(A) }\left(-1,-\frac{3}{2}\right)\qquad\textbf{(B) }(-1,0)\qquad\textbf{(C) }\left(-1,\tfrac{1}{2}\right)\qquad\textbf{(D) }\left(0,\frac{1}{2}\right)\qquad\textbf{(E) }\left(3,\frac{1}{2}\right)$
+\end{enumerate}
+
+\section{A8. Barisan dan Deret Aritmetika}
+\begin{enumerate}[resume]
+    % Jawaban: (31, 70) (jjmo preliminary 2020 problem 2)
+    \item (JJMO Preliminary 2020 No. 2) Misalkan $a, b$ adalah bilangan bulat positif. Di antara pasangan $(a, b)$ sehingga bilangan-bilangan bulat dari $a$ sampai $b$ berjumlah $2020$, tentukan yang dengan $a$ terkecil.
+
+    % Jawaban: 201 (kjmo first round 2020 nomor 12 isian singkat)
+    \item (KJMO 2020 No. 12) Untuk bilangan asli $n$, menjumlahkan dari $1$ sampai $n$ tetapi mengecualikan dua bilangan menghasilkan $20000$. Tentukan $n$ terbesar yang mungkin.
+
+    % Jawaban: 220 (aime 2023 II problem 1)
+    \item (AIME II 2023 No. 1) Banyaknya apel yang tumbuh pada masing-masing dari enam pohon apel membentuk barisan aritmetika dengan banyaknya apel terbanyak yang tumbuh pada sebarang dari enam pohon adalah dua kali banyaknya apel paling sedikit yang tumbuh pada sebarang dari enam pohon. Total banyaknya apel yang tumbuh pada keenam pohon adalah $990.$ Tentukan banyaknya apel terbanyak yang tumbuh pada sebarang dari enam pohon.
+
+    % Jawaban: 178 (aime 2026 II problem 1)
+    \item (AIME II 2026 No. 1) Tentukan jumlah suku ke-$10$ dari semua barisan aritmetika dari bilangan bulat yang suku pertamanya sama dengan $4$ dan mencakup $24$ dan $34$ sebagai suku.
+
+    % Jawaban: 031 (aime 2021 I problem 5)
+    \item (AIME I 2021 No. 5) Sebut barisan aritmetika tiga suku naik tegas dari bilangan bulat istimewa jika jumlah kuadrat ketiga suku sama dengan hasil kali suku tengah dan kuadrat dari beda bersama. Tentukan jumlah suku-suku ketiga dari semua barisan istimewa.
+\end{enumerate}
+
+\section{A9. Ketaksamaan}
+\begin{enumerate}[resume]
+    % Jawaban: 8 (iwymic 2023 individual bagian a nomor 1 isian singkat)
+    \item (IWYMIC 2023 Individu A No. 1) Misalkan $x$ adalah suatu bilangan real, dan $y=\sqrt{3x+4}+\sqrt{4-3x}$. Berapakah nilai minimum yang mungkin dari $y^2$?
+
+    % Jawaban: 48 (iwymic 2022 individual bagian a nomor 3 isian singkat)
+    \item (IWYMIC 2022 Individu A No. 3) Misalkan $a$, $b$, dan $c$ adalah bilangan real positif sehingga ungkapan $\dfrac{3a^2+b^2+3c^2}{ab+bc+ac}$ mencapai nilai minimumnya. Jika $abc=432$, maka tentukan nilai dari $3a+b+3c$.
+
+    % Jawaban: 5 (iwymic 2026 individual bagian a nomor 10 isian singkat)
+    \item (IWYMIC 2026 Individu A No. 10) Berapakah nilai minimum dari $f(x)=\sqrt{x^2-4x+5}+\sqrt{x^2-10x+34}$ untuk semua bilangan real $x$?
+
+    % Jawaban: 18 (kjmo first round 2020 nomor 14 isian singkat)
+    \item (KJMO 2020 No. 14) Untuk bilangan real positif $x$, $y$ yang memenuhi kondisi $x + y = 10$, jika nilai minimum dari $\left(x + \dfrac{1}{x}\right)\left(y + \dfrac{1}{y}\right)$ adalah $m$, tentukan bilangan bulat terbesar yang tidak melebihi $m$.
+\end{enumerate}
+
+\section{A10. Nilai Mutlak, Floor, dan Ceiling}
+\begin{enumerate}[resume]
+    % Jawaban: 6.6 (iwymic 2024 individual bagian a nomor 10 isian singkat)
+    \item (IWYMIC 2024 Individu A No. 10) Untuk sebarang bilangan real positif $x$, kita mendefinisikan $[x]$ sebagai bilangan bulat terbesar yang tidak melebihi $x$ dan $\{x\}$ sebagai bagian pecahan dari $x$ sehingga $\{x\}=x-[x]$. Misalkan $a$, $b$, dan $c$ adalah bilangan real positif yang memenuhi sistem persamaan berikut:
+    \[\begin{cases}
+    a+2[b]+2\{c\}=4.6\\
+    [a]+\{b\}-c=1\\
+    2\{a\}+2b+[c]=4.5
+    \end{cases}\]
+    Berapakah nilai terbesar yang mungkin dari $a+b+c$?
+
+    % Jawaban: D (amc10 2025 B problem 18)
+    \item (AMC 10B 2025 No. 18) Berapakah digit satuan dari jumlah
+    \[\lfloor \sqrt{1} \rfloor + \lfloor \sqrt{2} \rfloor + \lfloor \sqrt{3} \rfloor + \cdots + \lfloor \sqrt{2025} \rfloor?\]
+    (Ingat bahwa $\lfloor x \rfloor$ menyatakan bilangan bulat terbesar yang kurang dari atau sama dengan $x$.)
+
+    $\textbf{(A) } 1\qquad\textbf{(B) } 2 \qquad\textbf{(C) }3\qquad\textbf{(D) } 5 \qquad\textbf{(E) } 8$
+
+    % Jawaban: 48.875 (jjmo preliminary 2024 nomor 4 isian singkat)
+    \item (JJMO Preliminary 2024 No. 4) Sebuah bilangan rasional positif memiliki representasi desimal berhingga, dan hasil kali dari bagian bulat dan bagian pecahannya sama dengan $42$. Tentukan nilai minimum yang mungkin dari bilangan rasional ini. (Catatan: Desimal berhingga adalah desimal dengan banyak digit berhingga setelah koma desimal, seperti $2,024$ atau $5$. Untuk setiap bilangan real positif $r$, bagian bulatnya adalah bilangan bulat terbesar yang kurang dari atau sama dengan $r$, dan bagian pecahannya adalah $r$ dikurangi bagian bulatnya).
+
+    % Jawaban: 199 (kjmo first round 2021 nomor 3 isian singkat)
+    \item (KJMO 2021 No. 3) Bilangan rasional $a$ di antara $0$ dan $1$ memenuhi kondisi berikut.
+
+        (Syarat) Banyaknya bilangan real positif $x$ yang memenuhi persamaan $[x] = ax$ adalah $98$.
+
+        Ketika nilai $a$ terbesar semacam itu ditulis sebagai pecahan $\dfrac{q}{p}$ ($p$ dan $q$ bilangan asli yang relatif prima), tentukan nilai dari $p + q$. (Di sini, $[x]$ adalah bilangan bulat terbesar yang tidak melebihi $x$.)
+\end{enumerate}
+
+\section{A11. Trigonometri}
+\begin{enumerate}[resume]
+    % Jawaban: D (amc12 2021 Fall B problem 8)
+    \item (AMC 12Fall  2021 No. 8) Hasil kali panjang dari kedua sisi yang kongruen dari sebuah segitiga sama kaki tumpul sama dengan hasil kali alas dan dua kali tinggi segitiga ke alas. Berapakah ukuran, dalam derajat, dari sudut puncak segitiga ini?
+
+    $\textbf{(A)} \: 105 \qquad\textbf{(B)} \: 120 \qquad\textbf{(C)} \: 135 \qquad\textbf{(D)} \: 150 \qquad\textbf{(E)} \: 165$
+
+    % Jawaban: E (amc12 2024 B problem 11)
+    \item (AMC 12B 2024 No. 11) Misalkan $x_{n} = \sin^2(n^\circ)$. Berapakah rata-rata dari $x_{1}, x_{2}, x_{3}, \cdots, x_{90}$?
+
+    $\textbf{(A) }\frac{11}{45} \qquad
+    \textbf{(B) }\frac{22}{45} \qquad
+    \textbf{(C) }\frac{89}{180} \qquad
+    \textbf{(D) }\frac{1}{2} \qquad
+    \textbf{(E) }\frac{91}{180} \qquad$
+
+    % Jawaban: A (amc12 2022 A problem 17)
+    \item (AMC 12A 2022 No. 17) Misalkan $a$ adalah sebuah bilangan real sehingga persamaan \[a\cdot(\sin{x}+\sin{(2x)}) = \sin{(3x)}\]
+    memiliki lebih dari satu solusi pada interval $(0, \pi)$. Himpunan semua $a$ semacam itu dapat ditulis
+    dalam bentuk \[(p,q) \cup (q,r),\]
+    dengan $p, q,$ dan $r$ bilangan-bilangan real dengan $p < q< r$. Berapakah $p+q+r$?
+
+    $\textbf{(A) } {-}4 \qquad \textbf{(B) } {-}1 \qquad \textbf{(C) } 0 \qquad \textbf{(D) } 1 \qquad \textbf{(E) } 4$
+\end{enumerate}
+
+\section{A12. Teorema Binomial}
+\begin{enumerate}[resume]
+    % Jawaban: -96 (iwymic 2026 individual bagian a nomor 3 isian singkat)
+    \item (IWYMIC 2026 Individu A No. 3) Jika ungkapan
+    \begin{align*}
+    &(-x_1+x_2+x_3+x_4)^4+(x_1-x_2+x_3+x_4)^4\\
+    &\qquad+(x_1+x_2-x_3+x_4)^4+(x_1+x_2+x_3-x_4)^4
+    \end{align*}
+    diuraikan sepenuhnya menjadi sebuah polinomial dan suku-suku sejenis digabungkan, hasilnya adalah sebuah polinomial dalam $x_1$, $x_2$, $x_3$, dan $x_4$. Apakah koefisien terkecil yang muncul pada polinomial tersebut?
+
+    % Jawaban: C (amc12 2021 Fall A problem 12)
+    \item (AMC 12Fall  2021 No. 12) Ada berapa banyak suku dengan koefisien rasional di antara $1001$ suku pada ekspansi dari $\left(x\sqrt[3]{2}+y\sqrt{3}\right)^{1000}?$
+
+    $\textbf{(A)}\ 0 \qquad\textbf{(B)}\ 166 \qquad\textbf{(C)}\ 167 \qquad\textbf{(D)}\ 500 \qquad\textbf{(E)}\ 501$
+\end{enumerate}
+
+\section{A13. Statistika Dasar}
+\begin{enumerate}[resume]
+    % Jawaban: D (amc10 2022 A problem 8)
+    \item (AMC 10A 2022 No. 8) Sebuah kumpulan data terdiri dari $6$ bilangan asli (tidak berbeda): $1$, $7$, $5$, $2$, $5$, dan $X$. Rata-rata (rata-rata aritmetika) dari $6$ bilangan tersebut sama dengan sebuah nilai dalam kumpulan data. Berapakah jumlah semua nilai $X$ yang mungkin?
+
+    $\textbf{(A) } 10 \qquad \textbf{(B) } 26 \qquad \textbf{(C) } 32 \qquad \textbf{(D) } 36 \qquad \textbf{(E) } 40$
+
+    % Jawaban: D (amc10 2022 B problem 10)
+    \item (AMC 10B 2022 No. 10) Camila menuliskan lima bilangan asli. Modus tunggal dari bilangan-bilangan bulat ini $2$ lebih besar daripada mediannya, dan mediannya $2$ lebih besar daripada rata-rata aritmetikanya. Berapakah nilai terkecil yang mungkin untuk modus?
+
+    $\textbf{(A)}\ 5 \qquad\textbf{(B)}\ 7 \qquad\textbf{(C)}\ 9 \qquad\textbf{(D)}\ 11 \qquad\textbf{(E)}\ 13$
+
+    % Jawaban: D (amc10 2023 A problem 10)
+    \item (AMC 10A 2023 No. 10) Maureen mencatat rata-rata nilai-nilai kuisnya semester ini. Jika Maureen mendapat nilai $11$ pada kuis berikutnya, rata-ratanya akan naik $1$. Jika ia mendapat nilai $11$ pada masing-masing dari tiga kuis berikutnya, rata-ratanya akan naik $2$. Berapakah rata-rata nilai-nilai kuisnya saat ini?
+
+    $\textbf{(A) }4\qquad\textbf{(B) }5\qquad\textbf{(C) }6\qquad\textbf{(D) }7\qquad\textbf{(E) }8$
+
+    % Jawaban: 236 (aime 2024 II problem 2)
+    \item (AIME II 2024 No. 2) Sebuah daftar bilangan asli memiliki sifat-sifat berikut:
+    \begin{itemize}
+        \item Jumlah butir-butir dalam daftar adalah $30$.
+        \item Modus unik dari daftar adalah $9$.
+        \item Median dari daftar adalah bilangan asli yang tidak muncul dalam daftar itu sendiri.
+    \end{itemize}
+    Tentukan jumlah kuadrat semua butir dalam daftar.
+\end{enumerate}
+
+\section{A14. Barisan dan Deret Geometri}
+\begin{enumerate}[resume]
+    % Jawaban: E (amc10 2025 A problem 11)
+    \item (AMC 10A 2025 No. 11) Barisan $1,x,y,z$ adalah aritmetika. Barisan $1,p,q,z$ adalah geometri. Kedua barisan naik sejati dan hanya memuat bilangan-bilangan bulat, dan $z$ sekecil mungkin. Berapakah nilai $x+y+z+p+q$?
+
+    $\textbf{(A) } 66 \qquad\textbf{(B) } 91 \qquad\textbf{(C) } 103 \qquad\textbf{(D) } 132 \qquad\textbf{(E) } 149$
+
+    % Jawaban: D (amc10 2025 A problem 13)
+    \item (AMC 10A 2025 No. 13) Pada gambar di bawah ini, persegi terluar memuat tak berhingga banyak persegi, masing-masing dengan pusat yang sama dan sisi-sisi sejajar persegi terluar. Perbandingan panjang sisi sebuah persegi terhadap panjang sisi persegi dalam berikutnya adalah $k$, dengan $0 < k < 1.$ Celah-celah di antara persegi-persegi diarsir bergantian seperti ditunjukkan pada gambar (yang tidak harus digambar sesuai skala). Luas bagian yang diarsir dari gambar adalah $64\%$ dari luas persegi semula. Berapakah $k$?
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+        \foreach \i in {0,...,24} {
+          \pgfmathsetmacro{\s}{6*0.767^\i}
+          \pgfmathtruncatemacro{\parity}{mod(\i,2)}
+          \ifnum\parity=0
+            \filldraw[fill=red!20,draw=black] (-\s/2,-\s/2) rectangle (\s/2,\s/2);
+          \else
+            \filldraw[fill=white,draw=black] (-\s/2,-\s/2) rectangle (\s/2,\s/2);
+          \fi
+        }
+        \end{tikzpicture}
+    \end{figure}
+
+    $\textbf{(A) } \frac{3}{5} \qquad\textbf{(B) } \frac{16}{25} \qquad\textbf{(C) } \frac{2}{3} \qquad\textbf{(D) } \frac{3}{4} \qquad\textbf{(E) } \frac{4}{5}$
+
+    % Jawaban: E (amc10 2022 A problem 20)
+    \item (AMC 10A 2022 No. 20) Sebuah barisan empat suku dibentuk dengan menjumlahkan setiap suku dari barisan aritmetika empat suku dari bilangan-bilangan asli dengan suku yang bersesuaian dari barisan geometri empat suku dari bilangan-bilangan asli. Tiga suku pertama dari barisan empat suku yang dihasilkan adalah $57$, $60$, dan $91$. Berapakah suku keempat dari barisan ini?
+
+    $\textbf{(A) } 190 \qquad \textbf{(B) } 194 \qquad \textbf{(C) } 198 \qquad \textbf{(D) } 202 \qquad \textbf{(E) } 206$
+
+    % Jawaban: A (amc12 2022 A problem 8)
+    \item (AMC 12A 2022 No. 8) Hasil kali takhingga
+    \[\sqrt[3]{10} \cdot \sqrt[3]{\sqrt[3]{10}} \cdot \sqrt[3]{\sqrt[3]{\sqrt[3]{10}}} \cdots\]
+    bernilai sebuah bilangan real. Berapakah bilangan tersebut?
+
+    $\textbf{(A) }\sqrt{10}\qquad\textbf{(B) }\sqrt[3]{100}\qquad\textbf{(C) }\sqrt[4]{1000}\qquad\textbf{(D) }10\qquad\textbf{(E) }10\sqrt[3]{10}$
+\end{enumerate}
+
+\section{A15. Pola Bilangan dan Barisan Rekursif}
+\begin{enumerate}[resume]
+    % Jawaban: 16 (emic 2022 team nomor 1 isian singkat)
+    \item (EMIC 2022 Beregu No. 1) Pada malam Tahun Baru, sekelompok anak berkumpul untuk memainkan permainan matematika sederhana. Anak pertama menuliskan 2022 di papan tulis. Anak kedua dan setiap anak setelahnya mengganti bilangan yang ditulis anak sebelumnya dengan hasil kali digit-digit bilangan tersebut ditambah 12. Bilangan berapa yang dituliskan anak ke-59?
+
+    % Jawaban: 7926 (emic 2023 team nomor 9 isian singkat)
+    \item (EMIC 2023 Beregu No. 9) Seorang penyihir mengecat abu-abu empat petak tabel kisi tak hingga, seperti ditunjukkan pada diagram di bawah di kiri (awal). Kemudian ia merapal mantra sehingga, setiap detik, setiap petak yang memiliki sedikitnya satu sisi bersama dengan petak-petak abu-abu tersebut menjadi abu-abu pula. Sebagai contoh, setelah 1 detik, akan ada 18 petak abu-abu seperti ditunjukkan pada diagram di bawah di kanan. Berapa banyak petak abu-abu setelah 60 detik?
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[x=0.5cm, y=-0.5cm]
+            \fill[gray!35] (2,2) rectangle (3,3);
+            \fill[gray!35] (4,2) rectangle (5,3);
+            \fill[gray!35] (2,5) rectangle (3,6);
+            \fill[gray!35] (4,5) rectangle (5,6);
+            \fill[gray!35] (16.636,1) rectangle (17.636,2);
+            \fill[gray!35] (18.636,1) rectangle (19.636,2);
+            \fill[gray!35] (15.636,2) rectangle (16.636,3);
+            \fill[gray!35] (16.636,2) rectangle (17.636,3);
+            \fill[gray!35] (17.636,2) rectangle (18.636,3);
+            \fill[gray!35] (18.636,2) rectangle (19.636,3);
+            \fill[gray!35] (19.636,2) rectangle (20.636,3);
+            \fill[gray!35] (16.636,3) rectangle (17.636,4);
+            \fill[gray!35] (18.636,3) rectangle (19.636,4);
+            \fill[gray!35] (16.636,4) rectangle (17.636,5);
+            \fill[gray!35] (18.636,4) rectangle (19.636,5);
+            \fill[gray!35] (15.636,5) rectangle (16.636,6);
+            \fill[gray!35] (16.636,5) rectangle (17.636,6);
+            \fill[gray!35] (17.636,5) rectangle (18.636,6);
+            \fill[gray!35] (18.636,5) rectangle (19.636,6);
+            \fill[gray!35] (19.636,5) rectangle (20.636,6);
+            \fill[gray!35] (16.636,6) rectangle (17.636,7);
+            \fill[gray!35] (18.636,6) rectangle (19.636,7);
+            \draw[line width=0.5pt, step=0.5cm] (0,0) grid (8,8);
+            \draw[line width=0.5pt, step=0.5cm] (14.636,0) grid (22.636,8);
+            \filldraw[line width=0.7pt, fill=white] (9.77,3.32) -- (11.19,3.32) -- (11.19,3.14) -- (12.04,3.5) -- (11.19,3.86) -- (11.19,3.68) -- (9.77,3.68) -- cycle;
+            \node at (11.33,5.1) {After 1 second};
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 903 (emic 2026 individual nomor 11 isian singkat)
+    \item (EMIC 2026 Individu No. 11) Seperti ditunjukkan pada diagram di bawah, seekor katak melompat sepanjang lintasan spiral segitiga, mulai dari titik $P_0$ (yang menyatakan bilangan 0). Lintasan tersebut terdiri dari ruas garis lurus yang panjangnya bertambah 1 satuan setelah setiap belokan: ruas pertama panjangnya 1, ruas kedua panjangnya 2, ruas ketiga panjangnya 3, dan seterusnya. Setiap lompatan menggerakkan katak tepat 1 satuan sepanjang lintasan ke titik bernomor berikutnya (misalnya lompatan 1 mendarat di 1, lompatan 2 mendarat di 2, lompatan 3 mendarat di 3, dan seterusnya). Mengikuti pola ini, katak mencapai titik $P_1$ (posisi 6) setelah 6 lompatan dan titik $P_2$ (posisi 21) setelah 21 lompatan. Misalkan $P_n$ menyatakan titik ke-$n$ sepanjang garis vertikal yang ditunjukkan. Berapa banyak lompatan yang harus dilakukan katak untuk bepergian mulai dari $P_0$ ke titik $P_{14}$?
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.7, dot/.style={circle, fill=black, inner sep=1.5pt}]
+            \coordinate (p0) at (0,0);
+            \coordinate (p1) at (-0.5,-0.866);
+            \coordinate (p2) at (0.5,-0.866);
+            \coordinate (p3) at (1.5,-0.866);
+            \coordinate (p4) at (1.0,0);
+            \coordinate (p5) at (0.5,0.866);
+            \coordinate (p6) at (0,1.732);
+            \coordinate (p7) at (-0.5,0.866);
+            \coordinate (p8) at (-1,0);
+            \coordinate (p9) at (-1.5,-0.866);
+            \coordinate (p10) at (-2,-1.732);
+            \coordinate (p11) at (-1,-1.732);
+            \coordinate (p12) at (0,-1.732);
+            \coordinate (p13) at (1,-1.732);
+            \coordinate (p14) at (2,-1.732);
+            \coordinate (p15) at (3,-1.732);
+            \coordinate (p16) at (2.5,-0.866);
+            \coordinate (p17) at (2,0);
+            \coordinate (p18) at (1.5,0.866);
+            \coordinate (p19) at (1,1.732);
+            \coordinate (p20) at (0.5,2.598);
+            \coordinate (p21) at (0,3.464);
+            \coordinate (p22) at (-0.5,2.598);
+            \draw[semithick, dashed] (0,4.0) -- (p0);
+            \draw[thick, ->] (p0) -- (p1) -- (p2) -- (p3) -- (p4) -- (p5) -- (p6) -- (p7) -- (p8) -- (p9) -- (p10) -- (p11) -- (p12) -- (p13) -- (p14) -- (p15) -- (p16) -- (p17) -- (p18) -- (p19) -- (p20) -- (p21) -- (p22) -- (-1.0,1.732);
+            \foreach \i in {0,...,22} {
+                \node[dot] at (p\i) {};
+            }
+            \node[right] at (p0) {0};
+            \node[left] at (p0) {$P_0$};
+            \node[below] at (p1) {1};
+            \node[below] at (p2) {2};
+            \node[below] at (p3) {3};
+            \node[right] at (p4) {4};
+            \node[right] at (p5) {5};
+            \node[right] at (p6) {6};
+            \node[left] at (p6) {$P_1$};
+            \node[left] at (p7) {7};
+            \node[left] at (p8) {8};
+            \node[left] at (p9) {9};
+            \node[below] at (p10) {10};
+            \node[below] at (p11) {11};
+            \node[below] at (p12) {12};
+            \node[below] at (p13) {13};
+            \node[below] at (p14) {14};
+            \node[below] at (p15) {15};
+            \node[right] at (p16) {16};
+            \node[right] at (p17) {17};
+            \node[right] at (p18) {18};
+            \node[right] at (p19) {19};
+            \node[right] at (p20) {20};
+            \node[right] at (p21) {21};
+            \node[left] at (p21) {$P_2$};
+            \node[left] at (p22) {22};
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 2 (emic 2023 individual nomor 12 isian singkat)
+    \item (EMIC 2023 Individu No. 12) Terdapat barisan bilangan asli. Suku pertama barisan adalah 1, suku kedua adalah 2, suku ketiga adalah 3, dan kuadrat setiap bilangan mulai dari yang kedua sama dengan jumlah dua suku tetangganya. Sebagai contoh, untuk suku kedua berlaku $2^2=1+3$. Berapa sisa pembagian suku ke-2023 jika dibagi 11?
+
+    % Jawaban: 36 (emic 2024 individual nomor 14 isian singkat)
+    \item (EMIC 2024 Individu No. 14) Diagram di bawah menunjukkan tiga menara yang dibuat dengan menggunakan kartu yang banyaknya berbeda. Menara satu lantai menggunakan 2 kartu, menara dua lantai menggunakan 7 kartu, dan menara tiga lantai menggunakan 15 kartu. Jika tersedia 2024 kartu, berapa banyak lantai pada menara tertinggi yang dapat dibangun?
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[card/.style={fill=gray!50,draw=black,line width=0.8pt},slab/.style={fill=gray!35,draw=black,line width=0.8pt}]
+            % one-storey tower (2 cards)
+            \begin{scope}[shift={(-0.25,0)},rotate=-10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(0.25,0)},rotate=10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \node[below] at (0,-0.15) {one-storey tower};
+            \begin{scope}[xshift=0.8cm]
+            % two-storey tower (7 cards)
+            \begin{scope}[shift={(2.30,0)},rotate=-10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(2.80,0)},rotate=10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(3.20,0)},rotate=-10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(3.70,0)},rotate=10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \draw[slab] (2.4,1.377) rectangle (3.6,1.517);
+            \begin{scope}[shift={(2.75,1.517)},rotate=-10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(3.25,1.517)},rotate=10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \node[below] at (3.0,-0.15) {two-storey tower};
+            \end{scope}
+            \begin{scope}[xshift=1.6cm]
+            % three-storey tower (15 cards)
+            \begin{scope}[shift={(5.45,0)},rotate=-10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(5.95,0)},rotate=10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(6.35,0)},rotate=-10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(6.85,0)},rotate=10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(7.25,0)},rotate=-10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(7.75,0)},rotate=10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \draw[slab] (5.55,1.377) rectangle (7.65,1.517);
+            \begin{scope}[shift={(5.90,1.517)},rotate=-10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(6.40,1.517)},rotate=10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(6.80,1.517)},rotate=-10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(7.30,1.517)},rotate=10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \draw[slab] (6.0,2.894) rectangle (7.2,3.034);
+            \begin{scope}[shift={(6.35,3.034)},rotate=-10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \begin{scope}[shift={(6.85,3.034)},rotate=10.3]
+                \draw[card] (-0.08,0) rectangle (0.08,1.4);
+            \end{scope}
+            \node[below] at (6.6,-0.15) {three-storey tower};
+            \end{scope}
+            \node at (10.0,1.8) {$\cdots$};
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: A (amc10 2025 A problem 19)
+    \item (AMC 10A 2025 No. 19) Sebuah larik bilangan dibentuk dimulai dengan bilangan-bilangan $-1\quad 3\quad 1$ pada baris teratas. Setiap pasang bilangan bersebelahan dijumlahkan untuk menghasilkan sebuah bilangan pada baris berikutnya. Setiap baris dimulai dan diakhiri berturut-turut dengan $-1$ dan $1$.
+    \[
+    \begin{tabular}{ccccccccc}
+    &&-1&&3&&1&&\\
+    &-1&&2&&4&&1&\\
+    -1&&1&&6&&5&&1\\
+    \end{tabular}
+    \]
+    Jika proses berlanjut, salah satu baris akan berjumlah $12{,}288$. Pada baris itu, berapakah bilangan ketiga dari kiri?
+
+    $\textbf{(A) } -29 \qquad\textbf{(B) } -21 \qquad\textbf{(C) } -14 \qquad\textbf{(D) } -8 \qquad\textbf{(E) } -3$
+\end{enumerate}
+
+\section{A16. Deret Khusus dan Teleskoping}
+\begin{enumerate}[resume]
+    % Jawaban: 72 (iwymic 2021 team nomor 5 isian singkat)
+    \item (IWYMIC 2021 Beregu No. 5) Titik $A_1, A_2, \ldots, A_{100}$ berada pada sebuah garis, dalam urutan ini, sehingga $A_1A_2=\dfrac{1}{1\times2}\text{ cm}$, $A_2A_3=\dfrac{1}{2\times3}\text{ cm}$, $A_3A_4=\dfrac{1}{3\times4}\text{ cm}$, $\ldots$, $A_{99}A_{100}=\dfrac{1}{99\times100}\text{ cm}$. Jika ruas garis $A_mA_n$, di mana $1\le m<n\le100$, memiliki panjang $\dfrac{1}{15}\text{ cm}$, maka berapakah nilai terbesar yang mungkin dari $m+n$ yang memenuhi syarat-syarat yang diberikan?
+
+    % Jawaban: D (amc10 2022 B problem 9)
+    \item (AMC 10B 2022 No. 9) Jumlah
+    \[\frac{1}{2!}+\frac{2}{3!}+\frac{3}{4!}+\cdots+\frac{2021}{2022!}\]
+    dapat dinyatakan sebagai $a-\frac{1}{b!}$, dengan $a$ dan $b$ bilangan-bilangan asli. Berapakah $a+b$?
+
+    $\textbf{(A)}\ 2020 \qquad\textbf{(B)}\ 2021 \qquad\textbf{(C)}\ 2022 \qquad\textbf{(D)}\ 2023 \qquad\textbf{(E)}\ 2024$
+
+    % Jawaban: D (amc10 2025 B problem 15)
+    \item (AMC 10B 2025 No. 15) Jumlah
+    \[\sum_{k=1}^{\infty} \frac{1}{k^3 + 6k^2 + 8k}\]
+    dapat dinyatakan sebagai $\frac{a}{b}$, dengan $a$ dan $b$ bilangan-bilangan asli yang relatif prima. Berapakah $a + b$?
+
+    $\textbf{(A) } 89 \qquad \textbf{(B) } 97 \qquad \textbf{(C) } 102 \qquad \textbf{(D) } 107 \qquad \textbf{(E) } 129$
+
+    % Jawaban: D (amc12 2023 A problem 12)
+    \item (AMC 12A 2023 No. 12) Berapakah nilai dari
+    \[2^3 - 1^3 + 4^3 - 3^3 + 6^3 - 5^3 + \dots + 18^3 - 17^3?\]
+
+    $\textbf{(A) } 2023 \qquad\textbf{(B) } 2679 \qquad\textbf{(C) } 2941 \qquad\textbf{(D) } 3159 \qquad\textbf{(E) } 3235$
+\end{enumerate}
+
+\section{A17. Bilangan Kompleks}
+\begin{enumerate}[resume]
+    % Jawaban: E (amc12 2025 A problem 9)
+    \item (AMC 12A 2025 No. 9) Misalkan $w$ adalah bilangan kompleks $2+i$, dengan $i=\sqrt{-1}$. Bilangan real $r$ manakah yang memiliki sifat bahwa $r$, $w$, dan $w^2$ adalah tiga titik segaris pada bidang kompleks?
+
+    $\textbf{(A)}~\frac34\qquad\textbf{(B)}~1\qquad\textbf{(C)}~\frac75\qquad\textbf{(D)}~\frac32\qquad\textbf{(E)}~\frac53$
+
+    % Jawaban: D (amc12 2020 A problem 15)
+    \item (AMC 12A 2020 No. 15) Pada bidang kompleks, misalkan $A$ adalah himpunan solusi-solusi dari $z^3 - 8 = 0$ dan misalkan $B$ adalah himpunan solusi-solusi dari $z^3 - 8z^2 - 8z + 64 = 0$. Berapakah jarak terbesar antara sebuah titik dari $A$ dan sebuah titik dari $B?$
+
+    $\textbf{(A) } 2\sqrt{3} \qquad \textbf{(B) } 6 \qquad \textbf{(C) } 9 \qquad \textbf{(D) } 2\sqrt{21} \qquad \textbf{(E) } 9 + \sqrt{3}$
+
+    % Jawaban: C (amc12 2020 B problem 17)
+    \item (AMC 12B 2020 No. 17) Ada berapa banyak polinomial berbentuk $x^5 + ax^4 + bx^3 + cx^2 + dx + 2020$, dengan $a$, $b$, $c$, dan $d$ bilangan real, yang memiliki sifat bahwa kapan pun $r$ adalah sebuah akar, maka $\frac{-1+i\sqrt{3}}{2} \cdot r$ juga akar? (Perhatikan bahwa $i=\sqrt{-1}$)
+
+    $\textbf{(A) } 0 \qquad \textbf{(B) }1 \qquad \textbf{(C) } 2 \qquad \textbf{(D) } 3 \qquad \textbf{(E) } 4$
+
+    % Jawaban: 834 (aime 2022 I problem 4)
+    \item (AIME I 2022 No. 4) Misalkan $w = \dfrac{\sqrt{3} + i}{2}$ dan $z = \dfrac{-1 + i\sqrt{3}}{2},$ dengan $i = \sqrt{-1}.$ Tentukan banyaknya pasangan terurut $(r,s)$ dari bilangan asli tidak melebihi $100$ yang memenuhi persamaan $i \cdot w^r = z^s.$
+\end{enumerate}
+
+\end{document}

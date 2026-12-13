@@ -1,0 +1,922 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,intersections,angles,quotes,patterns}
+
+\begin{document}
+
+\title{Latihan Soal Basic Geometri}
+\maketitle
+
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+
+\newpage
+
+\section{G1. Garis, Sudut, dan Segitiga}
+\begin{enumerate}[resume]
+    % Jawaban: 528 (emic 2024 team nomor 3 isian singkat)
+    \item (EMIC 2024 Beregu No. 3) Berapa banyak momen dalam sehari (dari 00.00 sampai 23.59) ketika jarum jam dan jarum menit jam analog (sistem 12 jam) membentuk sudut $15k$ derajat, dengan $k$ adalah bilangan bulat sehingga $0\le k\le24$? (Diagram yang ditunjukkan adalah satu momen pada 04.30, yang memiliki sudut $15\times3=45^\circ$.)
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \filldraw[fill=gray!50,draw=black,line width=1pt] (0,0) circle (2);
+            \filldraw[fill=white,draw=black,line width=1pt] (0,0) circle (1.8);
+            \foreach \a in {0,...,59} {
+                \pgfmathsetmacro{\ang}{90-\a*6}
+                \draw (\ang:1.68) -- (\ang:1.8);
+            }
+            \foreach \k in {0,...,11} {
+                \pgfmathsetmacro{\ang}{90-\k*30}
+                \draw[line width=1.5pt] (\ang:1.55) -- (\ang:1.8);
+            }
+            \foreach \n/\ang in {12/90,1/60,2/30,3/0,4/-30,5/-60,6/-90,7/-120,8/-150,9/180,10/150,11/120} {
+                \node[font=\bfseries] at (\ang:1.28) {\n};
+            }
+            \draw[->,>=stealth,thick] (0,0) -- (-90:1.25);
+            \draw[->,>=stealth,thick] (0,0) -- (-45:0.9);
+            \draw (0,0) ++(-90:0.55) arc (-90:-45:0.55);
+            \node at (-67.5:0.78) {\small $45^\circ$};
+            \fill (0,0) circle (1.5pt);
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 10 (kjmo first round 2020 nomor 1 isian singkat)
+    \item (KJMO 2020 No. 1) Pada segitiga $ABC$, $\overline{AB} = \overline{AC}$ dan $\angle B = 40^\circ$. Misalkan $D$ titik pada sisi $BC$ sedemikian sehingga $\angle ADC = 120^\circ$, dan misalkan $E$ perpotongan garis bagi sudut $C$ dengan sisi $AB$. Berapa derajatkah $\angle DEC$?
+
+    % Jawaban: 90 (kjmo first round 2020 nomor 7 isian singkat)
+    \item (KJMO 2020 No. 7) Pada persegi panjang $ABCD$, $\overline{AB} = 5$ dan $\overline{BC} = 3$. Misalkan $E$ titik pada sisi $CD$ sedemikian sehingga $\overline{BA} = \overline{BE}$. Ketika jari-jari lingkaran dalam segitiga $ABE$ adalah $a + b\sqrt{10}$, tentukan nilai dari $60(a + b)$. (dengan $a$, $b$ bilangan rasional.)
+
+    % Jawaban: D (amc12 2021 Fall A problem 6)
+    \item (AMC 12Fall  2021 No. 6) Seperti yang ditunjukkan pada gambar di bawah, titik $E$ terletak pada setengah bidang yang berhadapan yang ditentukan oleh garis $CD$ dari titik $A$ sehingga $\angle CDE = 110^\circ$. Titik $F$ terletak pada $\overline{AD}$ sehingga $DE=DF$, dan $ABCD$ adalah sebuah persegi. Berapakah ukuran derajat dari $\angle AFE$?
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.4]
+    \filldraw[fill=lightgray] (10,10) -- (10,7.5) arc (270:380:2.5) -- cycle;
+    \draw (0,10) -- (0,0) -- (10,0) -- (10,10) -- cycle;
+    \draw (10,10) -- (15,11.8) -- (3,10) -- cycle;
+    \fill (0,10) circle (2pt);
+    \fill (0,0) circle (2pt);
+    \fill (10,0) circle (2pt);
+    \fill (10,10) circle (2pt);
+    \fill (15,11.8) circle (2pt);
+    \fill (3,10) circle (2pt);
+    \node at (0,10) [above] {$A$};
+    \node at (0,0) [below] {$B$};
+    \node at (10,0) [below] {$C$};
+    \node at (10,10) [below left] {$D$};
+    \node at (15,11.8) [above] {$E$};
+    \node at (3,10) [above] {$F$};
+    \node at (15,9) [below left] {$110^\circ$};
+    \end{tikzpicture}
+    \end{figure}
+
+    $\textbf{(A) }160\qquad\textbf{(B) }164\qquad\textbf{(C) }166\qquad\textbf{(D) }170\qquad\textbf{(E) }174$
+
+    % Jawaban: 547 (aime 2020 I problem 1)
+    \item (AIME I 2020 No. 1) Pada $\triangle ABC$ dengan $AB=AC,$ titik $D$ terletak di antara $A$ dan $C$ pada sisi $\overline{AC},$ dan titik $E$ terletak di antara $A$ dan $B$ pada sisi $\overline{AB}$ sedemikian sehingga $AE=ED=DB=BC.$ Ukuran derajat dari $\angle ABC$ adalah $\tfrac{m}{n},$ dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n.$
+\end{enumerate}
+
+\section{G2. Luas dan Keliling Bangun Gabungan}
+\begin{enumerate}[resume]
+    % Jawaban: 15 (emic 2021 individual nomor 8 isian singkat)
+    \item (EMIC 2021 Individu No. 8) Pada diagram di bawah, $WXYZ$ adalah persegi panjang dengan titik $R$ pada $XY$ sedemikian sehingga $XR=RY=7$ cm dan titik $B$ pada $YZ$ sedemikian sehingga $YB=4$ cm dan $BZ=2$ cm. Jika titik $O$ adalah perpotongan $RB$ dan $YW$, berapa luas, dalam $\text{cm}^2$, segitiga $ROW$?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.5]
+        \coordinate (W) at (0,0);
+        \coordinate (Z) at (14,0);
+        \coordinate (Y) at (14,6);
+        \coordinate (X) at (0,6);
+        \coordinate (R) at (7,6);
+        \coordinate (B) at (14,2);
+        \coordinate (O) at (10,4.286);
+        \draw (W) -- (X) -- (Y) -- (Z) -- cycle;
+        \draw (R) -- (B) (Y) -- (W) (R) -- (W);
+        \node[above left] at (X) {$X$};
+        \node[above right] at (Y) {$Y$};
+        \node[below right] at (Z) {$Z$};
+        \node[below left] at (W) {$W$};
+        \node[above] at (R) {$R$};
+        \node[right] at (B) {$B$};
+        \node[below] at (O) {$O$};
+        \node[above] at (3.5,6) {\small 7 cm};
+        \node[above] at (10.5,6) {\small 7 cm};
+        \node[right] at (14,4) {\small 4 cm};
+        \node[right] at (14,1) {\small 2 cm};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: 560 (emic 2022 individual nomor 9 isian singkat)
+    \item (EMIC 2022 Individu No. 9) Terdapat lima garis putus-putus horizontal sejajar dan jarak antara dua garis putus-putus bersebelahan adalah 8 cm, seperti ditunjukkan pada diagram di bawah. Jika panjang ruas garis pada garis putus-putus tengah adalah 10 cm, berapa luas, dalam $\text{cm}^2$, daerah yang diarsir?
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[x=0.09cm,y=0.09cm]
+            \foreach \px in {-25,-15,-5,5,15,25} {
+                \fill[gray!25] (\px,16) -- (-5,0) -- (5,0) -- cycle;
+                \fill[gray!25] (\px,-16) -- (-5,0) -- (5,0) -- cycle;
+            }
+            \foreach \px in {-25,-15,-5,5,15,25} {
+                \draw (\px,16) -- (-5,0) -- (5,0) -- cycle;
+                \draw (\px,-16) -- (-5,0) -- (5,0) -- cycle;
+            }
+            \foreach \yy in {-16,-8,0,8,16} {
+                \draw[dashed] (-37,\yy) -- (37,\yy);
+            }
+            \draw (-5,0) -- (5,0);
+            \node[above] at (0,0) {10};
+            \foreach \yy in {-12,-4,4,12} {
+                \draw[<->] (33.3,{\yy-4}) -- (33.3,{\yy+4});
+                \node[right] at (33.3,\yy) {8};
+            }
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 22 (emic 2024 individual nomor 9 isian singkat)
+    \item (EMIC 2024 Individu No. 9) Pada diagram di bawah, $ABCD$ adalah jajargenjang seluas $60\text{ cm}^2$ dan $X_j$ adalah titik-titik pada sisi-sisinya sedemikian sehingga $AX_1=X_1X_2=X_2X_3=X_3X_4=X_4D=DX_5=X_5X_6=X_6C=CX_7=X_7X_8=X_8X_9=X_9X_{10}=X_{10}B=BX_{11}=X_{11}X_{12}=X_{12}A$. Berapa luas, dalam $\text{cm}^2$, segitiga $X_4X_8X_{12}$?
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=1.1,dot/.style={circle,fill=black,inner sep=1.5pt}]
+            \coordinate (A) at (0,3);
+            \coordinate (D) at (6,3);
+            \coordinate (B) at (-1,0);
+            \coordinate (C) at (5,0);
+            \coordinate (X1) at ($(A)!0.2!(D)$);
+            \coordinate (X2) at ($(A)!0.4!(D)$);
+            \coordinate (X3) at ($(A)!0.6!(D)$);
+            \coordinate (X4) at ($(A)!0.8!(D)$);
+            \coordinate (X5) at ($(D)!0.3333!(C)$);
+            \coordinate (X6) at ($(D)!0.6667!(C)$);
+            \coordinate (X7) at ($(C)!0.2!(B)$);
+            \coordinate (X8) at ($(C)!0.4!(B)$);
+            \coordinate (X9) at ($(C)!0.6!(B)$);
+            \coordinate (X10) at ($(C)!0.8!(B)$);
+            \coordinate (X11) at ($(B)!0.3333!(A)$);
+            \coordinate (X12) at ($(B)!0.6667!(A)$);
+            \draw[thick] (A) -- (D) -- (C) -- (B) -- cycle;
+            \draw[thick] (X4) -- (X8) -- (X12) -- cycle;
+            \node[dot,label=above:$A$] at (A) {};
+            \node[dot,label=above:$X_1$] at (X1) {};
+            \node[dot,label=above:$X_2$] at (X2) {};
+            \node[dot,label=above:$X_3$] at (X3) {};
+            \node[dot,label=above:$X_4$] at (X4) {};
+            \node[dot,label=right:$D$] at (D) {};
+            \node[dot,label=right:$X_5$] at (X5) {};
+            \node[dot,label=right:$X_6$] at (X6) {};
+            \node[dot,label=below:$C$] at (C) {};
+            \node[dot,label=below:$X_7$] at (X7) {};
+            \node[dot,label=below:$X_8$] at (X8) {};
+            \node[dot,label=below:$X_9$] at (X9) {};
+            \node[dot,label=below:$X_{10}$] at (X10) {};
+            \node[dot,label=below:$B$] at (B) {};
+            \node[dot,label=left:$X_{11}$] at (X11) {};
+            \node[dot,label=left:$X_{12}$] at (X12) {};
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 13:34 (iwymic 2021 team nomor 7 isian singkat)
+    \item (IWYMIC 2021 Beregu No. 7) Pada gambar di bawah ini, $ABC$ adalah segitiga di mana $AB=60\text{ cm}$ dan $AC=68\text{ cm}$. $PQRS$ adalah persegi di mana $AP=50\text{ cm}$, $AR=46\text{ cm}$, dan $Q$ adalah titik tengah dari $BC$. Berapakah perbandingan luas $PQRS$ terhadap luas $ABC$?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.1]
+        \coordinate (A) at (0.000,0.000);
+        \coordinate (B) at (-1.026,-2.819);
+        \coordinate (C) at (0.987,-3.254);
+        \coordinate (P) at (-0.855,-2.349);
+        \coordinate (Q) at (-0.020,-3.036);
+        \coordinate (R) at (0.667,-2.201);
+        \coordinate (S) at (-0.168,-1.514);
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (P) -- (Q) -- (R) -- (S) -- cycle;
+        \node[above] at (A) {$A$};
+        \node[below left] at (B) {$B$};
+        \node[below right] at (C) {$C$};
+        \node[left] at (P) {$P$};
+        \node[below] at (Q) {$Q$};
+        \node[right] at (R) {$R$};
+        \node[above left] at (S) {$S$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: 24 (jjmo preliminary 2026 nomor 1 isian singkat)
+    \item (JJMO Preliminary 2026 No. 1) Segitiga $ABC$ dan persegi panjang $DFGE$ saling tumpang tindih seperti yang ditunjukkan pada gambar, memenuhi $BC=8, FG=4$. Misalkan $P, Q$ berturut-turut adalah perpotongan ruas garis $DE$ dengan ruas garis $AF, AG$. Luas segitiga $DFP, EGQ$ berturut-turut adalah $1, 2$. Tentukan luas segitiga $ABC$. Di sini, $XY$ menyatakan panjang dari ruas garis $XY$.
+
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[scale=0.62]
+                \coordinate (A) at (2.7,9);
+                \coordinate (B) at (0,0);
+                \coordinate (C) at (8,0);
+                \coordinate (D) at (1.2,4);
+                \coordinate (E) at (5.2,4);
+                \coordinate (F) at (1.2,0);
+                \coordinate (G) at (5.2,0);
+                \coordinate (P) at (1.867,4);
+                \coordinate (Q) at (4.089,4);
+                \draw[black, thick] (A) -- (B) -- (C) -- cycle;
+                \draw[black, thick] (D) -- (E) -- (G) -- (F) -- cycle;
+                \draw[black, thick] (A) -- (F);
+                \draw[black, thick] (A) -- (G);
+                \fill[pattern=north east lines] (D) -- (F) -- (P) -- cycle;
+                \draw[black, thick] (D) -- (F) -- (P) -- cycle;
+                \fill[pattern=north east lines] (E) -- (G) -- (Q) -- cycle;
+                \draw[black, thick] (E) -- (G) -- (Q) -- cycle;
+                \draw[black, thin] (0,0) .. controls (2.5,1.0) and (5.5,1.0) .. (8,0);
+                \node at (4,1.35) {$8$};
+                \draw[black, thin] (1.2,0) .. controls (2.5,-0.65) and (3.9,-0.65) .. (5.2,0);
+                \node at (3.2,-0.32) {$4$};
+                \node[above] at (A) {$A$};
+                \node[left] at (B) {$B$};
+                \node[right] at (C) {$C$};
+                \node[left] at (D) {$D$};
+                \node[right] at (E) {$E$};
+                \node[below left] at (F) {$F$};
+                \node[below right] at (G) {$G$};
+                \node at (2.2,3.68) {$P$};
+                \node at (3.75,3.68) {$Q$};
+                \node at (1.42,2.6) {$1$};
+                \node at (4.83,2.6) {$2$};
+            \end{tikzpicture}
+        \end{figure} 
+
+    % Jawaban: 2+\sqrt{2} (jjmo preliminary 2022 nomor 6 isian singkat)
+    \item (JJMO Preliminary 2022 No. 6) Tiga segitiga siku-siku sama kaki $ABC$, $ADE$, dan $EFG$, di mana sudut $ACB$, $AED$, dan $EGF$ berturut-turut adalah sudut siku-siku, saling tumpang tindih seperti yang ditunjukkan pada gambar. Jika luas segilima $ABDGE$ adalah 23, $AB=8$, dan $FD>DG$, tentukan panjang ruas garis $FD$. Perhatikan bahwa $XY$ menyatakan panjang ruas garis $XY$.
+
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[scale=1.15]
+                \coordinate (A) at (0,4);
+                \coordinate (B) at (-4,0);
+                \coordinate (C) at (0,0);
+                \coordinate (D) at (-1,0);
+                \coordinate (E) at (1.5,1.5);
+                \coordinate (F) at (-2.5,1.5);
+                \coordinate (G) at (-0.5,-0.5);
+                \draw[black, thick] (A) -- (B) -- (C) -- cycle;
+                \draw[black, thick] (A) -- (D) -- (E) -- cycle;
+                \draw[black, thick] (E) -- (F) -- (G) -- cycle;
+                \node[above] at (A) {$A$};
+                \node[left] at (B) {$B$};
+                \node[below right] at (C) {$C$};
+                \node[below] at (D) {$D$};
+                \node[right] at (E) {$E$};
+                \node[left] at (F) {$F$};
+                \node[below] at (G) {$G$};
+            \end{tikzpicture}
+        \end{figure}
+\end{enumerate}
+
+\section{G3. Teorema Pythagoras dan Perbandingan Trigonometri}
+\begin{enumerate}[resume]
+    % Jawaban: 2 (iwymic 2026 team nomor 3 isian singkat)
+    \item (IWYMIC 2026 Beregu No. 3) Seperti ditunjukkan pada gambar di bawah ini, $ABC$ adalah segitiga siku-siku. Titik $D$ dan $E$ terletak pada sisi $BC$ sehingga $\angle BAD=20^\circ$, $\angle DAE=15^\circ$, dan $\angle EAC=20^\circ$. Jika $EC=4\text{ cm}$, berapakah panjang, dalam cm, dari $BD$?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (3,0);
+        \coordinate (C) at ({3},{3*tan(55)});
+        \coordinate (D) at ({3},{3*tan(20)});
+        \coordinate (E) at ({3},{3*tan(35)});
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (A) -- (D) (A) -- (E);
+        \tkzMarkRightAngle[size=0.2](A,B,C)
+        \pic[draw, angle radius=1.1cm, "\scriptsize$20^\circ$", angle eccentricity=1.35] {angle=B--A--D};
+        \pic[draw, angle radius=1.4cm, "\scriptsize$15^\circ$", angle eccentricity=1.3] {angle=D--A--E};
+        \pic[draw, angle radius=1.1cm, "\scriptsize$20^\circ$", angle eccentricity=1.35] {angle=E--A--C};
+        \node[left] at (A) {$A$};
+        \node[below right] at (B) {$B$};
+        \node[above] at (C) {$C$};
+        \node[right] at (D) {$D$};
+        \node[right] at (E) {$E$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: \sqrt{76}=2\sqrt{19} (iwymic 2021 individual bagian a nomor 5 isian singkat)
+    \item (IWYMIC 2021 Individu A No. 5) Pada gambar di bawah ini, $ABC$ dan $ADE$ keduanya adalah segitiga sama sisi yang panjang sisinya berturut-turut 6 cm dan 4 cm. Tentukan panjang, dalam cm, dari $BE$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.5]
+        \coordinate (B) at (0,0);
+        \coordinate (C) at (6,0);
+        \coordinate (A) at (3,5.196);
+        \coordinate (D) at (5,1.732);
+        \coordinate (E) at (7,5.196);
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (A) -- (E) -- (D) (B) -- (E);
+        \node[above] at (A) {$A$};
+        \node[below left] at (B) {$B$};
+        \node[below right] at (C) {$C$};
+        \node[below left] at (D) {$D$};
+        \node[above right] at (E) {$E$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: C (amc10 2023 A problem 11)
+    \item (AMC 10A 2023 No. 11) Sebuah persegi dengan luas $2$ tertera dalam sebuah persegi dengan luas $3$, sehingga terbentuk empat segitiga kongruen, seperti ditunjukkan di bawah ini. Berapakah perbandingan sisi siku-siku yang lebih pendek terhadap sisi siku-siku yang lebih panjang pada segitiga siku-siku yang diarsir?
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.6]
+    \fill[gray!50] (0,1.366) -- (0,1.732) -- (1.366,1.732) -- cycle;
+    \draw[line width=0.6pt] (0,0) rectangle (1.732,1.732);
+    \draw[line width=0.6pt] (1.366,1.732) -- (1.732,0.366) -- (0.366,0) -- (0,1.366) -- cycle;
+    \end{tikzpicture}
+    \end{figure}
+
+    $\textbf{(A) }\frac15\qquad\textbf{(B) }\frac14\qquad\textbf{(C) }2-\sqrt3\qquad\textbf{(D) }\sqrt3-\sqrt2\qquad\textbf{(E) }\sqrt2-1$
+
+    % Jawaban: A (amc12 2023 A problem 15)
+    \item (AMC 12A 2023 No. 15) Usain berjalan untuk berolahraga dengan zigzag melintasi sebuah lapangan persegi panjang $100$ meter kali $30$ meter, mulai di titik $A$ dan berakhir pada segmen $\overline{BC}$. Ia ingin menambah jarak yang ditempuh dengan zigzag seperti yang ditunjukkan pada gambar di bawah $(APQRS)$. Sudut $\theta$ berapakah, dengan $\angle PAB=\angle QPC=\angle RQB=\cdots$, yang akan menghasilkan panjang $120$ meter? (Gambar ini tidak digambar menurut skala. Jangan menganggap bahwa lintasan zigzag memiliki tepat empat segmen seperti yang ditunjukkan; bisa lebih banyak atau lebih sedikit.)
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.085]
+    \draw (-50,15) -- (50,15);
+    \draw (50,15) -- (50,-15);
+    \draw (50,-15) -- (-50,-15);
+    \draw (-50,-15) -- (-50,15);
+    \draw (-50,-15) -- (-22.5,15);
+    \draw (-22.5,15) -- (5,-15);
+    \draw (5,-15) -- (32.5,15);
+    \draw (32.5,15) -- (50,-4.0909);
+    \node at (-41.5,-10.5) {$\theta$};
+    \node at (-13,10.5) {$\theta$};
+    \node at (15.5,-10.5) {$\theta$};
+    \node at (43,10.5) {$\theta$};
+    \fill (-50,15) circle (2pt);
+    \fill (-50,-15) circle (2pt);
+    \fill (50,15) circle (2pt);
+    \fill (50,-15) circle (2pt);
+    \fill (50,-4.0909) circle (2pt);
+    \fill (-22.5,15) circle (2pt);
+    \fill (5,-15) circle (2pt);
+    \fill (32.5,15) circle (2pt);
+    \node at (-58,15) {$D$};
+    \node at (-58,-15) {$A$};
+    \node at (58,15) {$C$};
+    \node at (58,-15) {$B$};
+    \node at (58,-4.0909) {$S$};
+    \node at (-22.5,23) {$P$};
+    \node at (5,-23) {$Q$};
+    \node at (32.5,23) {$R$};
+    \end{tikzpicture}
+    \end{figure}
+
+    $\textbf{(A)}~\arccos\frac{5}{6}\qquad\textbf{(B)}~\arccos\frac{4}{5}\qquad\textbf{(C)}~\arccos\frac{3}{10}\qquad\textbf{(D)}~\arcsin\frac{4}{5}\qquad\textbf{(E)}~\arcsin\frac{5}{6}$
+
+    % Jawaban: 109 (aime 2021 I problem 2)
+    \item (AIME I 2021 No. 2) Pada diagram di bawah, $ABCD$ adalah persegi panjang dengan panjang sisi $AB=3$ dan $BC=11$, dan $AECF$ adalah persegi panjang dengan panjang sisi $AF=7$ dan $FC=9,$ seperti yang ditunjukkan. Luas daerah berbayang yang sama pada bagian dalam kedua persegi panjang adalah $\frac mn$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.55]
+        \draw (0,3) -- (0,0) -- (11,0) -- (11,3) -- cycle;
+        \draw (0,3) -- (5.4,-4.2) -- (11,0) -- (5.6,7.2) -- cycle;
+        \filldraw[fill=black!30,draw=black] (0,3) -- (2.25,0) -- (11,0) -- (8.75,3) -- cycle;
+        \fill (0,3) circle (1.5pt);
+        \fill (0,0) circle (1.5pt);
+        \fill (11,0) circle (1.5pt);
+        \fill (11,3) circle (1.5pt);
+        \fill (5.4,-4.2) circle (1.5pt);
+        \fill (5.6,7.2) circle (1.5pt);
+        \node at (0,3) [anchor=east] {$A$};
+        \node at (0,0) [anchor=east] {$B$};
+        \node at (11,0) [anchor=west] {$C$};
+        \node at (11,3) [anchor=west] {$D$};
+        \node at (5.6,7.2) [anchor=south] {$F$};
+        \node at (5.4,-4.2) [anchor=north] {$E$};
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: 736 (aime 2021 II problem 5)
+    \item (AIME II 2021 No. 5) Untuk bilangan real positif $s$, misalkan $\tau(s)$ menyatakan himpunan semua segitiga tumpul yang luasnya $s$ dan dua sisinya panjangnya $4$ dan $10$. Himpunan semua $s$ sehingga $\tau(s)$ tak kosong, tetapi semua segitiga di $\tau(s)$ kongruen, adalah selang $[a,b)$. Tentukan $a^2+b^2$.
+
+    % Jawaban: 550 (aime 2022 I problem 5)
+    \item (AIME I 2022 No. 5) Sebuah sungai lurus selebar $264$ meter mengalir dari barat ke timur dengan laju $14$ meter per menit. Melanie dan Sherry duduk di tepi selatan sungai dengan Melanie berjarak $D$ meter di hilir dari Sherry. Relatif terhadap air, Melanie berenang dengan kecepatan $80$ meter per menit, dan Sherry berenang dengan kecepatan $60$ meter per menit. Pada saat yang sama, Melanie dan Sherry mulai berenang dalam garis lurus ke sebuah titik di tepi utara sungai yang berjarak sama dari posisi awal mereka. Kedua wanita tiba di titik ini bersamaan. Tentukan $D.$
+\end{enumerate}
+
+\section{G4. Garis-Garis Istimewa Segitiga}
+\begin{enumerate}[resume]
+    % Jawaban: C (amc10 2020 A problem 12)
+    \item (AMC 10A 2020 No. 12) Segitiga $AMC$ sama kaki dengan $AM = AC$. Garis-garis berat $\overline{MV}$ dan $\overline{CU}$ saling tegak lurus, dan $MV=CU=12$. Berapakah luas $\triangle AMC$?
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.5]
+    \draw (-4,0) -- (4,0) -- (0,12) -- cycle;
+    \draw (-2,6) -- (4,0);
+    \draw (2,6) -- (-4,0);
+    \node at (-4,0) [left] {M};
+    \node at (4,0) [right] {C};
+    \node at (0,12) [above] {A};
+    \node at (2,6) [above right] {V};
+    \node at (-2,6) [above left] {U};
+    \node at (0,3.6) [below] {P};
+    \end{tikzpicture}
+    \end{figure}
+
+    $\textbf{(A) } 48 \qquad \textbf{(B) } 72 \qquad \textbf{(C) } 96 \qquad \textbf{(D) } 144 \qquad \textbf{(E) } 192$
+
+    % Jawaban: 20 (kjmo first round 2020 nomor 3 isian singkat)
+    \item (KJMO 2020 No. 3) Misalkan $O$ titik pusat lingkaran luar dari segitiga lancip $ABC$, misalkan $D$ perpotongan garis bagi sudut $A$ dengan sisi $BC$, dan misalkan $E$ $(\ne A)$ perpotongan lingkaran luar segitiga $ABD$ dengan ruas garis $OA$. Jika $\angle OCB = 14^\circ$ dan $\angle OCA = 18^\circ$, berapa derajatkah $\angle DBE$?
+\end{enumerate}
+
+\section{G5. Lingkaran}
+\begin{enumerate}[resume]
+    % Jawaban: 64 (emic 2021 individual nomor 14 isian singkat)
+    \item (EMIC 2021 Individu No. 14) Segi-$n$ beraturan $A_1A_2A_3\cdots A_n$ tertulis dalam lingkaran berpusat $O$. Jika $\angle A_1OA_{16}=135^\circ$, berapa jumlah semua nilai $n$ yang mungkin?
+
+    % Jawaban: \frac{\sqrt{3}}{6} (iwymic 2022 team nomor 4 isian singkat)
+    \item (IWYMIC 2022 Beregu No. 4) Pada gambar di bawah ini, titik $A_1$, $A_2$, $A_3$, $A_4$, $A_5$ terletak pada keliling lingkaran satuan dan $\angle A_5A_2A_4=\angle A_1A_3A_5=\angle A_2A_4A_1=\angle A_3A_5A_2=30^\circ$. Misalkan $A_2A_4$ dan $A_3A_5$, $A_3A_5$ dan $A_4A_1$, $A_4A_1$ dan $A_5A_2$, $A_5A_2$ dan $A_1A_3$, $A_1A_3$ dan $A_2A_4$ berpotongan berturut-turut di titik $B_1$, $B_2$, $B_3$, $B_4$, $B_5$. Tentukan luas, dalam satuan luas, dari segilima $B_1B_2B_3B_4B_5$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.3]
+        \draw (0,0) circle (1.6);
+        \foreach \k/\a in {1/100,2/160,3/220,4/-20,5/40} { \coordinate (A\k) at (\a:1.6); }
+        \coordinate (B1) at (0.000,0.000);
+        \coordinate (B2) at (0.613,0.514);
+        \coordinate (B3) at (0.316,0.868);
+        \coordinate (B4) at (-0.594,0.708);
+        \coordinate (B5) at (-0.752,0.274);
+        \draw (A2) -- (A4) (A3) -- (A5) (A4) -- (A1) (A5) -- (A2) (A1) -- (A3);
+        \node[above] at (A1) {$A_1$};
+        \node[left] at (A2) {$A_2$};
+        \node[below left] at (A3) {$A_3$};
+        \node[right] at (A4) {$A_4$};
+        \node[above right] at (A5) {$A_5$};
+        \node[below, font=\small] at (B1) {$B_1$};
+        \node[right, font=\small] at (B2) {$B_2$};
+        \node[above, font=\small] at (B3) {$B_3$};
+        \node[above left, font=\small] at (B4) {$B_4$};
+        \node[left, font=\small] at (B5) {$B_5$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: 9 (jjmo preliminary 2022 nomor 3 isian singkat)
+    \item (JJMO Preliminary 2022 No. 3) Terdapat sebuah segilima tali busur $ABCDE$, di mana segiempat $BCDE$ adalah sebuah persegi panjang yang memenuhi $BC=DE=1$. Jika $AB=EA=6$, tentukan diameter lingkaran tersebut. Perhatikan bahwa $XY$ menyatakan panjang ruas garis $XY$.
+
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[scale=0.9]
+                \draw[black, thick] (0,0) circle (3);
+                \coordinate (A) at (0,3);
+                \coordinate (B) at (-2.958,0.5);
+                \coordinate (E) at (2.958,0.5);
+                \coordinate (C) at (-2.958,-0.5);
+                \coordinate (D) at (2.958,-0.5);
+                \draw[black, thick] (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+                \draw[black, thick] (B) -- (E);
+                \node[above] at (0,3.15) {$A$};
+                \node[left] at (-3.1,0.5) {$B$};
+                \node[left] at (-3.1,-0.5) {$C$};
+                \node[right] at (3.1,-0.5) {$D$};
+                \node[right] at (3.1,0.5) {$E$};
+            \end{tikzpicture}
+        \end{figure}
+
+    % Jawaban: \frac{18}{7} (jjmo preliminary 2025 nomor 3 isian singkat)
+    \item (JJMO Preliminary 2025 No. 3) Terdapat segitiga $ABC$ yang memenuhi $AC=5$, dan titik $D$ pada sisi $BC$ (tidak termasuk titik sudut) yang memenuhi $CD=4$. Misalkan $E$ adalah perpotongan lingkaran luar segitiga $ABC$ dan garis $AD$ selain $A$, dan misalkan $F$ adalah perpotongan sisi $AB$ dan garis yang melewati $D$ serta sejajar dengan garis $BE$. Jika $DE=3, DF=2$, tentukan panjang ruas garis $BD$. Di sini, $XY$ menyatakan panjang dari ruas garis $XY$.
+
+        \begin{figure}[H]
+            \centering
+            \begin{tikzpicture}[scale=0.78]
+                \draw[black, thick] (3.3,0.763) circle (3.387);
+                \coordinate (A) at (1.8,3.8);
+                \coordinate (B) at (0,0);
+                \coordinate (C) at (6.6,0);
+                \coordinate (D) at (2.6,0);
+                \coordinate (E) at (3.152,-2.62);
+                \coordinate (F) at (0.735,1.55);
+                \draw[black, thick] (A) -- (B) -- (C) -- cycle;
+                \draw[black, thick] (A) -- (E);
+                \draw[black, thick] (B) -- (E);
+                \draw[black, thick] (F) -- (D);
+                \draw[black, thick, ->] ($(F)!0.40!(D)$) -- ($(F)!0.60!(D)$);
+                \draw[black, thick, ->] ($(B)!0.40!(E)$) -- ($(B)!0.60!(E)$);
+                \node[above left] at (A) {$A$};
+                \node[left] at (B) {$B$};
+                \node[right] at (C) {$C$};
+                \node[above] at (D) {$D$};
+                \node[below] at (E) {$E$};
+                \node[left] at (0.45,1.55) {$F$};
+                \node at (4.2,2.3) {$5$};
+                \node at (4.6,-0.45) {$4$};
+                \node at (3.35,-1.5) {$3$};
+                \node at (1.667,1.15) {$2$};
+            \end{tikzpicture}
+        \end{figure} 
+
+    % Jawaban: 292 (kjmo first round 2021 nomor 4 isian singkat)
+    \item (KJMO 2021 No. 4) Titik $C$ dan $D$ terletak pada busur setengah lingkaran dengan diameter $AB$. Lingkaran dengan diameter $CD$ menyinggung ruas garis $AB$ di titik $E$. Jarak dari titik tengah $O$ ruas garis $AB$ ke $E$ adalah $1$. Ketika $\overline{CD} = 12$, tentukan nilai dari $\overline{AB}^2$.
+
+    % Jawaban: 132 (kjmo first round 2021 nomor 5 isian singkat)
+    \item (KJMO 2021 No. 5) Segiempat $ABCD$ terletak dalam lingkaran $\Gamma$ dengan diameter $AC$. Tali busur $XY$ dari lingkaran $\Gamma$ tegak lurus garis $AC$ dan bertemu sisi $BC$ dan $DA$ berturut-turut di titik $Z$ dan $W$. Jika $\overline{BY} = 5\overline{BX}$, $\overline{DX} = 10\overline{DY}$, dan $\overline{ZW} = 98$, tentukan panjang ruas garis $XY$.
+
+    % Jawaban: 12 (kjmo first round 2021 nomor 13 isian singkat)
+    \item (KJMO 2021 No. 13) Titik $C$ pada ruas garis $AB$ memenuhi $\overline{AC} = 10$ dan $\overline{CB} = 8$. Misalkan $\ell$ garis yang melalui $B$ dan tegak lurus garis $AB$. Misalkan $P_0$ titik pada $\ell$ yang memaksimalkan besar $\angle APC$. Tentukan nilai dari $\overline{BP_0}$.
+
+    % Jawaban: 72 (kjmo first round 2021 nomor 15 isian singkat)
+    \item (KJMO 2021 No. 15) Segi lima $ABCDE$ yang terletak dalam lingkaran memenuhi kedua kondisi berikut.
+
+        (i) Jika $F$ perpotongan ruas garis $AD$ dan $CE$, maka $\angle AFE = 90^\circ$ dan $AF : FD = CF : FE = 2 : 1$.
+
+        (ii) Garis $BE$ melalui titik tengah ruas garis $AF$.
+
+        Ketika $\overline{AB} = 3$, tentukan nilai dari $\overline{BE}^2$.
+
+    % Jawaban: 336 (aime 2025 II problem 5)
+    \item (AIME II 2025 No. 5) Misalkan $\triangle ABC$ memiliki sudut $\angle BAC = 84^\circ, \angle ABC=60^\circ,$ dan $\angle ACB = 36^\circ.$ Misalkan $D, E,$ dan $F$ titik-titik tengah berturut-turut dari sisi $\overline{BC}, \overline{AC},$ dan $\overline{AB}.$ Lingkaran luar $\triangle DEF$ memotong $\overline{BD}, \overline{AE},$ dan $\overline{AF}$ berturut-turut di titik $G, H,$ dan $J.$ Titik $G, D, E, H, J,$ dan $F$ membagi lingkaran luar $\triangle DEF$ menjadi enam busur minor, seperti yang ditunjukkan. Tentukan $\widehat{DE}+2\cdot \widehat{HJ} + 3\cdot\widehat{FG},$ dengan busur-busur diukur dalam derajat.
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=3.2]
+    \coordinate (B) at (0,0);
+    \coordinate (A) at (0.5,0.86603);
+    \coordinate (C) at (1.69195,0);
+    \coordinate (D) at (0.84598,0);
+    \coordinate (E) at (1.09598,0.43301);
+    \coordinate (F) at (0.25,0.43301);
+    \coordinate (G) at (0.5,0);
+    \coordinate (J) at (0.423,0.73266);
+    \coordinate (H) at (0.58456,0.80459);
+    \draw (B)--(A)--(C)--cycle;
+    \draw (D)--(E)--(F)--cycle;
+    \draw (0.67299,0.38856) circle (0.42533);
+    \foreach \p in {A,B,C,D,E,F,G,H,J} \fill (\p) circle (1pt);
+    \node[above] at (A) {$A$};
+    \node[below left] at (B) {$B$};
+    \node[below right] at (C) {$C$};
+    \node[below] at (D) {$D$};
+    \node[right] at (E) {$E$};
+    \node[left] at (F) {$F$};
+    \node[above] at (G) {$G$};
+    \node[below] at (H) {$H$};
+    \node[below] at (J) {$J$};
+    \end{tikzpicture}
+    \end{figure}
+\end{enumerate}
+
+\section{G6. Segiempat dan Poligon}
+\begin{enumerate}[resume]
+    % Jawaban: 18 (emic 2021 individual nomor 13 isian singkat)
+    \item (EMIC 2021 Individu No. 13) Pada diagram di bawah, $ABCD$ adalah jajargenjang yang kelilingnya 54 cm, $\angle DAB=60^\circ$, dan $\angle DBC=90^\circ$. Berapa panjang, dalam cm, dari $AB$?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.3]
+        \coordinate (A) at (0,7.794);
+        \coordinate (B) at (18,7.794);
+        \coordinate (D) at (4.5,0);
+        \coordinate (C) at (22.5,0);
+        \draw (A) -- (B) -- (C) -- (D) -- cycle;
+        \draw (B) -- (D);
+        \node[above left] at (A) {$A$};
+        \node[above right] at (B) {$B$};
+        \node[below right] at (C) {$C$};
+        \node[below left] at (D) {$D$};
+        \node at (1.6,6.6) {\small $60^\circ$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: 1:12 (iwymic 2023 individual bagian a nomor 3 isian singkat)
+    \item (IWYMIC 2023 Individu A No. 3) Misalkan $ABCDEF$ dan $AGHIJK$ adalah dua segienam beraturan yang tidak saling menumpuk, seperti ditunjukkan pada gambar di bawah ini. Misalkan $\angle FAK=90^\circ$ dan luasnya memenuhi $3\times[AGHIJK]=4\times[ABCDEF]$. Berapakah perbandingan dari $[ABG]:[AGHIJK]$? (Catatan: $[P]$ menyatakan luas poligon $P$.)
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.2]
+        \coordinate (A) at (0,0);
+        \coordinate (Os) at (210:1);
+        \coordinate (Ob) at (60:1.1547);
+        \foreach \n/\a in {A/30,B/90,C/150,D/210,E/270,F/330} { \coordinate (\n) at ($(Os)+(\a:1)$); }
+        \foreach \n/\a in {G/180,H/120,I/60,J/0,K/300} { \coordinate (\n) at ($(Ob)+(\a:1.1547)$); }
+        \draw (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+        \draw (A) -- (G) -- (H) -- (I) -- (J) -- (K) -- cycle;
+        \draw (B) -- (G);
+        \node[below right] at (A) {$A$};
+        \node[above left] at (B) {$B$};
+        \node[left] at (C) {$C$};
+        \node[left] at (D) {$D$};
+        \node[below] at (E) {$E$};
+        \node[right] at (F) {$F$};
+        \node[above left] at (G) {$G$};
+        \node[above left] at (H) {$H$};
+        \node[above right] at (I) {$I$};
+        \node[right] at (J) {$J$};
+        \node[below right] at (K) {$K$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: 128 (iwymic 2022 team nomor 7 isian singkat)
+    \item (IWYMIC 2022 Beregu No. 7) Misalkan $PQRS$ adalah trapesium sehingga $PS\parallel QR$ dan $T$ adalah titik potong antara $PR$ dan $QS$, seperti ditunjukkan pada gambar di bawah ini. Misalkan $I$, $M$, dan $C$ berturut-turut adalah titik tengah dari $ST$, $PQ$, dan $RT$. Jika $\angle STR=120^\circ$, $\angle SQR=\angle SPR$, dan luas segitiga $IMC$ sama dengan $1024\sqrt{3}\text{ cm}^2$, maka tentukan panjang, dalam cm, dari $PQ$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1]
+        \coordinate (T) at (0,0);
+        \coordinate (P) at (120:0.9);
+        \coordinate (S) at (60:0.9);
+        \coordinate (Q) at (240:3);
+        \coordinate (R) at (300:3);
+        \coordinate (I) at ($(S)!0.5!(T)$);
+        \coordinate (M) at ($(P)!0.5!(Q)$);
+        \coordinate (C) at ($(R)!0.5!(T)$);
+        \draw (P) -- (Q) -- (R) -- (S) -- cycle;
+        \draw (P) -- (R) (Q) -- (S);
+        \draw (I) -- (M) -- (C) -- cycle;
+        \node[above left] at (P) {$P$};
+        \node[above right] at (S) {$S$};
+        \node[below left] at (Q) {$Q$};
+        \node[below right] at (R) {$R$};
+        \node[right] at (T) {$T$};
+        \node[above right] at (I) {$I$};
+        \node[left] at (M) {$M$};
+        \node[right] at (C) {$C$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: D (amc10 2022 B problem 20)
+    \item (AMC 10B 2022 No. 20) Misalkan $ABCD$ adalah belah ketupat dengan $\angle{ADC} = 46^{\circ}$. Misalkan $E$ adalah titik tengah $\overline{CD}$, dan misalkan $F$ adalah titik pada $\overline{BE}$ sedemikian rupa sehingga $\overline{AF}$ tegak lurus $\overline{BE}$. Berapakah ukuran derajat $\angle{BFC}$?
+
+    $\textbf{(A)}\ 110 \qquad \textbf{(B)}\ 111 \qquad \textbf{(C)}\ 112 \qquad \textbf{(D)}\ 113 \qquad \textbf{(E)}\ 114$
+
+    % Jawaban: 27 (kjmo first round 2021 nomor 14 isian singkat)
+    \item (KJMO 2021 No. 14) Pada jajar genjang $ABCD$, $\angle BAD = 120^\circ$, $\overline{AB} = 2\sqrt{3}$, $\overline{AD} = 3 + \sqrt{3}$. Titik $E$ dan $F$ berturut-turut titik pada sisi $AB$ dan $AD$ yang memenuhi $\overline{AE} = \overline{AF} = \sqrt{3}$. Misalkan garis bagi sudut $BCD$ bertemu ruas garis $DE$ di $P$, dan misalkan garis $FP$ bertemu $BC$ di $Q$. Tentukan nilai dari $(\overline{PQ} + 3)^2$.
+
+    % Jawaban: 503 (aime 2026 II problem 3)
+    \item (AIME II 2026 No. 3) Misalkan $ABCDE$ segi lima tak cembung dengan sudut dalam $\angle A = \angle E = 90^\circ$ dan $\angle B = \angle D = 45^\circ.$ Misalkan $DE < AB, AE = 20, BC = 14\sqrt2,$ dan titik $B,C,$ dan $D$ terletak pada sisi yang sama dari garis $AE.$ Misalkan pula $AB$ adalah bilangan bulat dengan $AB < 2026$ dan luas segi lima $ABCDE$ adalah kelipatan bulat dari $16.$ Tentukan banyaknya nilai $AB$ yang mungkin.
+\end{enumerate}
+
+\section{G7. Geometri Analitik}
+\begin{enumerate}[resume]
+    % Jawaban: 69 (iwymic 2025 individual bagian a nomor 12 isian singkat)
+    \item (IWYMIC 2025 Individu A No. 12) Berapakah bilangan real $k$ terbesar sehingga
+    \[(x^2+y^2+4x-4y-1)^2+(x^2+y^2-12x-16y-k)^2=0\]
+    untuk suatu pasangan berurutan dari bilangan real $(x,y)$?
+
+    % Jawaban: E (amc10 2021 A problem 19)
+    \item (AMC 10A 2021 No. 19) Luas daerah yang dibatasi oleh grafik
+    \[x^2+y^2 = 3|x-y| + 3|x+y|\]
+    adalah $m+n\pi$, dengan $m$ dan $n$ bilangan-bilangan bulat. Berapakah $m + n$?
+
+    $\textbf{(A)} ~18\qquad\textbf{(B)} ~27\qquad\textbf{(C)} ~36\qquad\textbf{(D)} ~45\qquad\textbf{(E)} ~54$
+
+    % Jawaban: 160 (kjmo first round 2020 nomor 15 isian singkat)
+    \item (KJMO 2020 No. 15) Pada persegi panjang $ABCD$, $\overline{AB} = 8$ dan $\overline{BC} = 12$. Misalkan $E$, $F$, $G$ berturut-turut titik tengah dari sisi $AB$, $BC$, $AD$, dan misalkan $J$, $K$ berturut-turut titik tengah dari ruas garis $AG$ dan $GD$. Misalkan perpotongan ruas garis $DE$ dengan ruas garis $JF$ dan $KF$ berturut-turut adalah $P$ dan $Q$. Tentukan nilai dari $\left(\dfrac{21}{8} \times \overline{PQ}\right)^2$.
+
+    % Jawaban: D (amc12 2022 B problem 8)
+    \item (AMC 12B 2022 No. 8) Apakah grafik dari $y^4+1=x^4+2y^2$ pada bidang koordinat?
+
+    $\textbf{(A) }\ \text{dua parabola berpotongan} \qquad \textbf{(B) }\ \text{dua parabola tak berpotongan} \qquad \textbf{(C) }\ \text{dua lingkaran berpotongan} \qquad$
+
+    $\textbf{(D) }\ \text{sebuah lingkaran dan sebuah hiperbola} \qquad \textbf{(E) }\ \text{sebuah lingkaran dan dua parabola}$
+
+    % Jawaban: B (amc12 2020 A problem 12)
+    \item (AMC 12A 2020 No. 12) Garis $\ell$ pada bidang koordinat memiliki persamaan $3x - 5y + 40 = 0$. Garis ini diputar $45^{\circ}$ berlawanan arah jarum jam mengelilingi titik $(20, 20)$ untuk memperoleh garis $k$. Berapakah koordinat-$x$ dari perpotongan-$x$ garis $k?$
+
+    $\textbf{(A) } 10 \qquad \textbf{(B) } 15 \qquad \textbf{(C) } 20 \qquad \textbf{(D) } 25 \qquad \textbf{(E) } 30$
+
+    % Jawaban: D (amc12 2020 A problem 17)
+    \item (AMC 12A 2020 No. 17) Titik-titik sudut dari sebuah segiempat terletak pada grafik $y = \ln x$, dan koordinat-$x$ dari titik-titik sudut ini adalah bilangan-bilangan asli berurutan. Luas segiempat tersebut adalah $\ln \frac{91}{90}$. Berapakah koordinat-$x$ dari titik sudut paling kiri?
+
+    $\textbf{(A)}\ 6\qquad\textbf{(B)}\ 7\qquad\textbf{(C)}\ 10\qquad\textbf{(D)}\ 12\qquad\textbf{(E)}\ 13$
+\end{enumerate}
+
+\section{G8. Geometri Ruang}
+\begin{enumerate}[resume]
+    % Jawaban: 1536 (emic 2023 team nomor 7 isian singkat)
+    \item (EMIC 2023 Beregu No. 7) Sebuah balok persegi panjang $a\times b\times c$ dengan $a\le b\le c\le20$ dibuat dari kubus-kubus satuan. Ketika dilihat dari satu titik sudut, sedemikian sehingga ketiga sisi yang bertemu di titik sudut ini dapat terlihat seluruhnya, tepat 487 kubus terlihat. Berapa banyak kubus satuan yang tidak terlihat? Daftarkan semua jawaban yang mungkin. Sebagai contoh, diagram di kanan adalah balok persegi panjang $3\times4\times5$. Ketika dilihat dari titik sudut $A$, 36 kubus terlihat.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\linewidth]{0Figure/emic-2023-team-7.png}
+    \end{figure}
+
+    % Jawaban: 7.2 (emic 2023 individual nomor 15 isian singkat)
+    \item (EMIC 2023 Individu No. 15) Sebuah kerucut lingkaran dengan titik puncak $C$ memiliki titik $A$ pada keliling alasnya dan titik $B$ pada ruas garis $AC$, seperti ditunjukkan pada diagram di bawah. Seutas tali terpendek yang mungkin dililitkan sekali mengelilingi kerucut sedemikian sehingga dimulai di titik $A$ dan berakhir di titik $B$. Asumsikan bahwa diameter alas dan garis pelukis kerucut ini berturut-turut adalah 6 cm dan 12 cm. Jika $AB=3$ cm dan $D$ adalah titik pada tali yang terdekat dengan $C$, berapa panjang, dalam cm, dari $CD$?
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[thick]
+            \draw[dashed] (0.68,0.48) arc[start angle=180, end angle=0, x radius=1.19, y radius=0.17];
+            \draw (1.87,4.53) -- (0.68,0.48);
+            \draw (1.87,4.53) -- (3.06,0.48);
+            \draw (0.68,0.48) arc[start angle=180, end angle=360, x radius=1.19, y radius=0.40];
+            \draw[very thick, dashed, dash pattern=on 5pt off 3.5pt] plot[smooth, tension=0.6] coordinates {(0.96,1.40) (1.33,1.41) (1.65,1.39) (2.30,1.27) (2.50,1.21) (2.80,1.08) (2.89,1.04)};
+            \draw[ultra thick] plot[smooth, tension=0.6] coordinates {(0.68,0.48) (1.00,0.37) (1.50,0.40) (1.87,0.45) (2.20,0.51) (2.40,0.57) (2.55,0.59) (2.70,0.67) (2.89,1.04)};
+            \fill (0.96,1.40) circle (1.3pt);
+            \draw[densely dotted, <->, >=angle 90] (0.58,0.68) -- (1.78,4.68);
+            \node[above] at (1.87,4.53) {$C$};
+            \node[left, yshift=0.1cm] at (0.96,1.40) {$B$};
+            \node[left] at (0.68,0.48) {$A$};
+            \node[rotate=73, font=\footnotesize] at (0.82,2.79) {slant height};
+        \end{tikzpicture}
+    \end{figure}
+
+    % Jawaban: A (amc10 2021 B problem 10)
+    \item (AMC 10B 2021 No. 10) Sebuah kerucut terbalik dengan jari-jari alas $12 \text{ cm}$ dan tinggi $18\text{ cm}$ penuh berisi air. Air tersebut dituang ke dalam sebuah tabung tinggi yang alas horizontalnya berjari-jari $24\text{ cm}$. Berapakah tinggi dalam sentimeter air di dalam tabung?
+
+    $\textbf{(A) }1.5 \qquad \textbf{(B) }3 \qquad \textbf{(C) }4 \qquad \textbf{(D) }4.5 \qquad \textbf{(E) }6$
+
+    % Jawaban: D (amc10 2023 A problem 18)
+    \item (AMC 10A 2023 No. 18) Sebuah dodecahedron rombik adalah bangun ruang dengan $12$ sisi belah ketupat yang kongruen. Pada setiap titik sudut, $3$ atau $4$ rusuk bertemu, tergantung titik sudutnya. Ada berapa banyak titik sudut yang tepat $3$ rusuknya bertemu?
+
+    $\textbf{(A) }5\qquad\textbf{(B) }6\qquad\textbf{(C) }7\qquad\textbf{(D) }8\qquad\textbf{(E) }9$
+
+    % Jawaban: A (amc12 2021 B problem 14)
+    \item (AMC 12B 2021 No. 14) Misalkan $ABCD$ adalah sebuah persegi panjang dan misalkan $\overline{DM}$ adalah sebuah segmen yang tegak lurus dengan bidang $ABCD$. Misalkan $\overline{DM}$ memiliki panjang bilangan bulat, dan panjang dari $\overline{MA},\overline{MC},$ dan $\overline{MB}$ adalah bilangan-bilangan asli ganjil berurutan (dalam urutan ini). Berapakah volume limas $MABCD?$
+
+    $\textbf{(A) }24\sqrt5 \qquad \textbf{(B) }60 \qquad \textbf{(C) }28\sqrt5\qquad \textbf{(D) }66 \qquad \textbf{(E) }8\sqrt{70}$
+
+    % Jawaban: 079 (aime 2026 I problem 3)
+    \item (AIME I 2026 No. 3) Sebuah setengah bola berjari-jari $200$ duduk di atas cakram lingkaran horizontal berjari-jari $200$, dan setengah bola dan cakram memiliki pusat yang sama. Misalkan $\mathcal{T}$ daerah titik-titik $P$ pada cakram sedemikian sehingga bola berjari-jari $42$ dapat ditempatkan di atas cakram di $P$ dan terletak seluruhnya di dalam setengah bola. Luas $\mathcal{T}$ dibagi luas cakram adalah $\frac{p}{q}$, dengan $p$ dan $q$ bilangan asli yang relatif prima. Tentukan $p+q$.
+\end{enumerate}
+
+\section{G9. Transformasi Geometri}
+\begin{enumerate}[resume]
+    % Jawaban: (60,60,60), (45,45,90), (30,60,90), (30,30,120) (emic 2021 team nomor 5 isian singkat)
+    \item (EMIC 2021 Beregu No. 5) Sebuah segitiga plastik tipis yang terletak pada permukaan datar dapat dibalik melewati sebarang sisinya berulang kali. Setiap kali posisi barunya berbagi titik dalam dengan posisi awalnya setelah beberapa kali pembalikan, kedua segitiga tersebut harus berimpit sempurna. Jika segitiga-segitiga yang sudut-sudutnya sama dipandang sebagai segitiga yang sama, tentukan sudut-sudut dari semua segitiga yang mungkin dengan sifat ini.
+
+    % Jawaban: D (amc10 2021 B problem 9)
+    \item (AMC 10B 2021 No. 9) Titik $P(a,b)$ pada bidang-$xy$ mula-mula diputar berlawanan arah jarum jam sebesar $90^\circ$ terhadap titik $(1,5)$ lalu dicerminkan terhadap garis $y = -x$. Bayangan $P$ setelah kedua transformasi ini berada di $(-6,3)$. Berapakah $b - a$?
+
+    $\textbf{(A)} ~1 \qquad\textbf{(B)} ~3 \qquad\textbf{(C)} ~5 \qquad\textbf{(D)} ~7 \qquad\textbf{(E)} ~9$
+
+    % Jawaban: E (amc10 2023 A problem 19)
+    \item (AMC 10A 2023 No. 19) Ruas garis yang dibentuk oleh $A(1, 2)$ dan $B(3, 3)$ diputar menjadi ruas garis yang dibentuk oleh $A'(3, 1)$ dan $B'(4, 3)$ terhadap titik $P(r, s)$. Berapakah $|r-s|$?
+
+    $\textbf{(A) } \frac{1}{4} \qquad \textbf{(B) } \frac{1}{2} \qquad \textbf{(C) } \frac{3}{4} \qquad \textbf{(D) } \frac{2}{3} \qquad \textbf{(E) } 1$
+
+    % Jawaban: C (amc12 2021 A problem 11)
+    \item (AMC 12A 2021 No. 11) Sebuah laser ditempatkan di titik $(3,5)$. Sinar laser bergerak dalam garis lurus. Larry ingin sinar tersebut mengenai dan memantul dari sumbu-$y$, lalu mengenai dan memantul dari sumbu-$x$, lalu mengenai titik $(7,5)$. Berapakah total jarak yang akan ditempuh sinar sepanjang lintasan ini?
+
+    $\textbf{(A) }2\sqrt{10} \qquad \textbf{(B) }5\sqrt2 \qquad \textbf{(C) }10\sqrt2 \qquad \textbf{(D) }15\sqrt2 \qquad \textbf{(E) }10\sqrt5$
+
+    % Jawaban: 108 (aime 2020 II problem 4)
+    \item (AIME II 2020 No. 4) Segitiga $\triangle ABC$ dan $\triangle A'B'C'$ terletak pada bidang koordinat dengan titik-titik sudut $A(0,0)$, $B(0,12)$, $C(16,0)$, $A'(24,18)$, $B'(36,18)$, $C'(24,2)$. Rotasi sebesar $m$ derajat searah jarum jam terhadap titik $(x,y)$ dengan $0<m<180$, akan mengubah $\triangle ABC$ menjadi $\triangle A'B'C'$. Tentukan $m+x+y$.
+\end{enumerate}
+
+\section{G12. Segiempat Konsiklis}
+\begin{enumerate}[resume]
+    % Jawaban: D (amc10 2022 A problem 15)
+    \item (AMC 10A 2022 No. 15) Segiempat $ABCD$ dengan panjang sisi $AB=7, BC=24, CD=20, DA=15$ tertera dalam sebuah lingkaran. Luas di dalam lingkaran tetapi di luar segiempat dapat ditulis dalam bentuk $\frac{a\pi-b}{c},$ dengan $a,b,$ dan $c$ bilangan-bilangan asli sehingga $a$ dan $c$ tidak memiliki faktor prima bersama. Berapakah $a+b+c$?
+
+    $\textbf{(A) } 260 \qquad \textbf{(B) } 855 \qquad \textbf{(C) } 1235 \qquad \textbf{(D) } 1565 \qquad \textbf{(E) } 1997$
+
+    % Jawaban: \frac{75}{37} (jjmo preliminary 2022 nomor 4 isian singkat)
+    \item (JJMO Preliminary 2022 No. 4) Misalkan $ABC$ adalah sebuah segitiga dengan $AB=5, BC=7, CA=6$. Terdapat titik-titik $D, E, F$ berturut-turut pada sisi $BC, CA, AB$ (tidak termasuk titik ujung). Segiempat $ABDE$ dan $BCEF$ keduanya merupakan segiempat tali busur, dan lingkaran luar segitiga $BDF$ menyinggung garis $EF$. Tentukan panjang ruas garis $AE$. Perhatikan bahwa $XY$ menyatakan panjang ruas garis $XY$.
+
+    % Jawaban: \frac{8}{3} (jjmo preliminary 2023 nomor 8 isian singkat)
+    \item (JJMO Preliminary 2023 No. 8) Sebuah segiempat tali busur $ABCD$ memenuhi $AB=1$, $CD=3$, dan $AC:BD=1:2$. Tentukan luas maksimum yang mungkin dari segiempat $ABCD$ semacam itu. Perhatikan bahwa $XY$ menyatakan panjang ruas garis $XY$.
+
+    % Jawaban: \frac{3}{4} (jjmo preliminary 2025 nomor 9 isian singkat)
+    \item (JJMO Preliminary 2025 No. 9) Terdapat segiempat $ABCD$ yang terletak di dalam sebuah lingkaran, memenuhi $AB=7, BC=6$, dan sebuah titik $E$ pada sisi $CD$ (tidak termasuk titik sudut) memenuhi $BE=9$. Selain itu, garis $BE$ dan garis $AD$ berpotongan di titik $F$, dan $3$ titik $A, D, F$ sejajar dalam urutan ini. Ketika $AF=11, DF:DE=7:6$, tentukan panjang ruas garis $CD$. Di sini, $XY$ menyatakan panjang dari ruas garis $XY$.
+
+    % Jawaban: E (amc12 2025 A problem 8)
+    \item (AMC 12A 2025 No. 8) Segilima $ABCDE$ termuat dalam sebuah lingkaran, dan $\angle BEC = \angle CED = 30^\circ$. Misalkan garis $AC$ dan garis $BD$ berpotongan di titik $F$, dan misalkan $AB = 9$ dan $AD = 24$. Berapakah $BF$?
+
+    $\textbf{(A) } \frac{57}{11} \qquad\textbf{(B) } \frac{59}{11} \qquad\textbf{(C) } \frac{60}{11} \qquad\textbf{(D) } \frac{61}{11} \qquad\textbf{(E) } \frac{63}{11}$
+
+    % Jawaban: 104 (aime 2024 I problem 5)
+    \item (AIME I 2024 No. 5) Persegi panjang $ABCD$ berdimensi $AB = 107$ dan $BC = 16$, dan persegi panjang $EFGH$ berdimensi $EF = 184$ dan $FG = 17$. Titik $D$, $E$, $C$, dan $F$ terletak pada garis $DF$ berturut-turut, dan $A$ dan $H$ terletak pada sisi berlawanan dari garis $DF$, seperti yang ditunjukkan. Titik $A$, $D$, $H$, dan $G$ terletak pada lingkaran yang sama. Tentukan $CE$.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.1]
+        \draw (3,16) -- (0,16) -- (0,0) -- (70,0) -- (70,16) -- (3,16) -- (3,33) -- (90,33) -- (90,16) -- (70,16);
+        \fill (0,0) circle (1.5pt);
+        \fill (70,0) circle (1.5pt);
+        \fill (70,16) circle (1.5pt);
+        \fill (0,16) circle (1.5pt);
+        \fill (3,16) circle (1.5pt);
+        \fill (90,16) circle (1.5pt);
+        \fill (90,33) circle (1.5pt);
+        \fill (3,33) circle (1.5pt);
+        \node at (0,0) [anchor=north] {$A$};
+        \node at (70,0) [anchor=north] {$B$};
+        \node at (70,16) [anchor=south] {$C$};
+        \node at (0,16) [anchor=south] {$D$};
+        \node at (3,16) [anchor=north] {$E$};
+        \node at (90,16) [anchor=north] {$F$};
+        \node at (90,33) [anchor=south] {$G$};
+        \node at (3,33) [anchor=south] {$H$};
+        \end{tikzpicture}
+    \end{figure}
+\end{enumerate}
+
+\section{G14. Geometri Kombinatorial}
+\begin{enumerate}[resume]
+    % Jawaban: 61 (emic 2023 individual nomor 7 isian singkat)
+    \item (EMIC 2023 Individu No. 7) Alex memiliki selembar kertas besar selebar 6 cm dan sepanjang 94 cm. Ia ingin memotong persegi panjang sebanyak mungkin dari kertas ini sedemikian sehingga setiap persegi panjang memiliki panjang sisi bulat dalam cm dan keliling 20 cm. Berapa banyak persegi panjang terbesar yang mungkin dapat diperolehnya?
+
+    % Jawaban: 2022 (iwymic 2025 individual bagian a nomor 10 isian singkat)
+    \item (IWYMIC 2025 Individu A No. 10) Tinjaulah segi-2025 cembung. Kita menggambar sebagian dari diagonal-diagonalnya sehingga setiap diagonal yang digambar (tidak termasuk dua titik ujungnya) memotong tepat satu dari diagonal-diagonal lain yang digambar. Berapakah banyaknya maksimum yang mungkin dari diagonal-diagonal semacam itu yang dapat digambar?
+\end{enumerate}
+
+\section{G15. Kesamaan Panjang dan Rasio}
+\begin{enumerate}[resume]
+    % Jawaban: \frac{385}{57} (iwymic 2026 individual bagian a nomor 12 isian singkat)
+    \item (IWYMIC 2026 Individu A No. 12) Seperti ditunjukkan pada gambar di bawah ini, titik $E$ dan $F$ terletak berturut-turut pada sisi $BC$ dan $AC$ dari segitiga $ABC$. Ruas garis $AE$ dan $BF$ berpotongan di titik $D$. Jarak tegak lurus dari titik $E$, $D$, dan $C$ ke garis $AB$ berturut-turut adalah $7\text{ cm}$, $5\text{ cm}$, dan $11\text{ cm}$. Berapakah jarak tegak lurus, dalam cm, dari $F$ ke garis $AB$?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.1]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (5,0);
+        \coordinate (C) at (4.2,3.08);
+        \coordinate (E) at (4.491,1.96);
+        \coordinate (F) at (2.579,1.891);
+        \coordinate (D) at (intersection of A--E and B--F);
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (A) -- (E) (B) -- (F);
+        \draw[dashed] (F) -- (F |- A) (D) -- (D |- A) (E) -- (E |- A) (C) -- (C |- A);
+        \node[left] at (A) {$A$};
+        \node[right] at (B) {$B$};
+        \node[above] at (C) {$C$};
+        \node[above right] at (E) {$E$};
+        \node[above left] at (F) {$F$};
+        \node[above] at (D) {$D$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: C (amc10 2022 A problem 13)
+    \item (AMC 10A 2022 No. 13) Misalkan $\triangle ABC$ adalah segitiga sebarang. Titik $P$ terletak pada $\overline{BC}$ sehingga $\overline{AP}$ membagi dua $\angle BAC.$ Garis melalui $B$ yang tegak lurus $\overline{AP}$ memotong garis melalui $A$ yang sejajar $\overline{BC}$ di titik $D.$ Misalkan $BP=2$ dan $PC=3.$ Berapakah $AD$?
+
+    $\textbf{(A) } 8 \qquad \textbf{(B) } 9 \qquad \textbf{(C) } 10 \qquad \textbf{(D) } 11 \qquad \textbf{(E) } 12$
+
+    % Jawaban: 15 (kjmo first round 2020 nomor 11 isian singkat)
+    \item (KJMO 2020 No. 11) Pada segitiga sama kaki $ABC$, $\overline{AB} = \overline{AC} = 60$ dan $\overline{BC} = 45$. Misalkan $D$ titik pada sisi $AC$ dengan $\overline{CD} = 10$. Misalkan $E$ perpotongan garis $AB$ dengan garis yang menghubungkan $D$ dan titik tengah sisi $BC$. Tentukan panjang ruas garis $BE$.
+
+    % Jawaban: D (amc12 2025 A problem 16)
+    \item (AMC 12A 2025 No. 16) Segitiga $\triangle ABC$ memiliki panjang sisi-sisi $AB = 80$, $BC = 45$, dan $AC = 75$. Garis bagi $\angle B$ dan garis tinggi ke sisi $\overline{AB}$ berpotongan di titik $P$. Berapakah $BP$?
+
+    $\textbf{(A)}~18\qquad\textbf{(B)}~19\qquad\textbf{(C)}~20\qquad\textbf{(D)}~21\qquad\textbf{(E)}~22$
+\end{enumerate}
+
+\section{G16. Kesebangunan dan Kekongruenan}
+\begin{enumerate}[resume]
+    % Jawaban: 777 (iwymic 2024 individual bagian a nomor 6 isian singkat)
+    \item (IWYMIC 2024 Individu A No. 6) Pada gambar di bawah ini, $ABC$ adalah segitiga, di mana garis-garis bagi sudut dari $\angle ABC$ dan $\angle ACB$ berpotongan di titik $P$. Misalkan titik $D$ dan $E$ terletak berturut-turut pada sisi $AB$ dan $AC$, sehingga $DE$ melalui titik $P$ dan $\angle AED=\angle ABP$. Jika luas segitiga $BDP$, $CEP$, dan $BPC$ berturut-turut sama dengan $18\text{ cm}^2$, $36\text{ cm}^2$, dan $57\text{ cm}^2$, maka berapakah luas, dalam $\text{cm}^2$, dari $ABC$?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.1]
+        \coordinate (A) at (-0.750,4.100);
+        \coordinate (B) at (0.000,0.000);
+        \coordinate (C) at (3.000,-0.120);
+        \coordinate (P) at (0.800,0.921);
+        \coordinate (D) at (-0.160,0.873);
+        \coordinate (E) at (2.019,0.984);
+        \draw (A) -- (B) -- (C) -- cycle;
+        \draw (D) -- (E) (B) -- (P) -- (C);
+        \node[above] at (A) {$A$};
+        \node[below left] at (B) {$B$};
+        \node[below right] at (C) {$C$};
+        \node[left] at (D) {$D$};
+        \node[above right] at (E) {$E$};
+        \node[above] at (P) {$P$};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: \frac{3}{5} (jjmo preliminary 2020 problem 1)
+    \item (JJMO Preliminary 2020 No. 1) Sebuah segitiga siku-siku $ABC$ dan sebuah persegi bertumpang tindih seperti yang ditunjukkan pada gambar. Ketiga bilangan yang tertulis pada gambar adalah luas dari ketiga segitiga siku-siku yang diarsir.
+        Tentukan $\frac{AB}{AC}$. Di sini, $XY$ menyatakan panjang ruas garis $XY$.
+
+    % Jawaban: \frac{5\sqrt{2}}{4} (jjmo preliminary 2024 nomor 5 isian singkat)
+    \item (JJMO Preliminary 2024 No. 5) Perhatikan segiempat $ABCD$ yang memenuhi $BC=1$, $\angle C=90^{\circ}$, dan $AC=AD$. Jika segitiga $ABD$ sebangun dengan segitiga $BCD$, tentukan luas segiempat $ABCD$.
+
+    % Jawaban: 23 (jjmo preliminary 2026 nomor 6 isian singkat)
+    \item (JJMO Preliminary 2026 No. 6) Terdapat dua titik berbeda $D, E$ pada sisi $BC$ (tidak termasuk titik sudut) dari segitiga $ABC$, dan berlaku $BD=DE=EC$. Ketika titik $P, Q$ berturut-turut diambil pada sisi $AB, AC$ (tidak termasuk titik sudut), garis $DP$ dan garis $EQ$ sejajar, dan memenuhi $\angle BPD=\angle EQC$. Jika $AP=5, PB=14$, tentukan panjang sisi $AC$. Di sini, $XY$ menyatakan panjang dari ruas garis $XY$.
+
+    % Jawaban: D (amc12 2021 B problem 11)
+    \item (AMC 12B 2021 No. 11) Segitiga $ABC$ memiliki $AB=13,BC=14$ dan $AC=15$. Misalkan $P$ adalah titik pada $\overline{AC}$ sehingga $PC=10$. Ada tepat dua titik $D$ dan $E$ pada garis $BP$ sehingga segiempat $ABCD$ dan $ABCE$ adalah trapesium. Berapakah jarak $DE?$
+
+    $\textbf{(A) }\frac{42}5 \qquad \textbf{(B) }6\sqrt2 \qquad \textbf{(C) }\frac{84}5\qquad \textbf{(D) }12\sqrt2 \qquad \textbf{(E) }18$
+
+    % Jawaban: 336 (aime 2021 II problem 2)
+    \item (AIME II 2021 No. 2) Segitiga sama sisi $ABC$ memiliki panjang sisi $840$. Titik $D$ terletak pada sisi yang sama dari garis $BC$ dengan $A$ sedemikian sehingga $\overline{BD} \perp \overline{BC}$. Garis $\ell$ melalui $D$ yang sejajar dengan garis $BC$ memotong sisi $\overline{AB}$ dan $\overline{AC}$ berturut-turut di titik $E$ dan $F$. Titik $G$ terletak pada $\ell$ sedemikian sehingga $F$ berada di antara $E$ dan $G$, $\triangle AFG$ sama kaki, dan perbandingan luas $\triangle AFG$ terhadap luas $\triangle BED$ adalah $8:9$. Tentukan $AF$.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=1]
+            \coordinate (A) at (2.5,4.3301);
+            \coordinate (B) at (0,0);
+            \coordinate (C) at (5,0);
+            \coordinate (D) at (0,2.5981);
+            \coordinate (E) at (1.5,2.5981);
+            \coordinate (F) at (3.5,2.5981);
+            \coordinate (G) at (5.5,2.5981);
+            \draw[gray] (D)--(G)--(A);
+            \draw[gray] (B)--(0,4.3301);
+            \draw[line width=1.5pt] (A)--(B)--(C)--cycle;
+            \fill (A) circle (2pt) node[anchor=south] {$A$};
+            \fill (B) circle (2pt) node[anchor=north east] {$B$};
+            \fill (C) circle (2pt) node[anchor=north west] {$C$};
+            \fill (D) circle (2pt) node[anchor=east] {$D$};
+            \fill (E) circle (2pt) node[anchor=north west] {$E$};
+            \fill (F) circle (2pt) node[anchor=north east] {$F$};
+            \fill (G) circle (2pt) node[anchor=west] {$G$};
+            \node at (2.5,2.5981) [anchor=south] {$\ell$};
+        \end{tikzpicture}
+    \end{figure}
+\end{enumerate}
+
+\end{document}

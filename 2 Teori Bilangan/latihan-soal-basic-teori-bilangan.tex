@@ -1,0 +1,380 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,intersections,angles,quotes,patterns}
+
+\begin{document}
+
+\title{Latihan Soal Basic Teori Bilangan}
+\maketitle
+
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+
+\newpage
+
+\section{N1. Keterbagian dan Faktor}
+\begin{enumerate}[resume]
+    % Jawaban: 97 (emic 2022 team nomor 5 isian singkat)
+    \item (EMIC 2022 Beregu No. 5) Bilangan asli empat digit disebut ``baik'' jika terdiri dari dua pasang digit sama dalam suatu urutan tetapi tidak semua keempat digitnya sama. Sebagai contoh, bilangan 2211, 2424, dan 7007 adalah baik, sedangkan 5555 dan 3111 bukan. Tentukan jumlah seluruh bilangan asli empat digit ``baik'' yang habis dibagi 7 atau 101, tetapi tidak habis dibagi keduanya.
+
+    % Jawaban: E (amc10 2025 A problem 17)
+    \item (AMC 10A 2025 No. 17) Misalkan $N$ adalah bilangan asli tunggal sehingga membagi $273436$ dengan $N$ menyisakan sisa $16$ dan membagi $272760$ dengan $N$ menyisakan sisa $15$. Berapakah digit puluhan $N$?
+
+    $\textbf{(A) } 0 \qquad\textbf{(B) } 1 \qquad\textbf{(C) } 2 \qquad\textbf{(D) } 3 \qquad\textbf{(E) } 4$
+
+    % Jawaban: 15876 (jjmo preliminary 2024 nomor 6 isian singkat)
+    \item (JJMO Preliminary 2024 No. 6) Ada berapa banyak pasangan bilangan bulat positif $(a_{1},a_{2},a_{3},a_{4},a_{5},a_{6})$ dengan faktor persekutuan terbesar (FPB) $1$ sehingga
+        \[ \frac{a_{1}}{a_{2}}, \frac{2a_{2}}{a_{3}}, \frac{3a_{3}}{a_{4}}, \frac{4a_{4}}{a_{5}}, \frac{5a_{5}}{a_{6}}, \frac{6a_{6}}{a_{1}} \]
+        semuanya bilangan bulat?
+
+    % Jawaban: 9 (kjmo first round 2020 nomor 16 isian singkat)
+    \item (KJMO 2020 No. 16) Tentukan banyaknya bilangan asli $n$ yang bukan bilangan prima dan memenuhi kedua kondisi berikut.
+
+        (1) $4 \le n \le 50$
+
+        (2) Untuk setiap faktor prima $p$ dari $n$, $p - 1$ adalah pembagi dari $n - 1$.
+
+    % Jawaban: 231 (kjmo first round 2021 nomor 16 isian singkat)
+    \item (KJMO 2021 No. 16) Untuk bilangan asli $a$, $b$ yang memenuhi kondisi berikut, tentukan nilai terbesar yang mungkin dari $a + b$.
+
+        (Syarat) Untuk setiap bilangan asli $n$, $\dfrac{115n + a}{bn + 2}$ adalah bilangan asli.
+
+    % Jawaban: 070 (aime 2025 I problem 1)
+    \item (AIME I 2025 No. 1) Tentukan jumlah semua basis bulat $b > 9$ sehingga $17_b$ adalah pembagi dari $97_b$.
+
+    % Jawaban: 049 (aime 2025 II problem 2)
+    \item (AIME II 2025 No. 2) Tentukan jumlah semua bilangan asli $n$ sedemikian sehingga $n+2$ membagi hasil kali $3(n+3)(n^2+9).$
+
+    % Jawaban: 093 (aime 2020 I problem 4)
+    \item (AIME I 2020 No. 4) Misalkan $S$ himpunan bilangan asli $N$ dengan sifat bahwa empat digit terakhir dari $N$ adalah $2020,$ dan ketika empat digit terakhir dihilangkan, hasilnya adalah pembagi dari $N.$ Sebagai contoh, $42{,}020$ ada di $S$ karena $4$ adalah pembagi dari $42{,}020.$ Tentukan jumlah semua digit dari semua bilangan di $S.$ Sebagai contoh, bilangan $42{,}020$ berkontribusi $4+2+0+2+0=8$ pada total ini.
+
+    % Jawaban: 279 (aime 2025 I problem 5)
+    \item (AIME I 2025 No. 5) Terdapat $8!= 40320$ bilangan asli delapan digit yang menggunakan masing-masing digit $1, 2, 3, 4, 5, 6, 7, 8$ tepat sekali. Misalkan $N$ banyaknya bilangan bulat ini yang habis dibagi $22$. Tentukan selisih antara $N$ dan $2025$.
+\end{enumerate}
+
+\section{N2. Aritmetika Modular}
+\begin{enumerate}[resume]
+    % Jawaban: 624 (emic 2025 team nomor 1 isian singkat)
+    \item (EMIC 2025 Beregu No. 1) Bilangan tiga digit $\overline{abc}$ dikatakan menakjubkan jika $\overline{abc}$ kurang dari 500 dan tiga digit terakhir dari $\overline{abc}^{\,3}$ adalah $\overline{abc}$. Berapa jumlah bilangan menakjubkan terbesar dan terkecil yang mungkin?
+
+    % Jawaban: 1503 (emic 2023 team nomor 5 isian singkat)
+    \item (EMIC 2023 Beregu No. 5) Berapa bilangan asli terkecil $n$ sedemikian sehingga $n^2$ berakhiran 9009?
+
+    % Jawaban: 201 (emic 2024 team nomor 5 isian singkat)
+    \item (EMIC 2024 Beregu No. 5) Kolom 1 sampai kolom 7 dari tabel di bawah akan berlanjut ke bawah, dari kiri ke kanan, dan diisi dengan bilangan-bilangan asli mulai dari 1, ditulis membesar dan melewatkan semua kelipatan 5 atau 7.
+
+    \begin{center}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+         & kolom 1 & kolom 2 & kolom 3 & kolom 4 & kolom 5 & kolom 6 & kolom 7 \\ \hline
+        baris 1 & 1 & 2 & 3 & 4 & 6 & 8 & 9 \\ \hline
+        baris 2 & 11 & 12 & 13 & 16 & 17 & 18 & 19 \\ \hline
+        baris 3 & 22 & 23 & 24 & 26 & 27 & 29 & 31 \\ \hline
+        baris 4 & 32 & 33 & 34 & 36 & 37 & 38 & 39 \\ \hline
+        $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\ \hline
+    \end{tabular}
+    \end{center}
+
+    Jika 2024 terletak pada baris $x$ dan kolom $y$, berapa nilai $x+y$?
+
+    % Jawaban: 1296 (emic 2023 individual nomor 11 isian singkat)
+    \item (EMIC 2023 Individu No. 11) Setiap penumpang kereta memiliki tiket. Tiket-tiket tersebut bernomor bilangan enam digit yang berurutan, mulai dari suatu bilangan yang lebih besar dari atau sama dengan 100000. Diketahui bahwa banyak penumpang yang nomor tiketnya berakhiran 23 tepat $\frac{1}{108}$ dari banyak seluruh penumpang. Berapa banyak penumpang terbesar yang mungkin di kereta tersebut?
+
+    % Jawaban: 1110101111 (iwymic 2025 team nomor 6 isian singkat)
+    \item (IWYMIC 2025 Beregu No. 6) Apakah 10 digit terakhir dari representasi basis 2 dari $47^{2025}$?
+
+    % Jawaban: 3 (iwymic 2025 individual bagian a nomor 11 isian singkat)
+    \item (IWYMIC 2025 Individu A No. 11) Berapakah jumlah dari semua bilangan prima $p$ sehingga $p^2$ membagi $11^{p^2}+1$?
+
+    % Jawaban: 63 (jjmo preliminary 2025 nomor 8 isian singkat)
+    \item (JJMO Preliminary 2025 No. 8) Misalkan $n$ adalah bilangan bulat lebih besar dari atau sama dengan $5$. Sebuah bilangan bulat ditulis pada masing-masing dari $n$ kartu, yang memenuhi hal berikut.
+        Tidak peduli bagaimana $1$ hingga $n-4$ kartu dipilih, nilai rata-rata dari bilangan bulat yang tertulis pada kartu yang dipilih adalah sebuah bilangan bulat.
+        Tentukan nilai $n$ terkecil sehingga hal berikut berlaku terlepas dari bagaimana bilangan bulat tersebut ditulis.
+        Tidak peduli bagaimana $n-3$ hingga $n$ kartu dipilih, nilai rata-rata dari bilangan bulat yang tertulis pada kartu yang dipilih adalah sebuah bilangan bulat.
+
+    % Jawaban: C (amc12 2025 B problem 9)
+    \item (AMC 12B 2025 No. 9) Berapakah digit puluhan dari $6^{6^6}$?
+
+    $\textbf{(A)}~1 \qquad \textbf{(B)}~3 \qquad \textbf{(C)}~5 \qquad \textbf{(D)}~7 \qquad \textbf{(E)}~9$
+\end{enumerate}
+
+\section{N3. Persamaan Diophantine}
+\begin{enumerate}[resume]
+    % Jawaban: 105 (iwymic 2026 team nomor 1 isian singkat)
+    \item (IWYMIC 2026 Beregu No. 1) Dalam persiapan Festival Naadam tahunan di dataran tinggi Mongolia, panitia penyelenggara setempat sedang mengatur pembagian Buuz (pangsit kukus tradisional Mongolia) untuk para tamu kehormatan yang mewakili sebuah distrik tertentu.
+
+    Panitia menggunakan dua jenis wadah makanan: kotak kecil dan kotak besar. Diketahui bahwa:
+    \begin{itemize}
+        \item Kapasitas setiap jenis kotak adalah sejumlah bulat positif dari pangsit.
+        \item Kapasitas satu kotak kecil kurang dari setengah kapasitas satu kotak besar.
+        \item Satu kotak besar dan satu kotak kecil bersama-sama memuat tepat 63 pangsit.
+        \item Satu kotak besar dan dua kotak kecil bersama-sama hanya memuat dua perlima dari jumlah seluruh pangsit yang disiapkan untuk semua tamu.
+    \end{itemize}
+    Jika panitia mencoba mengemas semua pangsit yang disiapkan ke dalam 3 kotak besar dan 2 kotak kecil, mereka menemukan bahwa $n$ pangsit tersisa belum dikemas, di mana $n$ adalah bilangan asli. Berapakah jumlah dari semua nilai $n$ yang mungkin?
+
+    % Jawaban: D (amc10 2021 B problem 11)
+    \item (AMC 10B 2021 No. 11) Nenek baru saja selesai memanggang seloyang besar brownies persegi panjang. Ia berencana membuat potongan-potongan persegi panjang yang sama ukuran dan bentuknya, dengan potongan lurus sejajar sisi-sisi loyang. Setiap potongan harus dibuat seluruhnya melintasi loyang. Nenek ingin membuat potongan bagian dalam sama banyak dengan potongan sepanjang keliling loyang. Berapakah banyak brownies terbanyak yang dapat ia hasilkan?
+
+    $\textbf{(A)} ~24 \qquad\textbf{(B)} ~30 \qquad\textbf{(C)} ~48 \qquad\textbf{(D)} ~60 \qquad\textbf{(E)} ~64$
+
+    % Jawaban: D (amc10 2024 A problem 11)
+    \item (AMC 10A 2024 No. 11) Ada berapa banyak pasangan terurut bilangan bulat $(m, n)$ yang memenuhi $\sqrt{n^2 - 49} = m$?
+
+    $\textbf{(A)}~1\qquad\textbf{(B)}~2\qquad\textbf{(C)}~3\qquad\textbf{(D)}~4\qquad\textbf{(E)}~\text{tak berhingga banyaknya}$
+
+    % Jawaban: 80197 (jjmo preliminary 2025 nomor 6 isian singkat)
+    \item (JJMO Preliminary 2025 No. 6) Ada berapa banyak pasangan bilangan bulat $(a,b,c)$ antara $1$ dan $80000$ inklusif yang memenuhi $a+b^{2}+c^{3}=b(c+1)^{2}$ dan $2b=a+c$?
+
+    % Jawaban: 217 (kjmo first round 2021 nomor 7 isian singkat)
+    \item (KJMO 2021 No. 7) Ketika bilangan cacah $a$, $b$, $c$ memenuhi persamaan $3^a \times 5^b + 1 = 2^c$, tentukan jumlah dari semua nilai yang mungkin dari $100a + 10b + c$.
+
+    % Jawaban: E (amc12 2021 B problem 10)
+    \item (AMC 12B 2021 No. 10) Dua bilangan berbeda dipilih dari himpunan $\{1,2,3,4,\dots,36,37\}$ sehingga jumlah dari $35$ bilangan yang tersisa adalah hasil kali dari kedua bilangan ini. Berapakah selisih dari kedua bilangan ini?
+
+    $\textbf{(A) }5 \qquad \textbf{(B) }7 \qquad \textbf{(C) }8\qquad \textbf{(D) }9 \qquad \textbf{(E) }10$
+
+    % Jawaban: D (amc12 2023 B problem 16)
+    \item (AMC 12B 2023 No. 16) Di Coinland, ada tiga jenis koin, masing-masing bernilai $6, 10,$ dan $15.$ Berapakah jumlah digit-digit dari jumlah uang maksimum yang mustahil dimiliki?
+
+    $\textbf{(A) }8\qquad\textbf{(B) }10\qquad\textbf{(C) }7\qquad\textbf{(D) }11\qquad\textbf{(E) }9$
+
+    % Jawaban: 117 (aime 2025 I problem 4)
+    \item (AIME I 2025 No. 4) Tentukan banyaknya pasangan terurut $(x,y)$, dengan $x$ dan $y$ keduanya bilangan bulat antara $-100$ dan $100$, inklusif, sedemikian sehingga $12x^2-xy-6y^2=0$.
+\end{enumerate}
+
+\section{N4. Bilangan Prima}
+\begin{enumerate}[resume]
+    % Jawaban: 26323 (emic 2025 individual nomor 6 isian singkat)
+    \item (EMIC 2025 Individu No. 6) Berapa jumlah tiga bilangan empat digit terbesar dalam bentuk $\overline{VIMC}$ sedemikian sehingga $V$, $I$, $M$, dan $C$ semuanya berbeda, $V$ genap, dan $\overline{VI}$, $\overline{IM}$, dan $\overline{MC}$ semuanya bilangan prima dua digit?
+
+    % Jawaban: 11 labellings (B, C, D, E, G, H, I, J): 2,1,4,3,7,6,5,8; 2,3,4,1,7,6,5,8; 2,5,6,1,7,4,3,8; 2,5,8,3,7,6,1,4; 4,1,2,3,7,6,5,8; 4,3,2,1,7,6,5,8; 4,7,6,1,3,2,5,8; 4,7,6,1,3,8,5,2; 8,3,4,1,7,6,5,2; 8,5,2,3,7,6,1,4; 8,5,6,1,7,4,3,2 (emic 2021 team nomor 9 isian singkat)
+    \item (EMIC 2021 Beregu No. 9) Pada diagram di bawah, sepuluh manik berlabel $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$, $I$, dan $J$ disusun searah jarum jam pada lingkaran, dengan manik $A$ berlabel 9 dan manik $F$ berlabel 10. Kedelapan manik yang tersisa akan diberi label bilangan 1, 2, 3, 4, 5, 6, 7, dan 8, masing-masing tepat sekali. Jika bilangan pada $G$ harus lebih besar daripada bilangan pada $E$ dan jumlah bilangan-bilangan dari sebarang dua manik bersebelahan harus berupa bilangan prima, daftarkan semua pelabelan berbeda yang mungkin.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.3]
+        \draw (0,0) circle (1);
+        \foreach \l [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J} {
+            \fill (90-36*\i:1) circle (2pt);
+            \node at (90-36*\i:1.3) {$\l$};
+        }
+        \node at (90:0.7) {\small 9};
+        \node at (-90:0.7) {\small 10};
+    \end{tikzpicture}
+    \end{center}
+
+    % Jawaban: 18 (emic 2025 individual nomor 15 isian singkat)
+    \item (EMIC 2025 Individu No. 15) Jika $p$, $q$, dan $r$ adalah bilangan prima kurang dari 20 yang memenuhi $p^2+q^2=r^3$, berapa nilai terbesar yang mungkin dari $p+q+r$?
+
+    % Jawaban: E (amc10 2022 B problem 13)
+    \item (AMC 10B 2022 No. 13) Selisih positif antara sepasang bilangan prima sama dengan $2$, dan selisih positif antara kubik kedua bilangan prima tersebut adalah $31106$. Berapakah jumlah digit-digit bilangan prima terkecil yang lebih besar daripada kedua bilangan prima tersebut?
+
+    $\textbf{(A)}\ 8 \qquad\textbf{(B)}\ 10 \qquad\textbf{(C)}\ 11 \qquad\textbf{(D)}\ 13 \qquad\textbf{(E)}\ 16$
+
+    % Jawaban: 31 (jjmo preliminary 2022 nomor 2 isian singkat)
+    \item (JJMO Preliminary 2022 No. 2) Untuk semua pasangan bilangan prima $(p,q)$ dengan $p\le q$ sedemikian rupa sehingga $15(p-1)(q-1)$ adalah kelipatan dari $pq$, tentukan jumlah dari semua nilai $pq$ yang mungkin.
+
+    % Jawaban: 6 (jjmo preliminary 2023 nomor 4 isian singkat)
+    \item (JJMO Preliminary 2023 No. 4) Misalkan $a, b, c, d, e$ adalah 5 bilangan bulat positif yang berbeda. Tinjau 10 bentuk berikut:
+        $a+b$, $a+c$, $a+d$, $a+e$, $b+c$, $b+d$, $b+e$, $c+d$, $c+e$, $d+e$.
+        Tentukan jumlah maksimum yang mungkin dari bentuk-bentuk tersebut yang nilainya berupa bilangan prima.
+
+    % Jawaban: C (amc12 2021 Fall B problem 6)
+    \item (AMC 12Fall  2021 No. 6) Bilangan prima terbesar yang merupakan pembagi dari $16{,}384$ adalah $2$ karena $16{,}384 = 2^{14}$. Berapakah jumlah digit-digit dari bilangan prima terbesar yang merupakan pembagi dari $16{,}383$?
+
+    $\textbf{(A)} \: 3\qquad\textbf{(B)} \: 7\qquad\textbf{(C)} \: 10\qquad\textbf{(D)} \: 16\qquad\textbf{(E)} \: 22$
+\end{enumerate}
+
+\section{N5. Bilangan Kuadrat dan Pangkat Sempurna}
+\begin{enumerate}[resume]
+    % Jawaban: 259 (emic 2021 individual nomor 10 isian singkat)
+    \item (EMIC 2021 Individu No. 10) Bilangan 11 memiliki sifat menarik yaitu dapat dinyatakan sebagai jumlah dari pangkat bilangan asli dari 2 dan pangkat bilangan asli dari 3 dengan dua cara berbeda, yaitu $11=2^3+3^1=8+3$ dan $11=2^1+3^2=2+9$. Berapa bilangan bulat tiga digit terkecil yang memiliki sifat menarik ini? (Catatan: pangkat-pangkat bilangan asli dari 2 adalah $2^1=2$, $2^2=4$, $2^3=8$, \ldots, sedangkan pangkat-pangkat bilangan asli dari 3 adalah $3^1=3$, $3^2=9$, $3^3=27$, \ldots)
+
+    % Jawaban: 48 (iwymic 2025 team nomor 3 isian singkat)
+    \item (IWYMIC 2025 Beregu No. 3) Tinjaulah polinomial $p(x)=x^2-6x+849$. Berapakah jumlah dari semua bilangan bulat $m$ yang memenuhi $p(m)$ adalah kuadrat sempurna?
+
+    % Jawaban: 1156, 1296, 1369, 1600, 1764 (iwymic 2021 team nomor 4 isian singkat)
+    \item (IWYMIC 2021 Beregu No. 4) Tentukan semua bilangan bulat empat digit $m$ yang kurang dari 2021 yang memenuhi adanya bilangan asli $n$ sehingga $m-n$ adalah bilangan prima positif dan $m\times n$ adalah kuadrat sempurna.
+
+    % Jawaban: 495 (iwymic 2026 individual bagian a nomor 7 isian singkat)
+    \item (IWYMIC 2026 Individu A No. 7) Dengan mengganti tepat satu dari enam digit dengan digit lain pada ungkapan $435\times605$, hasil kali yang dihasilkan menjadi $N^2$, di mana $N$ adalah bilangan asli. Berapakah nilai numerik dari $N$?
+
+    % Jawaban: 1600 (jjmo preliminary 2026 nomor 2 isian singkat)
+    \item (JJMO Preliminary 2026 No. 2) Misalkan $a, b, c, d$ adalah bilangan bulat berbeda antara $1$ dan $4$ inklusif. Ketika $P=a(a+b)(a+b+c)(a+b+c+d)$, $P$ adalah bilangan kuadrat sempurna. Tentukan nilai maksimum yang mungkin untuk $P$.
+
+    % Jawaban: D (amc12 2020 B problem 6)
+    \item (AMC 12B 2020 No. 6) Untuk semua bilangan bulat $n \geq 9,$ nilai dari
+    \[\frac{(n+2)!-(n+1)!}{n!}\]selalu merupakan manakah berikut ini?
+
+    $\textbf{(A) } \text{kelipatan dari 4} \qquad \textbf{(B) } \text{kelipatan dari 10} \qquad \textbf{(C) } \text{bilangan prima} \qquad \textbf{(D) } \text{kuadrat sempurna} \qquad \textbf{(E) } \text{kubik sempurna}$
+
+    % Jawaban: E (amc12 2024 A problem 9)
+    \item (AMC 12A 2024 No. 9) Misalkan $M$ adalah bilangan bulat terbesar sehingga baik $M + 1213$ maupun $M + 3773$ keduanya kuadrat sempurna. Berapakah digit satuan dari $M$?
+
+    $\textbf{(A) }1 \qquad
+    \textbf{(B) }2 \qquad
+    \textbf{(C) }3 \qquad
+    \textbf{(D) }6 \qquad
+    \textbf{(E) }8 \qquad$
+
+    % Jawaban: 012 (aime 2023 I problem 4)
+    \item (AIME I 2023 No. 4) Jumlah semua bilangan asli $m$ sedemikian sehingga $\frac{13!}{m}$ adalah kuadrat sempurna dapat ditulis sebagai $2^a3^b5^c7^d11^e13^f,$ dengan $a,b,c,d,e,$ dan $f$ bilangan asli. Tentukan $a+b+c+d+e+f.$
+\end{enumerate}
+
+\section{N6. Fungsi Aritmetika}
+\begin{enumerate}[resume]
+    % Jawaban: 11 (emic 2025 team nomor 7 isian singkat)
+    \item (EMIC 2025 Beregu No. 7) Berapa banyak kelipatan positif dari $2025\times10101$ yang memiliki tepat 2025 pembagi positif?
+
+    % Jawaban: 2 (iwymic 2022 individual bagian a nomor 2 isian singkat)
+    \item (IWYMIC 2022 Individu A No. 2) Ada berapa banyak bilangan asli $n$ sehingga $n^2+n$ memiliki tepat 6 pembagi positif?
+
+    % Jawaban: 512 (iwymic 2021 team nomor 9 isian singkat)
+    \item (IWYMIC 2021 Beregu No. 9) Bilangan asli $n>1$ disebut \textit{bilangan menarik} jika memenuhi sifat: jika $p$ adalah pembagi prima dari $n$, maka $2p+1$ adalah pembagi dari $n$. Tentukan jumlah seluruh pembagi positif dari bilangan menarik terkecil.
+
+    % Jawaban: C (amc10 2021 B problem 12)
+    \item (AMC 10B 2021 No. 12) Misalkan $N = 34 \cdot 34 \cdot 63 \cdot 270$. Berapakah perbandingan jumlah pembagi-pembagi ganjil $N$ terhadap jumlah pembagi-pembagi genap $N$?
+
+    $\textbf{(A)} ~1 : 16 \qquad\textbf{(B)} ~1 : 15 \qquad\textbf{(C)} ~1 : 14 \qquad\textbf{(D)} ~1 : 8 \qquad\textbf{(E)} ~1 : 3$
+
+    % Jawaban: E (amc10 2020 A problem 15)
+    \item (AMC 10A 2020 No. 15) Sebuah pembagi bilangan asli dari $12!$ dipilih secara acak. Peluang bahwa pembagi yang dipilih adalah kuadrat sempurna dapat dinyatakan sebagai $\frac{m}{n}$, dengan $m$ dan $n$ bilangan-bilangan asli yang relatif prima. Berapakah $m+n$?
+
+    $\textbf{(A)}\ 3\qquad\textbf{(B)}\ 5\qquad\textbf{(C)}\ 12\qquad\textbf{(D)}\ 18\qquad\textbf{(E)}\ 23$
+
+    % Jawaban: 52 (jjmo preliminary 2023 nomor 1 isian singkat)
+    \item (JJMO Preliminary 2023 No. 1) Sebuah bilangan bulat positif disebut ``bilangan tahun ini'' jika memiliki tepat 6 pembagi positif dan jumlah digit-digitnya adalah 7. Sebagai contoh, 2023 adalah bilangan tahun ini. Tentukan bilangan tahun ini yang paling kecil.
+
+    % Jawaban: B (amc12 2021 Fall B problem 12)
+    \item (AMC 12Fall  2021 No. 12) Untuk $n$ sebuah bilangan asli, misalkan $f(n)$ adalah hasil bagi yang diperoleh ketika jumlah dari semua pembagi positif dari $n$ dibagi dengan $n.$ Sebagai contoh, \[f(14)=(1+2+7+14)\div 14=\frac{12}{7}\]
+    Berapakah $f(768)-f(384)?$
+
+    $\textbf{(A)}\ \frac{1}{768} \qquad\textbf{(B)}\ \frac{1}{192} \qquad\textbf{(C)}\ 1 \qquad\textbf{(D)}\
+    \frac{4}{3} \qquad\textbf{(E)}\ \frac{8}{3}$
+
+    % Jawaban: 231 (aime 2020 II problem 1)
+    \item (AIME II 2020 No. 1) Tentukan banyaknya pasangan terurut dari bilangan asli $(m,n)$ sedemikian sehingga ${m^2n = 20 ^{20}}$.
+\end{enumerate}
+
+\section{N7. Faktorial dan Koefisien Binomial}
+\begin{enumerate}[resume]
+    % Jawaban: 2035 (iwymic 2025 individual bagian a nomor 9 isian singkat)
+    \item (IWYMIC 2025 Individu A No. 9) Berapakah jumlah dari semua bilangan asli $n$ sehingga $n!$ memiliki tepat 100 angka nol di belakang?
+
+    % Jawaban: A (amc10 2020 B problem 19)
+    \item (AMC 10B 2020 No. 19) Dalam sebuah permainan kartu, seorang pemain dibagikan 10 kartu dari setumpuk 52 kartu berbeda. Banyaknya (tak terurut) tangan berbeda yang dapat dibagikan kepada pemain dapat ditulis sebagai $158A00A4AA0$. Berapakah digit $A$?
+
+    $\textbf{(A) } 2 \qquad\textbf{(B) } 3 \qquad\textbf{(C) } 4 \qquad\textbf{(D) } 6 \qquad\textbf{(E) } 7$
+\end{enumerate}
+
+\section{N8. Digit dan Representasi Basis}
+\begin{enumerate}[resume]
+    % Jawaban: B (amc10 2021 B problem 13)
+    \item (AMC 10B 2021 No. 13) Misalkan $n$ adalah bilangan asli dan $d$ adalah digit sedemikian rupa sehingga nilai bilangan $\underline{32d}$ dalam basis $n$ sama dengan $263$, dan nilai bilangan $\underline{324}$ dalam basis $n$ sama dengan nilai bilangan $\underline{11d1}$ dalam basis enam. Berapakah $n + d$?
+
+    $\textbf{(A)} ~10 \qquad\textbf{(B)} ~11 \qquad\textbf{(C)} ~13 \qquad\textbf{(D)} ~15 \qquad\textbf{(E)} ~16$
+
+    % Jawaban: 10046 (jjmo preliminary 2026 nomor 4 isian singkat)
+    \item (JJMO Preliminary 2026 No. 4) Bilangan bulat positif yang rata-rata nilai digit-digitnya bukan merupakan bilangan bulat disebut angka tidak utuh. Sebagai contoh, karena $2+0+2+6 = 10$ dan $10/4 = 2.5$ bukan bilangan bulat, $2026$ adalah angka tidak utuh. Tentukan nilai minimum yang mungkin untuk bilangan bulat positif $n$ sedemikian rupa sehingga $n, n+1, ..., n+7$ semuanya adalah angka tidak utuh.
+
+    % Jawaban: 93 (kjmo first round 2020 nomor 9 isian singkat)
+    \item (KJMO 2020 No. 9) Ketika semua bilangan tiga digit yang merupakan kelipatan $3$ didaftar, berapa kali digit $7$ muncul?
+
+    % Jawaban: 1195 (kjmo first round 2021 nomor 9 isian singkat)
+    \item (KJMO 2021 No. 9) Ketika semua bilangan empat digit yang merupakan kelipatan $4$ didaftar, berapa kali digit $4$ muncul?
+
+    % Jawaban: D (amc12 2021 Fall A problem 10)
+    \item (AMC 12Fall  2021 No. 10) Representasi basis sembilan dari bilangan $N$ adalah $27{,}006{,}000{,}052_{\text{nine}}.$ Berapakah sisa ketika $N$ dibagi $5?$
+
+    $\textbf{(A) } 0\qquad\textbf{(B) } 1\qquad\textbf{(C) } 2\qquad\textbf{(D) } 3\qquad\textbf{(E) }4$
+
+    % Jawaban: D (amc12 2024 A problem 11)
+    \item (AMC 12A 2024 No. 11) Ada tepat $K$ bilangan asli $b$ dengan $5 \leq b \leq 2024$ sehingga bilangan bulat basis-$b$ $2024_b$ habis dibagi $16$ (dengan $16$ dalam basis sepuluh). Berapakah jumlah digit-digit dari $K$?
+
+    $\textbf{(A) }16\qquad\textbf{(B) }17\qquad\textbf{(C) }18\qquad\textbf{(D) }20\qquad\textbf{(E) }21$
+
+    % Jawaban: 227 (aime 2022 I problem 2)
+    \item (AIME I 2022 No. 2) Tentukan bilangan asli tiga digit $\underline{a}\,\underline{b}\,\underline{c}$ yang representasinya dalam basis sembilan adalah $\underline{b}\,\underline{c}\,\underline{a}_{\,\text{sembilan}},$ dengan $a,$ $b,$ dan $c$ digit-digit (tidak harus berbeda).
+
+    % Jawaban: 151 (aime 2020 II problem 5)
+    \item (AIME II 2020 No. 5) Untuk setiap bilangan asli $n$, misalkan $f(n)$ jumlah digit-digit dalam representasi basis empat dari $n$ dan misalkan $g(n)$ jumlah digit-digit dalam representasi basis delapan dari $f(n)$. Sebagai contoh, $f(2020) = f(133210_{\text{4}}) = 10 = 12_{\text{8}}$, dan $g(2020) = \text{jumlah digit dari }12_{\text{8}} = 3$. Misalkan $N$ nilai terkecil dari $n$ sedemikian sehingga representasi basis enam belas dari $g(n)$ tidak dapat dinyatakan hanya menggunakan digit-digit $0$ hingga $9$. Tentukan sisa pembagian jika $N$ dibagi $1000$.
+\end{enumerate}
+
+\section{N9. Floor Function dalam Teori Bilangan}
+\begin{enumerate}[resume]
+    % Jawaban: 67 (iwymic 2025 team nomor 4 isian singkat)
+    \item (IWYMIC 2025 Beregu No. 4) Untuk sebarang bilangan real $x$, misalkan $[x]$ menyatakan bilangan bulat terbesar yang kurang dari atau sama dengan $x$, dan misalkan $\{x\}=x-[x]$. Kini, tinjaulah semua tripel berurutan dari bilangan asli $(n,p,q)$ yang memenuhi $q>p>3$, $n\le2025$, dan
+    \[\left\{\frac{n}{2}\right\}+\left\{\frac{n}{3}\right\}+\left\{\frac{n}{p}\right\}+\left\{\frac{n}{q}\right\}=3.\]
+    Dari semua tripel berurutan yang mencapai nilai minimum yang mungkin untuk $p+q$, ada berapa banyak nilai $n$ yang mungkin?
+
+    % Jawaban: 169 (kjmo first round 2020 nomor 8 isian singkat)
+    \item (KJMO 2020 No. 8) Tentukan sisa pembagian nilai dari pernyataan berikut oleh $1000$. (Di sini, $[a]$ adalah bilangan bulat terbesar yang tidak melebihi $a$.)
+        \[\left[\frac{1^2}{12}\right] + \left[\frac{2^2}{12}\right] + \left[\frac{3^2}{12}\right] + \cdots + \left[\frac{99^2}{12}\right] + \left[\frac{100^2}{12}\right]\]
+\end{enumerate}
+
+\section{N10. Polinomial atas Bilangan Bulat}
+\begin{enumerate}[resume]
+    % Jawaban: 8 (kjmo first round 2021 nomor 2 isian singkat)
+    \item (KJMO 2021 No. 2) Tentukan banyaknya polinomial kuadrat $f(x) = x^2 + ax + b$ berkoefisien bilangan bulat yang memenuhi kondisi berikut.
+
+        (Syarat) Untuk setiap bilangan asli $n$, $0 \le f(2n+1) - 2f(n) - 2f(n-1) \le 4n+3$.
+
+    % Jawaban: 560 (kjmo first round 2020 nomor 4 isian singkat)
+    \item (KJMO 2020 No. 4) Tentukan banyaknya polinomial kuadrat $f(x)$ berkoefisien bilangan bulat yang memenuhi semua kondisi berikut.
+        \[f(-5) = -5, \quad f(11) = 11, \quad f(18)\text{ adalah bilangan asli lima digit}\]
+\end{enumerate}
+
+\section{N17. Persamaan Fungsional atas Bilangan Asli}
+\begin{enumerate}[resume]
+    % Jawaban: 9 (kjmo first round 2021 nomor 12 isian singkat)
+    \item (KJMO 2021 No. 12) Fungsi $f$ yang didefinisikan pada bilangan asli memenuhi $f(1) = 1$, $f(2) = 2$, dan kedua kondisi berikut untuk setiap bilangan asli $n$.
+
+        (i) $f(3n) = f(n)$
+
+        (ii) $f(3n+2) = f(3n+1) = f(3n) + 1$
+
+        Tentukan nilai terbesar di antara nilai-nilai $f(1)$, $f(2)$, $f(3)$, $\dots$, $f(10000)$.
+\end{enumerate}
+
+\section{N18. FPB dan KPK}
+\begin{enumerate}[resume]
+    % Jawaban: B (amc10 2020 A problem 9)
+    \item (AMC 10A 2020 No. 9) Satu bagian bangku pada sebuah acara sekolah dapat memuat $7$ orang dewasa atau $11$ anak-anak. Ketika $N$ bagian bangku disambung ujung ke ujung, sejumlah orang dewasa dan anak-anak yang sama banyaknya duduk bersama akan menempati seluruh ruang bangku. Berapakah nilai bilangan asli terkecil yang mungkin dari $N$?
+
+    $\textbf{(A) } 9 \qquad \textbf{(B) } 18 \qquad \textbf{(C) } 27 \qquad \textbf{(D) } 36 \qquad \textbf{(E) } 77$
+
+    % Jawaban: E (amc10 2023 B problem 18)
+    \item (AMC 10B 2023 No. 18) Misalkan $a$, $b$, dan $c$ adalah bilangan-bilangan asli sedemikian rupa sehingga
+    \[\dfrac{a}{14}+\dfrac{b}{15}=\dfrac{c}{210}.\]
+    Manakah dari pernyataan-pernyataan berikut yang pastinya benar?
+
+    I. Jika $\gcd(a,14)=1$ atau $\gcd(b,15)=1$ atau keduanya, maka $\gcd(c,210)=1$.
+
+    II. Jika $\gcd(c,210)=1$, maka $\gcd(a,14)=1$ atau $\gcd(b,15)=1$ atau keduanya.
+
+    III. $\gcd(c,210)=1$ jika dan hanya jika $\gcd(a,14)=\gcd(b,15)=1$.
+
+    $\textbf{(A)}~\text{I, II, dan III}\qquad\textbf{(B)}~\text{hanya I}\qquad\textbf{(C)}~\text{hanya I dan II}\qquad\textbf{(D)}~\text{hanya III}\qquad\textbf{(E)}~\text{hanya II dan III}$
+
+    % Jawaban: 675 (jjmo preliminary 2025 nomor 1 isian singkat)
+    \item (JJMO Preliminary 2025 No. 1) Ketika bilangan bulat positif $m, n$ memenuhi $m+n=2025$, tentukan nilai maksimum yang mungkin untuk faktor persekutuan terbesar dari $m$ dan $n$.
+
+    % Jawaban: 1182 (jjmo preliminary 2026 nomor 10 isian singkat)
+    \item (JJMO Preliminary 2026 No. 10) Dua bilangan bulat berbeda antara $1$ dan $2026$ inklusif ditulis di papan tulis, dan operasi berikut dilakukan $999$ kali.
+        \begin{itemize}
+            \item Misalkan $x$ dan $y$ adalah dua bilangan yang tertulis di papan tulis, dan misalkan $l$ dan $g$ berturut-turut adalah kelipatan persekutuan terkecil dan faktor persekutuan terbesar dari $x$ dan $y$. Hapus $x$ dan $y$ dari papan tulis, lalu tulis $l+g$ dan $l-g$ satu per satu.
+        \end{itemize}
+        Ada berapa banyak kemungkinan nilai untuk faktor persekutuan terbesar dari dua bilangan yang tertulis di papan tulis ketika seluruh operasi selesai?
+
+    % Jawaban: 40000 (kjmo first round 2021 nomor 6 isian singkat)
+    \item (KJMO 2021 No. 6) Tentukan jumlah dari semua bilangan asli yang tidak lebih dari $1000$ yang FPB-nya dengan $1000$ adalah $5$.
+
+    % Jawaban: B (amc12 2021 Fall B problem 16)
+    \item (AMC 12Fall  2021 No. 16) Misalkan $a$, $b$, $c$ adalah bilangan-bilangan asli sehingga \[a+b+c=23\] dan \[\gcd(a,b)+\gcd(b,c)+\gcd(c,a)=9.\] Berapakah jumlah dari semua nilai berbeda yang mungkin dari $a^2+b^2+c^2$?
+
+    $\textbf{(A)}\: 259\qquad\textbf{(B)} \: 438\qquad\textbf{(C)} \: 516\qquad\textbf{(D)} \: 625\qquad\textbf{(E)} \: 687$
+
+    % Jawaban: 719 (aime 2023 II problem 5)
+    \item (AIME II 2023 No. 5) Misalkan $S$ himpunan semua bilangan rasional positif $r$ sedemikian sehingga ketika dua bilangan $r$ dan $55r$ ditulis sebagai pecahan dalam suku terendah, jumlah pembilang dan penyebut dari satu pecahan sama dengan jumlah pembilang dan penyebut dari pecahan lainnya. Jumlah semua elemen dari $S$ dapat dinyatakan dalam bentuk $\frac{p}{q},$ dengan $p$ dan $q$ bilangan asli yang relatif prima. Tentukan $p+q.$
+\end{enumerate}
+
+\end{document}
