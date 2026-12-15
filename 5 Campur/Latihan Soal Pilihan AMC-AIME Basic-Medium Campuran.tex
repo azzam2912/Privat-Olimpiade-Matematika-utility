@@ -1,0 +1,233 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,intersections,angles,quotes,patterns}
+
+\begin{document}
+
+\title{Latihan Soal Pilihan AMC dan AIME Basic-Medium Campuran}
+\maketitle
+
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+
+\newpage
+
+\section{Aljabar}
+
+\begin{enumerate}
+    % Jawaban: D (amc12 2015 A problem 14)
+    \item (AMC 12A 2015 No. 14) Berapakah nilai $a$ yang memenuhi $\frac{1}{\log_2 a} + \frac{1}{\log_3 a} + \frac{1}{\log_4 a} = 1$?
+
+    $\textbf{(A)}\ 9\qquad\textbf{(B)}\ 12\qquad\textbf{(C)}\ 18\qquad\textbf{(D)}\ 24\qquad\textbf{(E)}\ 36$
+
+    % Jawaban: E (amc12 2014 B problem 16)
+    \item (AMC 12B 2014 No. 16) Misalkan $P$ polinomial kubik dengan $P(0) = k$, $P(1) = 2k$, dan $P(-1) = 3k$. Berapakah $P(2) + P(-2)$?
+
+    $\textbf{(A)}\ 0\qquad\textbf{(B)}\ k\qquad\textbf{(C)}\ 6k\qquad\textbf{(D)}\ 7k\qquad\textbf{(E)}\ 14k$
+
+    % Jawaban: B (amc12 2014 B problem 20)
+    \item (AMC 12B 2014 No. 20) Untuk berapa banyak bilangan bulat positif $x$ berlaku $\log_{10}(x-40) + \log_{10}(60-x) < 2$?
+
+    $\textbf{(A)}\ 10\qquad\textbf{(B)}\ 18\qquad\textbf{(C)}\ 19\qquad\textbf{(D)}\ 20\qquad\textbf{(E)}\ \text{tak berhingga banyaknya}$
+
+    % Jawaban: C (amc12 2015 A problem 18)
+    \item (AMC 12A 2015 No. 18) Nol-nol dari fungsi $f(x) = x^2-ax+2a$ adalah bilangan bulat. Berapakah jumlah semua nilai $a$ yang mungkin?
+
+    $\textbf{(A)}\ 7\qquad\textbf{(B)}\ 8\qquad\textbf{(C)}\ 16\qquad\textbf{(D)}\ 17\qquad\textbf{(E)}\ 18$
+
+    % Jawaban: D (amc12 2017 A problem 17)
+    \item (AMC 12A 2017 No. 17) Ada $24$ bilangan kompleks berbeda $z$ dengan $z^{24}=1$. Untuk berapa banyak di antaranya $z^6$ merupakan bilangan real?
+
+    $\textbf{(A)}\ 0\qquad\textbf{(B)}\ 4\qquad\textbf{(C)}\ 6\qquad\textbf{(D)}\ 12\qquad\textbf{(E)}\ 24$
+
+    % Jawaban: D (amc12 2017 B problem 12)
+    \item (AMC 12B 2017 No. 12) Berapakah jumlah akar-akar $z^{12}=64$ yang bagian realnya positif?
+
+    $\textbf{(A)}\ 2\qquad\textbf{(B)}\ 4\qquad\textbf{(C)}\ \sqrt{2}+2\sqrt{3}\qquad\textbf{(D)}\ 2\sqrt{2}+\sqrt{6}\qquad\textbf{(E)}\ (1+\sqrt{3}) + (1+\sqrt{3})i$
+
+    % Jawaban: B (amc12 2018 B problem 18)
+    \item (AMC 12B 2018 No. 18) Fungsi $f$ didefinisikan secara rekursif dengan $f(1)=f(2)=1$ dan \[f(n)=f(n-1)-f(n-2)+n\] untuk semua bilangan bulat $n \geq 3$. Berapakah $f(2018)$?
+
+    $\textbf{(A)}\ 2016\qquad\textbf{(B)}\ 2017\qquad\textbf{(C)}\ 2018\qquad\textbf{(D)}\ 2019\qquad\textbf{(E)}\ 2020$
+
+    % Jawaban: E (amc12 2014 B problem 11)
+    \item (AMC 12B 2014 No. 11) Suatu daftar berisi $11$ bilangan bulat positif memiliki rata-rata $10$, median $9$, dan modus tunggal $8$. Berapakah nilai terbesar yang mungkin dari suatu bilangan dalam daftar?
+
+    $\textbf{(A)}\ 24\qquad\textbf{(B)}\ 30\qquad\textbf{(C)}\ 31\qquad\textbf{(D)}\ 33\qquad\textbf{(E)}\ 35$
+
+    % Jawaban: C (amc12 2018 A problem 10)
+    \item (AMC 12A 2018 No. 10) Ada berapa banyak pasangan terurut bilangan real $(x,y)$ yang memenuhi sistem persamaan berikut?
+    \begin{align*}
+    x+3y&=3 \\
+    \big||x|-|y|\big|&=1
+    \end{align*}
+
+    $\textbf{(A)}\ 1\qquad\textbf{(B)}\ 2\qquad\textbf{(C)}\ 3\qquad\textbf{(D)}\ 4\qquad\textbf{(E)}\ 8$
+
+    % Jawaban: B (amc12 2019 A problem 12)
+    \item (AMC 12A 2019 No. 12) Bilangan real positif $x \neq 1$ dan $y \neq 1$ memenuhi $\log_2 x = \log_y 16$ dan $xy = 64$. Berapakah $(\log_2 \tfrac{x}{y})^2$?
+
+    $\textbf{(A)}\ \frac{25}{2}\qquad\textbf{(B)}\ 20\qquad\textbf{(C)}\ \frac{45}{2}\qquad\textbf{(D)}\ 25\qquad\textbf{(E)}\ 32$
+
+    % Jawaban: C (amc12 2014 A problem 14)
+    \item (AMC 12A 2014 No. 14) Misalkan $a<b<c$ tiga bilangan bulat sehingga $a,b,c$ barisan aritmetika dan $a,c,b$ barisan geometri. Berapakah nilai terkecil yang mungkin dari $c$?
+
+    $\textbf{(A)}\ -2\qquad\textbf{(B)}\ 1\qquad\textbf{(C)}\ 2\qquad\textbf{(D)}\ 4\qquad\textbf{(E)}\ 6$
+
+    % Jawaban: D (amc12 2015 B problem 12)
+    \item (AMC 12B 2015 No. 12) Misalkan $a$, $b$, dan $c$ tiga bilangan satu digit yang berbeda. Berapakah nilai maksimum dari jumlah akar-akar persamaan $(x-a)(x-b)+(x-b)(x-c)=0$?
+
+    $\textbf{(A)}\ 15\qquad\textbf{(B)}\ 15{,}5\qquad\textbf{(C)}\ 16\qquad\textbf{(D)}\ 16{,}5\qquad\textbf{(E)}\ 17$
+
+    % Jawaban: D (amc12 2018 B problem 10)
+    \item (AMC 12B 2018 No. 10) Suatu daftar berisi $2018$ bilangan bulat positif memiliki modus tunggal yang muncul tepat $10$ kali. Berapakah banyaknya nilai berbeda paling sedikit yang dapat muncul dalam daftar?
+
+    $\textbf{(A)}\ 202\qquad\textbf{(B)}\ 223\qquad\textbf{(C)}\ 224\qquad\textbf{(D)}\ 225\qquad\textbf{(E)}\ 234$
+
+    % Jawaban: E (amc12 2016 B problem 14)
+    \item (AMC 12B 2016 No. 14) Jumlah suatu deret geometri tak hingga adalah bilangan positif $S$, dan suku keduanya adalah $1$. Berapakah nilai terkecil yang mungkin dari $S$?
+
+    $\textbf{(A)}\ \frac{1+\sqrt{5}}{2}\qquad\textbf{(B)}\ 2\qquad\textbf{(C)}\ \sqrt{5}\qquad\textbf{(D)}\ 3\qquad\textbf{(E)}\ 4$
+
+    % Jawaban: B (amc12 2013 A problem 14)
+    \item (AMC 12A 2013 No. 14) Barisan $\log_{12} 162$, $\log_{12} x$, $\log_{12} y$, $\log_{12} z$, $\log_{12} 1250$ merupakan barisan aritmetika. Berapakah $x$?
+
+    $\textbf{(A)}\ 125\sqrt{3}\qquad\textbf{(B)}\ 270\qquad\textbf{(C)}\ 162\sqrt{5}\qquad\textbf{(D)}\ 434\qquad\textbf{(E)}\ 225\sqrt{6}$
+% lanjut: soal-soal AIME dalam daftar yang sama
+    % Jawaban: 192 (aime 2011 I problem 9)
+    \item (AIME I 2011 No. 9) Misalkan $x$ pada selang $[0,\pi/2]$ dan $\log_{24 \sin x} (24 \cos x) = \frac{3}{2}$. Tentukan $24 \cot^2 x$.
+
+    % Jawaban: 002 (aime 2014 I problem 9)
+    \item (AIME I 2014 No. 9) Misalkan $x_1 < x_2 < x_3$ tiga akar real dari persamaan $\sqrt{2014}\, x^3 - 4029x^2 + 2 = 0$. Tentukan $x_2(x_1+x_3)$.
+
+    % Jawaban: 021 (aime 2014 II problem 7)
+    \item (AIME II 2014 No. 7) Misalkan $f(x)=(x^2+3x+2)^{\cos(\pi x)}$. Tentukan jumlah semua bilangan bulat positif $n$ sehingga $\left|\sum_{k=1}^n \log_{10} f(k)\right|=1$.
+
+    % Jawaban: 542 (aime 2011 II problem 5)
+    \item (AIME II 2011 No. 5) Jumlah $2011$ suku pertama suatu barisan geometri adalah $200$. Jumlah $4022$ suku pertamanya adalah $380$. Tentukan jumlah $6033$ suku pertamanya.
+
+    % Jawaban: 501 (aime 2017 II problem 7)
+    \item (AIME II 2017 No. 7) Tentukan banyaknya nilai $k$ bulat pada selang tertutup $[-500,500]$ sehingga persamaan $\log(kx)=2\log(x+2)$ memiliki tepat satu penyelesaian real.
+
+    % Jawaban: 420 (aime 2014 II problem 5)
+    \item (AIME II 2014 No. 5) Bilangan real $r$ dan $s$ adalah akar-akar dari $p(x)=x^3+ax+b$, sedangkan $r+4$ dan $s-3$ adalah akar-akar dari $q(x)=x^3+ax+b+240$. Tentukan jumlah semua nilai $|b|$ yang mungkin.
+
+    % Jawaban: 036 (aime 2014 I problem 6)
+    \item (AIME I 2014 No. 6) Grafik $y = 3(x-h)^2 + j$ dan $y = 2(x-h)^2 + k$ memiliki perpotongan sumbu-$y$ berturut-turut $2013$ dan $2014$, dan masing-masing grafik memiliki dua perpotongan sumbu-$x$ berupa bilangan bulat positif. Tentukan $h$.
+
+    % Jawaban: 098 (aime 2013 I problem 5)
+    \item (AIME I 2013 No. 5) Akar real dari persamaan $8x^3-3x^2-3x-1=0$ dapat ditulis sebagai $\frac{\sqrt[3]{a}+\sqrt[3]{b}+1}{c}$, dengan $a$, $b$, dan $c$ bilangan bulat positif. Tentukan $a+b+c$.
+
+    % Jawaban: 067 (aime 2019 I problem 8)
+    \item (AIME I 2019 No. 8) Misalkan $x$ bilangan real sehingga $\sin^{10} x + \cos^{10} x = \frac{11}{36}$. Maka $\sin^{12} x + \cos^{12} x = \frac{m}{n}$ dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+
+    % Jawaban: 791 (aime 2017 II problem 5)
+    \item (AIME II 2017 No. 5) Suatu himpunan memuat empat bilangan. Enam jumlah berpasangan dari anggota-anggota berbeda, tanpa urutan tertentu, adalah $189$, $320$, $287$, $234$, $x$, dan $y$. Tentukan nilai terbesar yang mungkin dari $x+y$.
+\end{enumerate}
+
+\section{Teori Bilangan}
+
+\begin{enumerate}[resume]
+    % Jawaban: D (amc12 2011 B problem 15)
+    \item (AMC 12B 2011 No. 15) Ada berapa banyak bilangan bulat positif dua digit yang merupakan faktor dari $2^{24}-1$?
+
+    $\textbf{(A)}\ 4\qquad\textbf{(B)}\ 8\qquad\textbf{(C)}\ 10\qquad\textbf{(D)}\ 12\qquad\textbf{(E)}\ 14$
+
+    % Jawaban: E (amc12 2015 A problem 10)
+    \item (AMC 12A 2015 No. 10) Bilangan bulat $x$ dan $y$ dengan $x>y>0$ memenuhi $x+y+xy=80$. Berapakah $x$?
+
+    $\textbf{(A)}\ 8\qquad\textbf{(B)}\ 10\qquad\textbf{(C)}\ 15\qquad\textbf{(D)}\ 18\qquad\textbf{(E)}\ 26$
+
+    % Jawaban: E (amc12 2016 B problem 16)
+    \item (AMC 12B 2016 No. 16) Dalam berapa banyak cara $345$ dapat ditulis sebagai jumlah dari barisan naik yang terdiri dari dua atau lebih bilangan bulat positif berurutan?
+
+    $\textbf{(A)}\ 1\qquad\textbf{(B)}\ 3\qquad\textbf{(C)}\ 5\qquad\textbf{(D)}\ 6\qquad\textbf{(E)}\ 7$
+
+    % Jawaban: C (amc12 2019 B problem 14)
+    \item (AMC 12B 2019 No. 14) Misalkan $S$ himpunan semua pembagi bulat positif dari $100000$. Ada berapa banyak bilangan yang merupakan hasil kali dari dua anggota berbeda dari $S$?
+
+    $\textbf{(A)}\ 98\qquad\textbf{(B)}\ 100\qquad\textbf{(C)}\ 117\qquad\textbf{(D)}\ 119\qquad\textbf{(E)}\ 121$
+
+    % Jawaban: A (amc12 2018 B problem 17)
+    \item (AMC 12B 2018 No. 17) Misalkan $p$ dan $q$ bilangan bulat positif sehingga \[\frac{5}{9} < \frac{p}{q} < \frac{4}{7}\] dan $q$ sekecil mungkin. Berapakah $q-p$?
+
+    $\textbf{(A)}\ 7\qquad\textbf{(B)}\ 11\qquad\textbf{(C)}\ 13\qquad\textbf{(D)}\ 17\qquad\textbf{(E)}\ 19$
+
+    % Jawaban: C (amc12 2015 A problem 15)
+    \item (AMC 12A 2015 No. 15) Berapakah banyaknya digit minimum di sebelah kanan koma desimal yang diperlukan untuk menyatakan pecahan $\frac{123456789}{2^{26}\cdot 5^4}$ sebagai desimal?
+
+    $\textbf{(A)}\ 4\qquad\textbf{(B)}\ 22\qquad\textbf{(C)}\ 26\qquad\textbf{(D)}\ 30\qquad\textbf{(E)}\ 104$
+
+    % Jawaban: C (amc12 2012 B problem 11)
+    \item (AMC 12B 2012 No. 11) Pada persamaan di bawah, $A$ dan $B$ bilangan bulat positif berurutan, dan $A$, $B$, serta $A+B$ menyatakan basis bilangan: \[132_A+43_B=69_{A+B}.\] Berapakah $A+B$?
+
+    $\textbf{(A)}\ 9\qquad\textbf{(B)}\ 11\qquad\textbf{(C)}\ 13\qquad\textbf{(D)}\ 15\qquad\textbf{(E)}\ 17$
+
+    % Jawaban: C (amc12 2014 B problem 15)
+    \item (AMC 12B 2014 No. 15) Ketika $p = \sum_{k=1}^{6} k \ln k$, bilangan $e^p$ merupakan bilangan bulat. Berapakah pangkat terbesar dari $2$ yang merupakan faktor dari $e^p$?
+
+    $\textbf{(A)}\ 2^{12}\qquad\textbf{(B)}\ 2^{14}\qquad\textbf{(C)}\ 2^{16}\qquad\textbf{(D)}\ 2^{18}\qquad\textbf{(E)}\ 2^{20}$
+
+    % Jawaban: D (amc12 2019 A problem 11)
+    \item (AMC 12A 2019 No. 11) Untuk suatu bilangan bulat positif $k$, representasi basis-$k$ berulang dari pecahan (basis sepuluh) $\frac{7}{51}$ adalah $0.\overline{23}_k = 0.232323\ldots_k$. Berapakah $k$?
+
+    $\textbf{(A)}\ 13\qquad\textbf{(B)}\ 14\qquad\textbf{(C)}\ 15\qquad\textbf{(D)}\ 16\qquad\textbf{(E)}\ 17$
+
+    % Jawaban: D (amc12 2014 A problem 16)
+    \item (AMC 12A 2014 No. 16) Hasil kali $(8)(888\ldots 8)$, dengan faktor kedua memiliki $k$ digit, adalah bilangan bulat yang jumlah digit-digitnya $1000$. Berapakah $k$?
+
+    $\textbf{(A)}\ 901\qquad\textbf{(B)}\ 911\qquad\textbf{(C)}\ 919\qquad\textbf{(D)}\ 991\qquad\textbf{(E)}\ 999$
+
+    % Jawaban: B (amc12 2014 A problem 15)
+    \item (AMC 12A 2014 No. 15) Palindrom lima digit adalah bilangan bulat positif dengan digit-digit $abcba$, dengan $a$ bukan nol. Misalkan $S$ jumlah semua palindrom lima digit. Berapakah jumlah digit-digit dari $S$?
+
+    $\textbf{(A)}\ 9\qquad\textbf{(B)}\ 18\qquad\textbf{(C)}\ 27\qquad\textbf{(D)}\ 36\qquad\textbf{(E)}\ 45$
+
+    % Jawaban: D (amc12 2016 A problem 18)
+    \item (AMC 12A 2016 No. 18) Untuk suatu bilangan bulat positif $n$, bilangan $110n^3$ memiliki $110$ pembagi bulat positif, termasuk $1$ dan $110n^3$ sendiri. Ada berapa banyak pembagi bulat positif dari bilangan $81n^4$?
+
+    $\textbf{(A)}\ 110\qquad\textbf{(B)}\ 191\qquad\textbf{(C)}\ 261\qquad\textbf{(D)}\ 325\qquad\textbf{(E)}\ 425$
+
+    % Jawaban: D (amc12 2017 A problem 18)
+    \item (AMC 12A 2017 No. 18) Misalkan $S(n)$ menyatakan jumlah digit-digit dari bilangan bulat positif $n$. Sebagai contoh, $S(1507)=13$. Untuk suatu bilangan bulat positif $n$ tertentu, $S(n)=1274$. Manakah berikut ini yang mungkin merupakan nilai dari $S(n+1)$?
+
+    $\textbf{(A)}\ 1\qquad\textbf{(B)}\ 3\qquad\textbf{(C)}\ 12\qquad\textbf{(D)}\ 1239\qquad\textbf{(E)}\ 1265$
+% lanjut: soal-soal AIME dalam daftar yang sama
+    % Jawaban: 195 (aime 2017 II problem 6)
+    \item (AIME II 2017 No. 6) Tentukan jumlah semua bilangan bulat positif $n$ sehingga $\sqrt{n^2+85n+2017}$ merupakan bilangan bulat.
+
+    % Jawaban: 222 (aime 2017 II problem 4)
+    \item (AIME II 2017 No. 4) Tentukan banyaknya bilangan bulat positif yang kurang dari atau sama dengan $2017$ yang representasi basis tiganya tidak memuat digit $0$.
+
+    % Jawaban: 695 (aime 2015 I problem 8)
+    \item (AIME I 2015 No. 8) Untuk bilangan bulat positif $n$, misalkan $s(n)$ menyatakan jumlah digit-digit dari $n$. Tentukan bilangan bulat positif terkecil yang memenuhi $s(n) = s(n+864) = 20$.
+
+    % Jawaban: 282 (aime 2013 II problem 6)
+    \item (AIME II 2013 No. 6) Tentukan bilangan bulat positif terkecil $N$ sehingga himpunan $1000$ bilangan bulat berurutan yang diawali dengan $1000\cdot N$ tidak memuat kuadrat dari bilangan bulat.
+
+    % Jawaban: 045 (aime 2017 I problem 9)
+    \item (AIME I 2017 No. 9) Misalkan $a_{10} = 10$, dan untuk setiap bilangan bulat positif $n > 10$ misalkan $a_n = 100a_{n-1} + n$. Tentukan $n > 10$ terkecil sehingga $a_n$ merupakan kelipatan $99$.
+
+    % Jawaban: 134 (aime 2017 II problem 8)
+    \item (AIME II 2017 No. 8) Tentukan banyaknya bilangan bulat positif $n$ yang kurang dari $2017$ sehingga \[1+n+\frac{n^2}{2!}+\frac{n^3}{3!}+\frac{n^4}{4!}+\frac{n^5}{5!}+\frac{n^6}{6!}\] merupakan bilangan bulat.
+
+    % Jawaban: 540 (aime 2019 I problem 9)
+    \item (AIME I 2019 No. 9) Misalkan $\tau(n)$ menyatakan banyaknya pembagi bulat positif dari $n$. Tentukan jumlah dari enam bilangan bulat positif $n$ terkecil yang merupakan penyelesaian dari $\tau(n) + \tau(n+1) = 7$.
+
+    % Jawaban: 016 (aime 2011 I problem 7)
+    \item (AIME I 2011 No. 7) Tentukan banyaknya bilangan bulat positif $m$ sehingga ada bilangan bulat tak negatif $x_0, x_1, \ldots, x_{2011}$ dengan \[m^{x_0} = \sum_{k=1}^{2011} m^{x_k}.\]
+
+    % Jawaban: 937 (aime 2014 I problem 8)
+    \item (AIME I 2014 No. 8) Bilangan bulat positif $N$ dan $N^2$ keduanya berakhiran dengan barisan empat digit $abcd$ yang sama ketika ditulis dalam basis $10$, dengan digit $a$ bukan nol. Tentukan bilangan tiga digit $abc$.
+
+    % Jawaban: 728 (aime 2016 II problem 8)
+    \item (AIME II 2016 No. 8) Tentukan banyaknya himpunan $\{a,b,c\}$ dari tiga bilangan bulat positif berbeda dengan sifat bahwa hasil kali $a$, $b$, dan $c$ sama dengan hasil kali $11$, $21$, $31$, $41$, $51$, dan $61$.
+
+    % Jawaban: 032 (aime 2012 II problem 7)
+    \item (AIME II 2012 No. 7) Misalkan $S$ barisan naik dari bilangan bulat positif yang representasi binernya memiliki tepat $8$ buah angka $1$. Misalkan $N$ bilangan ke-$1000$ dalam $S$. Tentukan sisa pembagian $N$ oleh $1000$.
+
+    % Jawaban: 447 (aime 2014 II problem 4)
+    \item (AIME II 2014 No. 4) Desimal berulang $0.\overline{ab}$ dan $0.\overline{abc}$ memenuhi \[0.\overline{ab} + 0.\overline{abc} = \frac{33}{37},\] dengan $a$, $b$, dan $c$ digit-digit (tidak harus berbeda). Tentukan bilangan tiga digit $abc$.
+\end{enumerate}
+
+\end{document}
