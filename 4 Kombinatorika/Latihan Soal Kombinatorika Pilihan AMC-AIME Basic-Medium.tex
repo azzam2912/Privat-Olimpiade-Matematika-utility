@@ -1,0 +1,117 @@
+\documentclass[12pt, letterpaper]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,intersections,angles,quotes,patterns}
+
+\begin{document}
+
+\title{Latihan Soal Kombinatorika Pilihan AMC-AIME Basic-Medium}
+% \maketitle
+
+\begin{enumerate}
+    % Jawaban: A (amc12 2018 B problem 15)
+    \item (AMC 12B 2018 No. 15) Ada berapa banyak bilangan bulat positif ganjil tiga digit yang habis dibagi $3$ tetapi tidak memuat digit $3$?
+
+    $\textbf{(A)}\ 96\qquad\textbf{(B)}\ 97\qquad\textbf{(C)}\ 98\qquad\textbf{(D)}\ 102\qquad\textbf{(E)}\ 120$
+
+    % Jawaban: E (amc12 2012 B problem 12)
+    \item (AMC 12B 2012 No. 12) Ada berapa banyak barisan nol dan satu sepanjang $20$ yang semua nolnya berurutan, atau semua satunya berurutan, atau keduanya?
+
+    $\textbf{(A)}\ 190\qquad\textbf{(B)}\ 192\qquad\textbf{(C)}\ 211\qquad\textbf{(D)}\ 380\qquad\textbf{(E)}\ 382$
+
+    % Jawaban: B (amc12 2012 A problem 17)
+    \item (AMC 12A 2012 No. 17) Misalkan $S$ himpunan bagian dari $\{1,2,3,\ldots,30\}$ dengan sifat bahwa tidak ada pasangan anggota berbeda di $S$ yang jumlahnya habis dibagi $5$. Berapakah ukuran terbesar yang mungkin dari $S$?
+
+    $\textbf{(A)}\ 10\qquad\textbf{(B)}\ 13\qquad\textbf{(C)}\ 15\qquad\textbf{(D)}\ 16\qquad\textbf{(E)}\ 18$
+
+    % Jawaban: E (amc12 2019 A problem 13)
+    \item (AMC 12A 2019 No. 13) Ada berapa banyak cara mengecat masing-masing bilangan bulat $2, 3, \ldots, 9$ dengan warna merah, hijau, atau biru sehingga setiap bilangan memiliki warna berbeda dari setiap pembagi sejatinya?
+
+    $\textbf{(A)}\ 144\qquad\textbf{(B)}\ 216\qquad\textbf{(C)}\ 256\qquad\textbf{(D)}\ 384\qquad\textbf{(E)}\ 432$
+
+    % Jawaban: C (amc12 2017 A problem 14)
+    \item (AMC 12A 2017 No. 14) Alice tidak mau duduk di sebelah Bob maupun Carla. Derek tidak mau duduk di sebelah Eric. Ada berapa banyak cara mereka berlima duduk pada sebaris $5$ kursi dengan syarat-syarat ini?
+
+    $\textbf{(A)}\ 12\qquad\textbf{(B)}\ 16\qquad\textbf{(C)}\ 28\qquad\textbf{(D)}\ 32\qquad\textbf{(E)}\ 40$
+
+    % Jawaban: D (amc12 2015 B problem 17)
+    \item (AMC 12B 2015 No. 17) Sebuah koin tidak seimbang mendarat sisi gambar dengan peluang $\frac14$. Ketika dilempar $n$ kali, peluang muncul tepat dua gambar sama dengan peluang muncul tepat tiga gambar. Berapakah nilai $n$?
+
+    $\textbf{(A)}\ 5\qquad\textbf{(B)}\ 8\qquad\textbf{(C)}\ 10\qquad\textbf{(D)}\ 11\qquad\textbf{(E)}\ 13$
+
+    % Jawaban: D (amc12 2016 B problem 11)
+    \item (AMC 12B 2016 No. 11) Ada berapa banyak persegi yang sisi-sisinya sejajar sumbu-sumbu dan titik-titik sudutnya berkoordinat bulat yang terletak seluruhnya di dalam daerah yang dibatasi oleh garis $y=\pi x$, garis $y=-0{,}1$, dan garis $x=5{,}1$?
+
+    $\textbf{(A)}\ 30\qquad\textbf{(B)}\ 41\qquad\textbf{(C)}\ 45\qquad\textbf{(D)}\ 50\qquad\textbf{(E)}\ 57$
+
+    % Jawaban: C (amc12 2018 A problem 12)
+    \item (AMC 12A 2018 No. 12) Misalkan $S$ himpunan berisi $6$ bilangan bulat yang diambil dari $\{1,2,\ldots,12\}$ dengan sifat bahwa jika $a$ dan $b$ anggota $S$ dengan $a<b$, maka $b$ bukan kelipatan dari $a$. Berapakah nilai terkecil yang mungkin dari suatu anggota $S$?
+
+    $\textbf{(A)}\ 2\qquad\textbf{(B)}\ 3\qquad\textbf{(C)}\ 4\qquad\textbf{(D)}\ 5\qquad\textbf{(E)}\ 7$
+
+    % Jawaban: C (amc12 2011 A problem 16)
+    \item (AMC 12A 2011 No. 16) Setiap titik sudut dari poligon cembung $ABCDE$ akan diberi warna. Ada $6$ warna yang dapat dipilih, dan ujung-ujung setiap diagonal harus memiliki warna berbeda. Ada berapa banyak pewarnaan yang mungkin?
+
+    $\textbf{(A)}\ 2520\qquad\textbf{(B)}\ 2880\qquad\textbf{(C)}\ 3120\qquad\textbf{(D)}\ 3250\qquad\textbf{(E)}\ 3750$
+
+    % Jawaban: B (amc12 2012 B problem 18)
+    \item (AMC 12B 2012 No. 18) Misalkan $(a_1,a_2,\ldots,a_{10})$ suatu daftar berisi $10$ bilangan bulat positif pertama sehingga untuk setiap $2\le i\le 10$, $a_i+1$ atau $a_i-1$ atau keduanya muncul di suatu tempat sebelum $a_i$ dalam daftar. Ada berapa banyak daftar semacam itu?
+
+    $\textbf{(A)}\ 120\qquad\textbf{(B)}\ 512\qquad\textbf{(C)}\ 1024\qquad\textbf{(D)}\ 181{,}440\qquad\textbf{(E)}\ 362{,}880$
+
+    % Jawaban: E (amc12 2011 A problem 14)
+    \item (AMC 12A 2011 No. 14) Misalkan $a$ dan $b$ bilangan bulat positif satu digit yang dipilih secara bebas dan acak. Berapakah peluang bahwa titik $(a,b)$ terletak di atas parabola $y=ax^2-bx$?
+
+    $\textbf{(A)}\ \frac{11}{81}\qquad\textbf{(B)}\ \frac{13}{81}\qquad\textbf{(C)}\ \frac{5}{27}\qquad\textbf{(D)}\ \frac{17}{81}\qquad\textbf{(E)}\ \frac{19}{81}$
+
+    % Jawaban: B (amc12 2013 A problem 20)
+    \item (AMC 12A 2013 No. 20) Misalkan $S$ himpunan $\{1,2,3,\ldots,19\}$. Untuk $a,b\in S$, definisikan $a\succ b$ berarti $0<a-b\le 9$ atau $b-a>9$. Ada berapa banyak tripel terurut $(x,y,z)$ dari anggota-anggota $S$ yang memenuhi $x\succ y$, $y\succ z$, dan $z\succ x$?
+
+    $\textbf{(A)}\ 810\qquad\textbf{(B)}\ 855\qquad\textbf{(C)}\ 900\qquad\textbf{(D)}\ 950\qquad\textbf{(E)}\ 988$
+
+    % Jawaban: B (amc12 2011 B problem 11)
+    \item (AMC 12B 2011 No. 11) Seekor katak di $(x,y)$, dengan $x$ dan $y$ keduanya bilangan bulat, melompat berturut-turut sejauh $5$ dan selalu mendarat pada titik-titik berkoordinat bulat. Misalkan katak mulai di $(0,0)$ dan berakhir di $(1,0)$. Berapakah banyaknya lompatan paling sedikit yang dilakukan katak?
+
+    $\textbf{(A)}\ 2\qquad\textbf{(B)}\ 3\qquad\textbf{(C)}\ 4\qquad\textbf{(D)}\ 5\qquad\textbf{(E)}\ 6$
+
+    % Jawaban: B (amc12 2019 A problem 16)
+    \item (AMC 12A 2019 No. 16) Bilangan-bilangan $1,2,\ldots,9$ ditempatkan secara acak ke dalam $9$ petak dari kisi $3\times 3$. Setiap petak mendapat satu bilangan, dan setiap bilangan dipakai sekali. Berapakah peluang bahwa jumlah bilangan-bilangan pada setiap baris dan setiap kolom adalah ganjil?
+
+    $\textbf{(A)}\ \frac{1}{21}\qquad\textbf{(B)}\ \frac{1}{14}\qquad\textbf{(C)}\ \frac{5}{63}\qquad\textbf{(D)}\ \frac{2}{21}\qquad\textbf{(E)}\ \frac17$
+
+    % Jawaban: C (amc12 2016 B problem 12)
+    \item (AMC 12B 2016 No. 12) Bilangan-bilangan $1,2,3,4,5,6,7,8,9$ ditulis dalam larik $3\times 3$ petak, satu bilangan per petak, sehingga jika dua bilangan berurutan maka keduanya menempati petak-petak yang berbagi sisi. Bilangan-bilangan pada keempat sudut berjumlah $18$. Berapakah bilangan di tengah?
+
+    $\textbf{(A)}\ 5\qquad\textbf{(B)}\ 6\qquad\textbf{(C)}\ 7\qquad\textbf{(D)}\ 8\qquad\textbf{(E)}\ 9$
+
+    % Jawaban: 581 (aime 2014 II problem 9)
+    \item (AIME II 2014 No. 9) Sepuluh kursi disusun melingkar. Tentukan banyaknya himpunan bagian dari himpunan kursi-kursi ini yang memuat sedikitnya tiga kursi berdekatan.
+
+    % Jawaban: 080 (aime 2011 II problem 6)
+    \item (AIME II 2011 No. 6) Definisikan quadrupel terurut dari bilangan-bilangan bulat $(a,b,c,d)$ sebagai menarik jika $1\le a<b<c<d\le 10$ dan $a+d>b+c$. Ada berapa banyak quadrupel terurut yang menarik?
+
+    % Jawaban: 187 (aime 2019 II problem 4)
+    \item (AIME II 2019 No. 4) Sebuah dadu standar bersisi enam yang seimbang dilempar empat kali. Peluang bahwa hasil kali dari keempat bilangan yang muncul adalah kuadrat sempurna adalah $\frac{m}{n}$, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tentukan $m+n$.
+
+    % Jawaban: 052 (aime 2018 I problem 7)
+    \item (AIME I 2018 No. 7) Sebuah prisma segi enam beraturan tegak memiliki tinggi $2$. Alas-alasnya adalah segi enam beraturan dengan panjang sisi $1$. Setiap $3$ dari $12$ titik sudut menentukan sebuah segitiga. Tentukan banyaknya segitiga-segitiga ini yang sama kaki (termasuk segitiga sama sisi).
+
+    % Jawaban: 090 (aime 2015 II problem 5)
+    \item (AIME II 2015 No. 5) Dua persegi satuan dipilih secara acak tanpa pengembalian dari kisi $n\times n$ persegi satuan. Tentukan bilangan bulat positif terkecil $n$ sehingga peluang bahwa kedua persegi satuan yang dipilih bertetangga secara horizontal atau vertikal kurang dari $\frac1{2015}$.
+
+    % Jawaban: 210 (aime 2018 I problem 9)
+    \item (AIME I 2018 No. 9) Tentukan banyaknya himpunan bagian empat anggota dari $\{1,2,3,4,\ldots,20\}$ dengan sifat bahwa dua anggota berbeda dari himpunan bagian berjumlah $16$, dan dua anggota berbeda dari himpunan bagian berjumlah $24$. Sebagai contoh, $\{3,5,13,19\}$ dan $\{6,10,20,18\}$ adalah dua himpunan bagian semacam itu.
+
+    % Jawaban: 556 (aime 2018 II problem 8)
+    \item (AIME II 2018 No. 8) Seekor katak berada di titik asal bidang koordinat. Dari titik $(x,y)$, katak dapat melompat ke titik $(x+1,y)$, $(x+2,y)$, $(x,y+1)$, atau $(x,y+2)$. Tentukan banyaknya barisan lompatan berbeda dengan katak mulai di $(0,0)$ dan berakhir di $(4,4)$.
+
+    % Jawaban: 494 (aime 2015 I problem 9)
+    \item (AIME I 2015 No. 9) Misalkan $S$ himpunan semua tripel terurut dari bilangan-bilangan bulat $(a_1,a_2,a_3)$ dengan $1\le a_1,a_2,a_3\le 10$. Setiap tripel terurut di $S$ membangkitkan sebuah barisan menurut aturan $a_n=a_{n-1}\cdot|a_{n-2}-a_{n-3}|$ untuk semua $n\ge 4$. Tentukan banyaknya barisan semacam itu sehingga $a_n=0$ untuk suatu $n$.
+
+    % Jawaban: 162 (aime 2016 I problem 8)
+    \item (AIME I 2016 No. 8) Untuk suatu permutasi $p=(a_1,a_2,\ldots,a_9)$ dari digit-digit $1,2,\ldots,9$, misalkan $s(p)$ menyatakan jumlah dari tiga bilangan tiga digit $a_1a_2a_3$, $a_4a_5a_6$, dan $a_7a_8a_9$. Misalkan $m$ nilai minimum dari $s(p)$ dengan syarat digit satuan dari $s(p)$ adalah $0$. Misalkan $n$ menyatakan banyaknya permutasi $p$ dengan $s(p)=m$. Tentukan $|m-n|$.
+
+    % Jawaban: 520 (aime 2019 II problem 5)
+    \item (AIME II 2019 No. 5) Empat duta besar dan masing-masing satu penasihatnya akan duduk di meja bundar dengan $12$ kursi bernomor urut $1$ sampai $12$. Setiap duta besar harus duduk di kursi bernomor genap. Setiap penasihat harus duduk di kursi yang bersebelahan dengan duta besarnya. Ada $N$ cara agar $8$ orang duduk dengan syarat-syarat ini. Tentukan sisa pembagian $N$ oleh $1000$.
+\end{enumerate}
+
+\end{document}

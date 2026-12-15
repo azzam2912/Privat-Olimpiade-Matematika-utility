@@ -1,0 +1,119 @@
+\documentclass[12pt, letterpaper]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usetikzlibrary{calc,intersections,angles,quotes,patterns}
+
+\begin{document}
+
+\title{Latihan Soal Geometri Pilihan AMC-AIME Basic-Medium}
+% \maketitle
+
+\begin{enumerate}
+    % Jawaban: D (amc12 2019 B problem 11)
+    \item (AMC 12B 2019 No. 11) Ada berapa banyak pasangan tak berurutan dari rusuk-rusuk sebuah kubus yang menentukan sebuah bidang?
+
+    $\textbf{(A)}\ 12\qquad\textbf{(B)}\ 28\qquad\textbf{(C)}\ 36\qquad\textbf{(D)}\ 42\qquad\textbf{(E)}\ 66$
+
+    % Jawaban: D (amc12 2011 A problem 18)
+    \item (AMC 12A 2011 No. 18) Misalkan $|x+y|+|x-y|=2$. Berapakah nilai maksimum yang mungkin dari $x^2-6x+y^2$?
+
+    $\textbf{(A)}\ 5\qquad\textbf{(B)}\ 6\qquad\textbf{(C)}\ 7\qquad\textbf{(D)}\ 8\qquad\textbf{(E)}\ 9$
+
+    % Jawaban: B (amc12 2012 B problem 10)
+    \item (AMC 12B 2012 No. 10) Berapakah luas dari poligon yang titik-titik sudutnya adalah titik-titik perpotongan dari kurva-kurva $x^2+y^2=25$ dan $(x-4)^2+9y^2=81$?
+
+    $\textbf{(A)}\ 24\qquad\textbf{(B)}\ 27\qquad\textbf{(C)}\ 36\qquad\textbf{(D)}\ 37{,}5\qquad\textbf{(E)}\ 42$
+
+    % Jawaban: B (amc12 2016 B problem 18)
+    \item (AMC 12B 2016 No. 18) Berapakah luas dari daerah yang dibatasi oleh grafik dari persamaan $x^2+y^2=|x|+|y|$?
+
+    $\textbf{(A)}\ \pi+\sqrt{2}\qquad\textbf{(B)}\ \pi+2\qquad\textbf{(C)}\ \pi+2\sqrt{2}\qquad\textbf{(D)}\ 2\pi+\sqrt{2}\qquad\textbf{(E)}\ 2\pi+2\sqrt{2}$
+
+    % Jawaban: C (amc12 2015 B problem 10)
+    \item (AMC 12B 2015 No. 10) Ada berapa banyak segitiga bersisi bilangan bulat yang tidak kongruen, dengan luas positif dan keliling kurang dari $15$, yang bukan segitiga sama sisi, sama kaki, maupun siku-siku?
+
+    $\textbf{(A)}\ 3\qquad\textbf{(B)}\ 4\qquad\textbf{(C)}\ 5\qquad\textbf{(D)}\ 6\qquad\textbf{(E)}\ 7$
+
+    % Jawaban: E (amc12 2011 B problem 10)
+    \item (AMC 12B 2011 No. 10) Persegi panjang $ABCD$ memiliki $AB=6$ dan $BC=3$. Titik $M$ dipilih pada sisi $AB$ sehingga $\angle AMD=\angle CMD$. Berapakah ukuran derajat dari $\angle AMD$?
+
+    $\textbf{(A)}\ 15\qquad\textbf{(B)}\ 30\qquad\textbf{(C)}\ 45\qquad\textbf{(D)}\ 60\qquad\textbf{(E)}\ 75$
+
+    % Jawaban: A (amc12 2016 B problem 10)
+    \item (AMC 12B 2016 No. 10) Sebuah segiempat memiliki titik-titik sudut $P(a,b)$, $Q(b,a)$, $R(-a,-b)$, dan $S(-b,-a)$, dengan $a$ dan $b$ bilangan bulat dan $a>b>0$. Luas $PQRS$ adalah $16$. Berapakah $a+b$?
+
+    $\textbf{(A)}\ 4\qquad\textbf{(B)}\ 5\qquad\textbf{(C)}\ 6\qquad\textbf{(D)}\ 12\qquad\textbf{(E)}\ 13$
+
+    % Jawaban: C (amc12 2015 A problem 16)
+    \item (AMC 12A 2015 No. 16) Tetrahedron $ABCD$ memiliki $AB=5$, $AC=3$, $BC=4$, $BD=4$, $AD=3$, dan $CD=\frac{12}{5}\sqrt{2}$. Berapakah volume dari tetrahedron?
+
+    $\textbf{(A)}\ 3\sqrt{2}\qquad\textbf{(B)}\ 2\sqrt{5}\qquad\textbf{(C)}\ \frac{24}{5}\qquad\textbf{(D)}\ 3\sqrt{3}\qquad\textbf{(E)}\ \frac{24}{5}\sqrt{2}$
+
+    % Jawaban: B (amc12 2015 B problem 13)
+    \item (AMC 12B 2015 No. 13) Segiempat $ABCD$ tertulis dalam sebuah lingkaran dengan $\angle BAC=70^{\circ}$, $\angle ADB=40^{\circ}$, $AD=4$, dan $BC=6$. Berapakah $AC$?
+
+    $\textbf{(A)}\ 3+\sqrt{5}\qquad\textbf{(B)}\ 6\qquad\textbf{(C)}\ \dfrac{9}{2}\sqrt{2}\qquad\textbf{(D)}\ 8-\sqrt{2}\qquad\textbf{(E)}\ 7$
+
+    % Jawaban: B (amc12 2015 A problem 12)
+    \item (AMC 12A 2015 No. 12) Parabola-parabola $y=ax^2-2$ dan $y=4-bx^2$ memotong sumbu-sumbu koordinat di tepat empat titik, dan keempat titik ini adalah titik-titik sudut dari sebuah layang-layang dengan luas $12$. Berapakah $a+b$?
+
+    $\textbf{(A)}\ 1\qquad\textbf{(B)}\ 1{,}5\qquad\textbf{(C)}\ 2\qquad\textbf{(D)}\ 2{,}5\qquad\textbf{(E)}\ 3$
+
+    % Jawaban: D (amc12 2011 A problem 17)
+    \item (AMC 12A 2011 No. 17) Lingkaran-lingkaran dengan jari-jari $1$, $2$, dan $3$ saling bersinggungan di luar. Berapakah luas dari segitiga yang ditentukan oleh titik-titik singgungnya?
+
+    $\textbf{(A)}\ \frac{3}{5}\qquad\textbf{(B)}\ \frac{4}{5}\qquad\textbf{(C)}\ 1\qquad\textbf{(D)}\ \frac{6}{5}\qquad\textbf{(E)}\ \frac{4}{3}$
+
+    % Jawaban: B (amc12 2014 B problem 12)
+    \item (AMC 12B 2014 No. 12) Suatu himpunan $S$ terdiri dari segitiga-segitiga yang sisi-sisinya memiliki panjang bilangan bulat kurang dari $5$, dan tidak ada dua anggota $S$ yang kongruen atau sebangun. Berapakah banyaknya anggota terbanyak yang dapat dimiliki $S$?
+
+    $\textbf{(A)}\ 8\qquad\textbf{(B)}\ 9\qquad\textbf{(C)}\ 10\qquad\textbf{(D)}\ 11\qquad\textbf{(E)}\ 12$
+
+    % Jawaban: E (amc12 2015 B problem 11)
+    \item (AMC 12B 2015 No. 11) Garis $12x+5y=60$ membentuk sebuah segitiga dengan sumbu-sumbu koordinat. Berapakah jumlah dari panjang garis-garis tinggi segitiga ini?
+
+    $\textbf{(A)}\ 20\qquad\textbf{(B)}\ \dfrac{360}{17}\qquad\textbf{(C)}\ \dfrac{107}{5}\qquad\textbf{(D)}\ \dfrac{43}{2}\qquad\textbf{(E)}\ \dfrac{281}{13}$
+
+    % Jawaban: A (amc12 2012 A problem 18)
+    \item (AMC 12A 2012 No. 18) Segitiga $ABC$ memiliki $AB=27$, $BC=25$, dan $CA=26$. Misalkan $I$ menyatakan perpotongan garis-garis bagi sudut dalam dari $\triangle ABC$. Berapakah $BI$?
+
+    $\textbf{(A)}\ 15\qquad\textbf{(B)}\ 5+\sqrt{26}+3\sqrt{3}\qquad\textbf{(C)}\ 3\sqrt{26}\qquad\textbf{(D)}\ \frac{2}{3}\sqrt{546}\qquad\textbf{(E)}\ 9\sqrt{3}$
+
+    % Jawaban: A (amc12 2019 A problem 19)
+    \item (AMC 12A 2019 No. 19) Pada $\triangle ABC$ dengan panjang sisi-sisi bilangan bulat,
+    \[\cos A=\frac{11}{16},\qquad \cos B=\frac78,\qquad \text{dan}\qquad \cos C=-\frac14.\]
+    Berapakah keliling terkecil yang mungkin untuk $\triangle ABC$?
+
+    $\textbf{(A)}\ 9\qquad\textbf{(B)}\ 12\qquad\textbf{(C)}\ 23\qquad\textbf{(D)}\ 27\qquad\textbf{(E)}\ 44$
+
+    % Jawaban: 147 (aime 2018 I problem 8)
+    \item (AIME I 2018 No. 8) Misalkan $ABCDEF$ segi enam sama sudut sehingga $AB=6$, $BC=8$, $CD=10$, dan $DE=12$. Misalkan $d$ diameter dari lingkaran terbesar yang muat di dalam segi enam. Tentukan $d^2$.
+
+    % Jawaban: 744 (aime 2016 I problem 9)
+    \item (AIME I 2016 No. 9) Segitiga $ABC$ memiliki $AB=40$, $AC=31$, dan $\sin A=\frac15$. Segitiga ini tertulis dalam persegi panjang $AQRS$ dengan $B$ pada $\overline{QR}$ dan $C$ pada $\overline{RS}$. Tentukan luas maksimum yang mungkin dari $AQRS$.
+
+    % Jawaban: 272 (aime 2013 II problem 8)
+    \item (AIME II 2013 No. 8) Sebuah segi enam yang tertulis dalam sebuah lingkaran memiliki panjang sisi-sisi $22$, $22$, $20$, $22$, $22$, dan $20$ dalam urutan tersebut. Jari-jari lingkaran dapat ditulis sebagai $p+\sqrt{q}$, dengan $p$ dan $q$ bilangan bulat positif. Tentukan $p+q$.
+
+    % Jawaban: 018 (aime 2015 II problem 4)
+    \item (AIME II 2015 No. 4) Pada sebuah trapesium sama kaki, alas-alas sejajar memiliki panjang $\log 3$ dan $\log 192$, dan tinggi terhadap alas-alas ini memiliki panjang $\log 16$. Keliling trapesium dapat ditulis sebagai $\log(2^p 3^q)$, dengan $p$ dan $q$ bilangan bulat positif. Tentukan $p+q$.
+
+    % Jawaban: 020 (aime 2013 II problem 5)
+    \item (AIME II 2013 No. 5) Pada $\triangle ABC$ sama sisi misalkan titik-titik $D$ dan $E$ membagi tiga sama panjang $\overline{BC}$. Maka $\sin(\angle DAE)$ dapat dinyatakan sebagai $\frac{a\sqrt{b}}{c}$, dengan $a$ dan $c$ bilangan bulat positif yang relatif prima, dan $b$ bilangan bulat yang tidak habis dibagi kuadrat dari bilangan prima mana pun. Tentukan $a+b+c$.
+
+    % Jawaban: 090 (aime 2019 I problem 6)
+    \item (AIME I 2019 No. 6) Pada segiempat cembung $KLMN$, sisi $\overline{MN}$ tegak lurus diagonal $\overline{KM}$, sisi $\overline{KL}$ tegak lurus diagonal $\overline{LN}$, $MN=65$, dan $KL=28$. Garis melalui $L$ yang tegak lurus sisi $\overline{KN}$ memotong diagonal $\overline{KM}$ di $O$ dengan $KO=8$. Tentukan $MO$.
+
+    % Jawaban: 041 (aime 2013 I problem 7)
+    \item (AIME I 2013 No. 7) Sebuah balok memiliki lebar $12$ inci, panjang $16$ inci, dan tinggi $\frac{m}{n}$ inci, dengan $m$ dan $n$ bilangan asli yang relatif prima. Tiga sisi dari balok bertemu pada sebuah titik sudut balok. Titik-titik tengah dari ketiga sisi tersebut adalah titik-titik sudut dari sebuah segitiga dengan luas $30$ inci persegi. Tentukan $m+n$.
+
+    % Jawaban: 289 (aime 2018 I problem 4)
+    \item (AIME I 2018 No. 4) Pada $\triangle ABC$, $AB=AC=10$ dan $BC=12$. Titik $D$ terletak di antara $A$ dan $B$ pada $\overline{AB}$ dan titik $E$ terletak di antara $A$ dan $C$ pada $\overline{AC}$ sehingga $AD=DE=EC$. Maka $AD$ dapat dinyatakan sebagai $\frac{p}{q}$, dengan $p$ dan $q$ bilangan asli yang relatif prima. Tentukan $p+q$.
+
+    % Jawaban: 507 (aime 2015 I problem 4)
+    \item (AIME I 2015 No. 4) Titik $B$ terletak pada ruas garis $\overline{AC}$ dengan $AB=16$ dan $BC=4$. Titik-titik $D$ dan $E$ terletak pada sisi yang sama dari garis $AC$ membentuk segitiga-segitiga sama sisi $\triangle ABD$ dan $\triangle BCE$. Misalkan $M$ titik tengah dari $\overline{AE}$, dan $N$ titik tengah dari $\overline{CD}$. Luas dari $\triangle BMN$ adalah $x$. Tentukan $x^2$.
+
+    % Jawaban: 056 (aime 2011 I problem 4)
+    \item (AIME I 2011 No. 4) Pada segitiga $ABC$, $AB=125$, $AC=117$, dan $BC=120$. Garis bagi sudut $A$ memotong $\overline{BC}$ di titik $L$, dan garis bagi sudut $B$ memotong $\overline{AC}$ di titik $K$. Misalkan $M$ dan $N$ kaki dari garis-garis tegak lurus dari $C$ ke $\overline{BK}$ dan $\overline{AL}$ berturut-turut. Tentukan $MN$.
+\end{enumerate}
+
+\end{document}
