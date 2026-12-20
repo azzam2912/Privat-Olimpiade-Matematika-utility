@@ -1,0 +1,270 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+\usepackage{tikz}
+
+% 30 soal campur untuk Jaden, setingkat OSP SMP sampai OSK SMA.
+% Sumber: OSP SMA dan OSN SMA (isian singkat nomor tengah-akhir, esai nomor awal),
+% SMO Senior/Open Round 1 (nomor tengah-akhir), 2020--2026.
+% Semua soal disalin dari arsip Project-Helvethia; terjemahan SMO memakai versi
+% Bahasa Indonesia yang sudah ada di arsip.
+
+% Kunci jawaban (jangan dihapus, hanya komentar):
+% Aljabar:
+%  1. 1/2
+%  2. 186
+%  3. 64
+%  4. 28
+%  5. 568
+%  6. -89
+%  7. bukti (contoh: P(x)=16x^2-6x)
+%  8. (9,9)
+% Teori Bilangan:
+%  9. 729
+% 10. 2062
+% 11. 78
+% 12. 176
+% 13. 72
+% 14. 9
+% 15. 18
+% 16. 4, 7, 9, 13, 31
+% Geometri:
+% 17. 131 (nilai 20PQ)
+% 18. 90 derajat
+% 19. 46
+% 20. 21
+% 21. 192
+% 22. akar 3449
+% 23. bukti
+% Kombinatorika:
+% 24. 960
+% 25. 3672154
+% 26. 68
+% 27. 60
+% 28. 8
+% 29. bukti
+% 30. 43
+
+\title{Latihan Campur Jaden}
+\date{}
+\author{30 soal setingkat OSP SMP sampai OSK SMA}
+
+\begin{document}
+\maketitle
+\renewcommand*\contentsname{Daftar Isi}
+\tableofcontents
+\newpage
+
+\section{Aljabar}
+
+\begin{enumerate}
+
+% Source: OSP SMA 2020 Isian Singkat No. 9
+% Jawaban: 1/2 (sudah dicek ulang: ruas kanan = t^2+t/2-1 dengan t=x+2/x).
+\item (OSP SMA 2020 No. 9) Suatu polinomial $P(x)$ memenuhi
+\[ P\left(x+\frac{2}{x}\right)=\frac{x^3+1}{x}+\frac{x^3+8}{2x^2}+3 \]
+Nilai dari $P(1)=\dots$
+
+% Source: OSP SMA 2025 Isian Singkat No. 2
+% Jawaban: 186 (sudah dicek ulang: r=1/5).
+\item (OSP SMA 2025 No. 2) Misalkan $u_1, u_2, u_3, \dots$ adalah barisan geometri yang memenuhi persamaan
+\[ u_2+u_4+u_6+u_8+\dots=31 \quad \text{dan} \quad u_1+\frac{u_2}{u_1}=149 \]
+Nilai $u_1+u_2+u_3+u_4+\dots=\dots$
+
+% Source: OSP SMA 2026 Isian Singkat No. 3
+% Jawaban: 64 (sudah dicek ulang via Vieta).
+\item (OSP SMA 2026 No. 3) Misalkan persamaan kuadrat $x^{2}+4x+1$ memiliki akar-akar $p$ dan $q$, serta persamaan kuadrat $x^{2}+12x+1$ memiliki akar-akar $r$ dan $s$. Nilai dari $(p-r)(q-r)(p-s)(q-s)$ adalah \dots
+
+% Source: OSP SMA 2023 Isian Singkat No. 8
+% Jawaban: 28 (sudah dicek ulang: paksa (3p-14)^2<=0).
+\item (OSP SMA 2023 No. 8) Diberikan $a$ dan $b$ real positif dengan
+\[ \frac{1}{a}+\frac{1}{b}\le 2\sqrt{\frac{3}{7}}, \quad (a-b)^2=\frac{9}{49}(ab)^3 \]
+Tentukan nilai maksimum dari $a^2+b^2$.
+
+% Source: SMO 2020 Senior Round 1 No. 21
+% Jawaban: 568 (sudah dicek ulang secara numerik).
+\item (SMO Senior 2020 Round 1 No. 21) Tentukan bilangan bulat positif terkecil yang lebih besar dari ungkapan berikut:
+\[ \left(\sqrt{7} + \sqrt{5}\right)^4. \]
+
+% Source: OSP SMA 2024 Isian Singkat No. 8
+% Jawaban: -89 (sudah dicek ulang: minimum di P=-(18x-5)^2).
+\item (OSP SMA 2024 No. 8) Misalkan $a, b, c$ merupakan bilangan-bilangan real yang memenuhi pertidaksamaan:
+\[ |ax^2+bx+c|\le (18x-5)^2 \]
+untuk setiap bilangan real $x$. Nilai terkecil yang mungkin dari $a+2b+5c$ adalah...
+
+% Source: OSN SMA 2022 Esai No. 2
+% Jawaban: (a) contoh, mis. P(x)=16x^2-6x; (b) bukti.
+\item (OSN SMA 2022 Esai No. 2) Diketahui $P(x)$ suku banyak dengan koefisien bilangan bulat yang memenuhi $P(1) = 10$ dan $P(-1) = 22$.
+\begin{enumerate}
+    \item[(a)] Berikan contoh $P(x)$ sehingga $P(x) = 0$ memiliki suatu akar bilangan bulat.
+    \item[(b)] Jika $P(0) = 4$, tunjukkan bahwa $P(x) = 0$ tidak memiliki akar bilangan bulat.
+\end{enumerate}
+
+% Source: OSN SMA 2024 Esai No. 1
+% Jawaban: (9,9) (sudah dicek ulang: paksa (a-b)^2=0).
+\item (OSN SMA 2024 Esai No. 1) Carilah semua pasangan bilangan real positif $a, b$ yang memenuhi sistem persamaan:
+\begin{align*}
+\sqrt{a} + \sqrt{b} &= 6 \\
+\sqrt{a - 5} + \sqrt{b - 5} &= 4
+\end{align*}
+
+\end{enumerate}
+
+\section{Teori Bilangan}
+
+\begin{enumerate}[resume]
+
+% Source: OSP SMA 2020 Isian Singkat No. 16
+% Jawaban: 729. Catatan: kunci di arsip tertulis 6547, tetapi hitung ulang
+% independen memberi (n+2)|65 sehingga A = 23, 95, 611 dan jumlahnya 729.
+\item (OSP SMA 2020 No. 16) Untuk bilangan asli $n$, jika $A=\frac{10n^2+25}{n+2}$ merupakan bilangan asli, maka jumlah semua nilai $A$ yang memenuhi adalah....
+
+% Source: SMO 2022 Senior Round 1 No. 20
+% Jawaban: 2062 (sudah dicek ulang dengan brute force).
+\item (SMO Senior 2022 Round 1 No. 20) Tentukan bilangan bulat positif terbesar $n$ sehingga $\frac{20n+2020}{3n-6}$ merupakan bilangan bulat positif.
+
+% Source: OSP SMA 2023 Isian Singkat No. 7
+% Jawaban: 78 (sudah dicek ulang dengan brute force; satu-satunya n adalah 78).
+\item (OSP SMA 2023 No. 7) Tentukan jumlah semua bilangan asli $n$ sehingga
+\[ \sqrt{2n-12}+\sqrt{2n+40} \]
+merupakan bilangan asli.
+
+% Source: OSP SMA 2024 Isian Singkat No. 5
+% Jawaban: 176 (sudah dicek ulang dengan brute force).
+\item (OSP SMA 2024 No. 5) Banyaknya bilangan asli $a$ yang kurang dari 209 sehingga $FPB(a,209)=1$ dan $a^2-1$ bukan kelipatan dari 209 adalah...
+
+% Source: OSP SMA 2025 Isian Singkat No. 4
+% Jawaban: 72 (sudah dicek ulang dengan brute force).
+\item (OSP SMA 2025 No. 4) Misalkan bilangan asli $a, b, c, d$ memenuhi persamaan
+\[ 2^a+2^b+2^c=4^d \]
+Jika $a+b+c+d \le 500$, maka nilai terbesar yang mungkin dari $d$ adalah...
+
+% Source: OSP SMA 2026 Isian Singkat No. 5
+% Jawaban: 9 (sudah dicek ulang: eksponen 2 dan 5 masing-masing 3 pilihan).
+\item (OSP SMA 2026 No. 5) Banyaknya pasangan terurut bilangan asli $(a, b)$ sehingga $a$ membagi $b^{2}$, $b$ membagi $a^{2}$, dan $ab=10^{10}$ adalah \dots
+
+% Source: SMO 2025 Open Round 1 No. 20
+% Jawaban: 18 (sudah dicek ulang dengan brute force).
+\item (SMO Open 2025 Round 1 No. 20) Tentukan bilangan bulat terbesar yang mungkin $x$ sehingga $x^2 + 15x + 31$ adalah bilangan kuadrat.
+
+% Source: OSP SMA 2021 Bagian Kedua (Esai) No. 7
+% Jawaban: 4, 7, 9, 13, 31 (sudah dicek ulang: kasus k>=6 kosong).
+\item (OSP SMA 2021 Esai No. 7) Tentukanlah semua bilangan asli $n>3$ sehingga $\lfloor\sqrt{n}\rfloor-1$ habis membagi $n+1$ dan $\lfloor\sqrt{n}\rfloor+1$ habis membagi $n-1$.
+Catatan: $\lfloor x \rfloor$ adalah bilangan bulat terbesar yang kurang dari atau sama dengan $x$.
+
+\end{enumerate}
+
+\section{Geometri}
+
+\begin{enumerate}[resume]
+
+% Source: OSP SMA 2022 Isian Singkat No. 2. Gambar disalin dari arsip.
+% Jawaban: 131 (sudah dicek ulang: t=11/20 sehingga PQ=6,55).
+\item (OSP SMA 2022 No. 2) Diketahui bahwa $ABCD$ adalah trapesium sedemikian sehingga $AB \parallel CD$, dengan panjang $AB=6$ dan $CD=7$. Diketahui titik $P$ dan $Q$ pada $AD$ dan $BC$ berturut-turut sedemikian sehingga $PQ \parallel AB$. Jika keliling trapesium $ABQP$ sama dengan keliling $PQCD$, serta $AD+BC=10$, panjang dari $20PQ$ adalah...
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \draw (0.25,2.4875) node[above left]{$A$} -- (3.25,2.4875) node[above right]{$B$} -- (3.5,0) node[below right]{$C$} -- (0,0) node[below left]{$D$} -- cycle;
+    \draw[thick] (0.1125,1.1194) node[left]{$P$} -- (3.3875,1.1194) node[right]{$Q$};
+\end{tikzpicture}
+\end{center}
+
+% Source: OSP SMA 2021 Isian Singkat No. 5
+% Jawaban: 90^\circ (sudah dicek ulang secara numerik).
+\item (OSP SMA 2021 No. 5) Diberikan segitiga $ABC$, dengan $\angle ABC=120^\circ$. Titik-titik $A_1$, $B_1$, dan $C_1$ berturut-turut terletak pada segmen $BC$, $CA$, dan $AB$, sehingga garis $AA_1$, $BB_1$ dan $CC_1$ merupakan garis-garis bagi dari sudut-sudut segitiga $ABC$. Tentukanlah besar $\angle A_1B_1C_1$.
+
+% Source: OSP SMA 2022 Isian Singkat No. 8
+% Jawaban: 46 (sudah dicek ulang: setengah luas segitiga).
+\item (OSP SMA 2022 No. 8) Misalkan $ABC$ adalah segitiga dengan $AB=16$, $AC=23$, dan $\angle BAC=30^\circ$. Luas persegi panjang terbesar sehingga salah satu sisinya berimpit dengan $BC$, dan dua titik sudut lainnya masing-masing pada $AB$ dan $AC$ adalah...
+
+% Source: SMO 2024 Senior Round 1 No. 23
+% Jawaban: 21 (sudah dicek ulang: Ptolemy + Stewart).
+\item (SMO Senior 2024 Round 1 No. 23) Segitiga sama sisi $ABC$ tertulis dalam lingkaran dan $P$ adalah titik pada busur minor $BC$. Titik $D$ adalah perpotongan $AP$ dan $BC$.
+Diketahui $BP = 5$, $CP = 20$. Tentukan panjang $AD$.
+
+% Source: SMO 2020 Senior Round 1 No. 20. Gambar disalin dari arsip.
+% Jawaban: 192 (sudah dicek ulang: w=16, h=12).
+\item (SMO Senior 2020 Round 1 No. 20) Gambar di bawah menunjukkan persegipanjang $ABCD$ dengan diagonal $AC = 20$ cm. Misalkan $P$ titik pada sisi $CD$ sehingga $BP$ tegak lurus diagonal $AC$. Tentukan luas persegipanjang $ABCD$ (dalam cm$^2$) jika $BP = 15$ cm.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1, line width=0.7pt]
+\draw (0,0) -- (4,0) -- (4,3) -- (0,3) -- cycle;
+\draw (0,0) -- (4,3);
+\draw (4,0) -- (1.75,3);
+\draw (2.56,1.92) -- (2.44,2.08) -- (2.28,1.96);
+\node[below left] at (0,0) {$A$};
+\node[below right] at (4,0) {$B$};
+\node[above right] at (4,3) {$C$};
+\node[above left] at (0,3) {$D$};
+\node[above] at (1.75,3) {$P$};
+\node[above left] at (1.7,1.35) {$20$};
+\node[above right] at (3.2,1.35) {$15$};
+\end{tikzpicture}
+\end{center}
+
+% Source: OSP SMA 2023 Esai No. 1. Gambar disalin dari arsip.
+% Jawaban: akar 3449 (sudah dicek ulang: h1+h2=46, selisih maks 40).
+\item (OSP SMA 2023 Esai No. 1) Misalkan $ABCD$ adalah suatu persegi dengan panjang sisi 43 dan titik-titik $X$ dan $Y$ berturut-turut terletak pada sisi $AD$ dan $BC$ sehingga perbandingan luas $ABXY$ dengan luas $CDXY$ adalah $20:23$. Tentukan panjang maksimum $XY$ yang mungkin.
+
+\begin{center}
+\begin{tikzpicture}
+    \draw (0,4) node[above left]{$A$} -- (4,4) node[above right]{$B$} -- (4,0) node[below right]{$C$} -- (0,0) node[below left]{$D$} -- cycle;
+    \draw (0,{4-32/43}) node[left]{$X$} -- (4,{4-128/43}) node[right]{$Y$};
+\end{tikzpicture}
+\end{center}
+
+% Source: OSN SMA 2020 Esai No. 1
+% Jawaban: terbukti.
+\item (OSN SMA 2020 Esai No. 1) Diberikan segitiga lancip $ABC$ dan titik $D$ pada segmen $BC$. Lingkaran $c_1$ adalah lingkaran yang melalui $A$, $D$, dan memiliki titik pusat pada garis $AC$, sedangkan lingkaran $c_2$ adalah lingkaran yang melalui $A$, $D$, dan memiliki titik pusat pada garis $AB$. Misalkan $P \neq A$ adalah titik potong lingkaran $c_1$ dengan $AB$ dan $Q \neq A$ adalah titik potong lingkaran $c_2$ dengan $AC$. Buktikan bahwa $AD$ garis bagi $\angle PDQ$.
+
+\end{enumerate}
+
+\section{Kombinatorika}
+
+\begin{enumerate}[resume]
+
+% Source: SMO 2020 Senior Round 1 No. 23
+% Jawaban: 960 (sudah dicek ulang dengan brute force).
+\item (SMO Senior 2020 Round 1 No. 23) Ada 6 pasangan suami istri, masing-masing terdiri dari seorang suami dan seorang istri. Tentukan banyaknya cara membagi 6 pasangan tersebut ke dalam 3 tim sehingga setiap tim beranggotakan tepat 4 orang, dan suami serta istri dari pasangan yang sama berada dalam tim berbeda.
+
+% Source: OSP SMA 2022 Isian Singkat No. 5
+% Jawaban: 3672154 (sudah dicek ulang dengan brute force).
+\item (OSP SMA 2022 No. 5) Definisikan suatu barisan sebagai semua bilangan tujuh digit yang terdiri dari angka-angka berbeda 1, 2, 3, 4, 5, 6, 7, dan diurutkan dari yang terkecil hingga terbesar. Suku ke-2024 dari barisan tersebut adalah...
+
+% Source: OSP SMA 2025 Isian Singkat No. 6
+% Jawaban: 68 (sudah dicek ulang dengan brute force).
+\item (OSP SMA 2025 No. 6) Banyaknya bilangan asli 8 digit yang hanya terdiri dari digit-digit 1 atau 2 serta tidak memuat 121 maupun 212 adalah...
+Catatan:
+\begin{itemize}
+    \item Contoh bilangan 5 digit yang memenuhi syarat tersebut adalah 12211 dan 22222.
+    \item Contoh bilangan 5 digit yang tidak memenuhi syarat adalah 11211 dan 21222.
+\end{itemize}
+
+% Source: SMO 2021 Senior Round 1 No. 23. Gambar disalin dari arsip.
+% Jawaban: 60 (sudah dicek ulang dengan brute force).
+\item (SMO Senior 2021 Round 1 No. 23) Persegipanjang $3 \times 5$ berikut terdiri dari 15 persegi $1 \times 1$. Tentukan banyaknya cara mewarnai 9 dari 15 persegi tersebut dengan warna hitam sehingga setiap baris dan setiap kolom mempunyai ganjil banyak persegi hitam.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[thick] (0,0) grid (5,3);
+\end{tikzpicture}
+\end{center}
+
+% Source: OSP SMA 2022 Esai No. 1
+% Jawaban: 8 (sudah dicek ulang: 2^a+2^b-2^c=144 memaksa union 8).
+\item (OSP SMA 2022 Esai No. 1) Misalkan $A$ dan $B$ himpunan dengan sifat bahwa terdapat tepat 144 himpunan yang merupakan himpunan bagian dari $A$ atau $B$. Tentukan banyaknya anggota $A \cup B$.
+
+% Source: OSP SMA 2021 Bagian Kedua (Esai) No. 6
+% Jawaban: terbukti (konstruksi).
+\item (OSP SMA 2021 Esai No. 6) Suta menuliskan 2021 bilangan asli pertama di papan tulis, sehingga setiap bilangan ditulis tepat sekali. Ia kemudian melingkari beberapa bilangan di antaranya, kemudian menjumlahkan seluruh bilangan yang ia lingkari dan mendapatkan nilai $K$. Kemudian, Suta juga menjumlahkan seluruh bilangan yang tidak ia lingkari dan mendapatkan nilai $L$. Tunjukkan Suta dapat memilih bilangan yang ia lingkari di awal, sehingga $K-L=2021$.
+
+% Source: OSN SMA 2021 Esai No. 1
+% Jawaban: 43 (sudah dicek ulang: semua ganjil kecil tercapai kecuali 43).
+\item (OSN SMA 2021 Esai No. 1) Pada papan tulis tertulis secara berurutan angka-angka berikut:
+$$1 \quad 2 \quad 3 \quad 4 \quad 5 \quad 6 \quad 7 \quad 8 \quad 9.$$
+Andi harus menempatkan tanda $+$ atau $-$ di antara setiap dua angka yang berurutan dan menghitung nilai dari ekspresi yang dihasilkan. Sebagai contoh, Andi bisa menempatkan tanda $+$ dan $-$ sebagai berikut:
+$$1 + 2 - 3 + 4 + 5 + 6 + 7 - 8 - 9 = 5.$$
+Tentukan bilangan positif ganjil terkecil yang tidak mungkin bisa diperoleh oleh Andi.
+
+\end{enumerate}
+
+\end{document}
