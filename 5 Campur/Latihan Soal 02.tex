@@ -1,0 +1,156 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+
+% 20 soal dari AIME 2010--2016, semuanya diambil dari nomor 1--7:
+% 12 soal isian singkat (bagian pertama) dan 8 soal esai (bagian kedua).
+% Bahasa asli (Inggris) dipertahankan.
+% Soal esai disalin tanpa mengubah soal, hanya ditambah kalimat
+% yang meminta hasilnya beserta bukti jawabannya.
+% Tanpa \maketitle dan daftar isi; judul hanya tampil di header.
+% Sumber soal dan kunci hanya tertulis di komentar, tidak tampil di PDF.
+
+% Kunci jawaban (jangan dihapus, hanya komentar):
+% Isian singkat:
+%  1. 529 (AIME 2010 I No. 3)
+%  2. 85 (AIME 2011 I No. 1)
+%  3. 336 (AIME 2016 I No. 1)
+%  4. 109 (AIME 2010 I No. 2)
+%  5. 40 (AIME 2012 I No. 1)
+%  6. 307 (AIME 2015 I No. 3)
+%  7. 36 (AIME 2011 I No. 2)
+%  8. 810 (AIME 2011 II No. 2)
+%  9. 18 (AIME 2013 I No. 3)
+% 10. 107 (AIME 2010 I No. 1)
+% 11. 88 (AIME 2012 II No. 3)
+% 12. 71 (AIME 2016 I No. 2)
+% Esai:
+% 13. 406 (AIME 2010 I No. 6)
+% 14. 363 (AIME 2012 II No. 2)
+% 15. 16 (AIME 2011 I No. 7)
+% 16. 330 (AIME 2012 I No. 5)
+% 17. 56 (AIME 2011 I No. 4)
+% 18. 20 (AIME 2013 II No. 5)
+% 19. 760 (AIME 2010 I No. 7)
+% 20. 144 (AIME 2011 I No. 5)
+
+\title{Latihan Soal 02}
+
+\begin{document}
+
+\section*{Short Answer}
+
+\begin{enumerate}
+
+% Source: AIME 2010 I Problem 3
+% Aljabar: A1. Bilangan Real, Eksponen, dan Bentuk Akar
+% Answer: 529
+\item (AIME 2010 I No. 3) Suppose that $y = \frac34x$ and $x^y = y^x$. The quantity $x + y$ can be expressed as a rational number $\frac {r}{s}$, where $r$ and $s$ are relatively prime positive integers. Find $r + s$.
+
+% Source: AIME 2011 I Problem 1
+% Aljabar: A4. Persamaan, Pertidaksamaan, dan Sistem Persamaan
+% Answer: 085
+\item (AIME 2011 I No. 1) Jar $A$ contains four liters of a solution that is $45\%$ acid. Jar $B$ contains five liters of a solution that is $48\%$ acid. Jar $C$ contains one liter of a solution that is $k\%$ acid. From jar $C$, $\frac{m}{n}$ liters of the solution is added to jar $A$, and the remainder of the solution in jar $C$ is added to jar B. At the end both jar $A$ and jar $B$ contain solutions that are $50\%$ acid. Given that $m$ and $n$ are relatively prime positive integers, find $k + m + n$.
+
+% Source: AIME 2016 I Problem 1
+% Aljabar: A14. Barisan dan Deret Geometri
+% Answer: 336
+\item (AIME 2016 I No. 1) For $-1<r<1$, let $S(r)$ denote the sum of the geometric series \[12+12r+12r^2+12r^3+\cdots .\]  Let $a$ between $-1$ and $1$ satisfy $S(a)S(-a)=2016$. Find $S(a)+S(-a)$.
+
+% Source: AIME 2010 I Problem 2
+% Teori Bilangan: N2. Aritmetika Modular
+% Answer: 109
+\item (AIME 2010 I No. 2) Find the remainder when $9 \times 99 \times 999 \times \cdots \times \underbrace{99\cdots9}_{\text{999 9's}}$ is divided by $1000$.
+
+% Source: AIME 2012 I Problem 1
+% Teori Bilangan: N1. Keterbagian dan Faktor
+% Answer: 040
+\item (AIME 2012 I No. 1) Find the number of positive integers with three not necessarily distinct digits, $abc$, with $a \neq 0$ and $c \neq 0$ such that both $abc$ and $cba$ are multiples of $4$.
+
+% Source: AIME 2015 I Problem 3
+% Teori Bilangan: N4. Bilangan Prima
+% Answer: 307
+\item (AIME 2015 I No. 3) There is a prime number $p$ such that $16p+1$ is the cube of a positive integer.  Find $p$.
+
+% Source: AIME 2011 I Problem 2
+% Geometri: G3. Teorema Pythagoras dan Perbandingan Trigonometri
+% Answer: 036
+\item (AIME 2011 I No. 2) In rectangle $ABCD$, $AB = 12$ and $BC = 10$.  Points $E$ and $F$ lie inside rectangle $ABCD$ so that $BE = 9$, $DF = 8$, $\overline{BE} \parallel \overline{DF}$, $\overline{EF} \parallel \overline{AB}$, and line $BE$ intersects segment $\overline{AD}$.  The length $EF$ can be expressed in the form $m \sqrt{n} - p$, where $m$, $n$, and $p$ are positive integers and $n$ is not divisible by the square of any prime.  Find $m + n + p$.
+
+% Source: AIME 2011 II Problem 2
+% Geometri: G6. Segiempat dan Poligon
+% Answer: 810
+\item (AIME 2011 II No. 2) On square $ABCD$, point $E$ lies on side $AD$ and point $F$ lies on side $BC$, so that $BE=EF=FD=30$. Find the area of the square $ABCD$.
+
+% Source: AIME 2013 I Problem 3
+% Geometri: G2. Luas dan Keliling Bangun Gabungan
+% Answer: 018
+\item (AIME 2013 I No. 3) Let $ABCD$ be a square, and let $E$ and $F$ be points on $\overline{AB}$ and $\overline{BC},$ respectively. The line through $E$ parallel to $\overline{BC}$ and the line through $F$ parallel to $\overline{AB}$ divide $ABCD$ into two squares and two nonsquare rectangles. The sum of the areas of the two squares is $\frac{9}{10}$ of the area of square $ABCD.$ Find $\frac{AE}{EB} + \frac{EB}{AE}.$
+
+% Source: AIME 2010 I Problem 1
+% Kombinatorika: C4. Peluang
+% Answer: 107
+\item (AIME 2010 I No. 1) Maya lists all the positive divisors of $2010^2$. She then randomly selects two distinct divisors from this list. Let $p$ be the probability that exactly one of the selected divisors is a perfect square. The probability $p$ can be expressed in the form $\frac {m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+
+% Source: AIME 2012 II Problem 3
+% Kombinatorika: C1. Prinsip Pencacahan Dasar
+% Answer: 088
+\item (AIME 2012 II No. 3) At a certain university, the division of mathematical sciences consists of the departments of mathematics, statistics, and computer science. There are two male and two female professors in each department. A committee of six professors is to contain three men and three women and must also contain two professors from each of the three departments. Find the number of possible committees that can be formed subject to these requirements.
+
+% Source: AIME 2016 I Problem 2
+% Kombinatorika: C4. Peluang
+% Answer: 071
+\item (AIME 2016 I No. 2) Two dice appear to be normal dice with their faces numbered from $1$ to $6$, but each dice is weighted so that the probability of rolling the number $k$ is directly proportional to $k$. The probability of rolling a $7$ with this pair of dice is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m+n$.
+
+\end{enumerate}
+
+\section*{Essay}
+
+\begin{enumerate}[resume]
+
+% Source: AIME 2010 I Problem 6 (adapted into an essay problem: proof requested)
+% Aljabar: A5. Persamaan dan Fungsi Kuadrat
+% Answer: 406
+\item (AIME 2010 I No. 6) Let $P(x)$ be a quadratic polynomial with real coefficients satisfying $x^2 - 2x + 2 \le P(x) \le 2x^2 - 4x + 3$ for all real  numbers $x$, and suppose $P(11) = 181$. Find $P(16)$, and prove your answer.
+
+% Source: AIME 2012 II Problem 2 (adapted into an essay problem: proof requested)
+% Aljabar: A14. Barisan dan Deret Geometri
+% Answer: 363
+\item (AIME 2012 II No. 2) Two geometric sequences $a_1, a_2, a_3, \ldots$ and $b_1, b_2, b_3, \ldots$ have the same common ratio, with $a_1 = 27$, $b_1=99$, and $a_{15}=b_{11}$. Find $a_9$, and prove your answer.
+
+% Source: AIME 2011 I Problem 7 (adapted into an essay problem: proof requested)
+% Teori Bilangan: N2. Aritmetika Modular
+% Answer: 016
+\item (AIME 2011 I No. 7) Find the number of positive integers $m$ for which there exist nonnegative integers $x_0$, $x_1$ , $\dots$ , $x_{2011}$ such that
+\[m^{x_0} = \sum_{k = 1}^{2011} m^{x_k},\]
+and prove your answer.
+
+% Source: AIME 2012 I Problem 5 (adapted into an essay problem: proof requested)
+% Teori Bilangan: N8. Digit dan Representasi Basis
+% Answer: 330
+\item (AIME 2012 I No. 5) Let $B$ be the set of all binary integers that can be written using exactly $5$ zeros and $8$ ones where leading zeros are allowed. If all possible subtractions are performed in which one element of $B$ is subtracted from another, find the number of times the answer $1$ is obtained, and prove your answer.
+
+% Source: AIME 2011 I Problem 4 (adapted into an essay problem: proof requested)
+% Geometri: G4. Garis-Garis Istimewa Segitiga
+% Answer: 056
+\item (AIME 2011 I No. 4) In triangle $ABC$, $AB = 125$, $AC = 117$, and $BC = 120$.  The angle bisector of angle $A$ intersects $\overline{BC}$ at point $L$, and the angle bisector of angle $B$ intersects $\overline{AC}$ at point $K$.  Let $M$ and $N$ be the feet of the perpendiculars from $C$ to $\overline{BK}$ and $\overline{AL}$, respectively.  Find $MN$, and prove your answer.
+
+% Source: AIME 2013 II Problem 5 (adapted into an essay problem: proof requested)
+% Geometri: G3. Teorema Pythagoras dan Perbandingan Trigonometri
+% Answer: 020
+\item (AIME 2013 II No. 5) In equilateral $\triangle ABC$ let points $D$ and $E$ trisect $\overline{BC}$. Then $\sin(\angle DAE)$ can be expressed in the form $\frac{a\sqrt{b}}{c}$, where $a$ and $c$ are relatively prime positive integers, and $b$ is an integer that is not divisible by the square of any prime. Find $a+b+c$, and prove your answer.
+
+% Source: AIME 2010 I Problem 7 (adapted into an essay problem: proof requested)
+% Kombinatorika: C2. Kombinasi, Himpunan, dan Partisi
+% Answer: 760
+\item (AIME 2010 I No. 7) Define an ordered triple $(A, B, C)$ of sets to be \textit{minimally intersecting} if $|A \cap B| = |B \cap C| = |C \cap A| = 1$ and $A \cap B \cap C = \emptyset$. For example, $(\{1,2\},\{2,3\},\{1,3,4\})$ is a minimally intersecting triple. Let $N$ be the number of minimally intersecting ordered triples of sets for which each set is a subset of $\{1,2,3,4,5,6,7\}$. Find the remainder when $N$ is divided by $1000$, and prove your answer.
+
+\textbf{Note}: $|S|$ represents the number of elements in the set $S$.
+
+% Source: AIME 2011 I Problem 5 (adapted into an essay problem: proof requested)
+% Kombinatorika: C6. Pencacahan Fungsi dan Permutasi Khusus
+% Answer: 144
+\item (AIME 2011 I No. 5) The vertices of a regular nonagon (9-sided polygon) are to be labeled with the digits 1 through 9 in such a way that the sum of the numbers on every three consecutive vertices is a multiple of 3.  Two acceptable arrangements are considered to be indistinguishable if one can be obtained from the other by rotating the nonagon in the plane.  Find the number of distinguishable acceptable arrangements, and prove your answer.
+
+\end{enumerate}
+
+\end{document}

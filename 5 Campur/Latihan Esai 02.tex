@@ -1,0 +1,130 @@
+\documentclass[12pt]{scrartcl}
+\usepackage[hagavi]{azzam}
+
+% 16 soal esai dari buku olimpiade.org (arsip Project-Helvethia,
+% From_Handout_Book/olimpiade.org/): 3 Aljabar, 3 Teori Bilangan,
+% 5 Geometri, 5 Kombinatorika.
+% Tanpa \maketitle dan daftar isi; judul hanya tampil di header.
+% Sumber soal hanya tertulis di komentar, tidak tampil di PDF.
+
+% Kunci jawaban (jangan dihapus, hanya komentar):
+% Aljabar:
+%  1. terbukti (A.2)
+%  2. f(x) = x dan f(x) = -x (A.41)
+%  3. terbukti (I.32)
+% Teori Bilangan:
+%  4. 3 (N.35)
+%  5. terbukti (N.67)
+%  6. terbukti (N.90)
+% Geometri:
+%  7. terbukti (G.3)
+%  8. terbukti (G.8)
+%  9. terbukti (G.36)
+% 10. terbukti (G.45)
+% 11. 70 derajat (G.5)
+% Kombinatorika:
+% 12. terbukti (C.2)
+% 13. terbukti (C.4)
+% 14. terbukti (C.7)
+% 15. terbukti (C.11)
+% 16. terbukti (C.25)
+
+\title{Latihan Esai 02}
+
+\begin{document}
+
+\begin{enumerate}
+
+% Source: buku olimpiade.org A.2
+% Aljabar: A3. Manipulasi Aljabar dan Identitas
+% Jawaban: terbukti.
+\item (Aljabar) Jika $a \neq b \neq c \neq a$, buktikan bahwa
+\[ \frac{a}{b+c} + \frac{b}{c+a} + \frac{c}{a+b} = 1 \implies \frac{a^2}{b+c} + \frac{b^2}{c+a} + \frac{c^2}{a+b} = 0 \]
+
+% Source: buku olimpiade.org A.41
+% Aljabar: A7. Relasi, Fungsi, dan Persamaan Fungsional
+% Jawaban: f(x) = x dan f(x) = -x.
+\item (Aljabar) Cari semua fungsi $f : \mathbb{R} \rightarrow \mathbb{R}$ yang memenuhi
+\[ f(x f(x) + f(y)) = (f(x))^2 + y \]
+untuk setiap $x, y \in \mathbb{R}$.
+
+% Source: buku olimpiade.org I.32
+% Aljabar: A9. Ketaksamaan
+% Jawaban: terbukti.
+\item (Aljabar, Ketaksamaan) Diberikan bilangan real positif $a, b, c$ sehingga $abc = 1$. Buktikan bahwa
+\[ \frac{1}{a^3(b+c)} + \frac{1}{b^3(c+a)} + \frac{1}{c^3(a+b)} \ge \frac{3}{2} \]
+
+% Source: buku olimpiade.org N.35
+% Teori Bilangan: N3. Persamaan Diophantine
+% Jawaban: 3.
+\item (Teori Bilangan) Untuk suatu bilangan asli $x, y$ carilah semua bilangan asli yang dapat dinyatakan dalam bentuk
+\[ \frac{x^2 + y^2 + 1}{xy} \]
+
+% Source: buku olimpiade.org N.67
+% Teori Bilangan: N4. Bilangan Prima
+% Jawaban: terbukti.
+\item (Teori Bilangan) Diberikan bilangan asli $a, b, c, d$ yang memenuhi $ab = cd$. Buktikan bahwa bilangan $a^2 + b^2 + c^2 + d^2$ bukan bilangan prima.
+
+% Source: buku olimpiade.org N.90
+% Teori Bilangan: N2. Aritmetika Modular
+% Jawaban: terbukti.
+\item (Teori Bilangan) Misalkan $p$ bilangan prima ganjil, buktikan bahwa
+\[ 1^2 \cdot 3^2 \cdot 5^2 \dots (p-2)^2 \equiv (-1)^{\frac{p+1}{2}} \pmod p \]
+dan
+\[ 2^2 \cdot 4^2 \dots (p-1)^2 \equiv (-1)^{\frac{p+1}{2}} \pmod p \]
+
+% Source: buku olimpiade.org G.3
+% Geometri: G6. Segiempat dan Poligon
+% Jawaban: terbukti.
+\item (Geometri) Misalkan $ABCD$ adalah sebuah segi empat konveks. Buktikan bahwa kedua kondisi berikut ekuivalen:
+(i) Kedua diagonal tegak lurus
+(ii) $AB^2 + CD^2 = BC^2 + DA^2$
+
+% Source: buku olimpiade.org G.8
+% Geometri: G10. Konkurensi
+% Jawaban: terbukti.
+\item (Geometri) Diberikan segitiga $ABC$. Titik $D, E, F$ berturut-turut terletak pada $BC, CA,$ dan $AB$. Buktikan bahwa lingkaran luar segitiga $AEF, BDF, CDE$ berpotongan di satu titik. Buktikan juga jika $D, E, F$ adalah titik tengah dari $BC, CA, AB$ maka titik perpotongan lingkaran-lingkaran tersebut adalah pusat lingkaran luar.
+
+% Source: buku olimpiade.org G.36
+% Geometri: G16. Kesebangunan dan Kekongruenan
+% Jawaban: terbukti.
+\item (Geometri) Diketahui $ABC$ segitiga dengan $\angle BAC = 2\angle ABC$. Buktikan bahwa $a^2 = b^2 + bc$.
+
+% Source: buku olimpiade.org G.45
+% Geometri: G12. Segiempat Konsiklis
+% Jawaban: terbukti.
+\item (Geometri) Diberikan segitiga $ABC$ dengan titik $P$ sembarang di dalamnya. $AP$ memotong $BC$ di $D$, $BP$ memotong $AC$ di $E$, $CP$ memotong $AB$ di $F$. Buktikan bahwa jika $AEPF$ dan $BDPF$ segiempat tali busur, maka $CDPE$ juga segiempat tali busur.
+
+% Source: buku olimpiade.org G.5
+% Geometri: G1. Garis, Sudut, dan Segitiga
+% Jawaban: 70 derajat.
+\item (Geometri) Dalam segitiga sama kaki $ABC$, $AB = AC$ dan $\angle A = 20^\circ$. Titik $P$ diambil pada sisi $AC$ sehingga $AP = BC$. Carilah besar $\angle PBC$, dan buktikan jawaban Anda.
+
+% Source: buku olimpiade.org C.2
+% Kombinatorika: C3. Prinsip Sarang Merpati
+% Jawaban: terbukti.
+\item (Kombinatorika) Misalkan $S$ adalah himpunan semua titik pada bidang koordinat yang koordinatnya berupa bilangan bulat. Tunjukkan bahwa dari sebarang 5 titik di $S$, selalu dapat dipilih dua titik sehingga titik tengah dari ruas garis yang menghubungkan kedua titik tersebut juga berada di $S$.
+
+% Source: buku olimpiade.org C.4
+% Kombinatorika: C8. Pengubinan, Pewarnaan, dan Invarian
+% Jawaban: terbukti.
+\item (Kombinatorika) Diberikan tabel $n \times n$. Setiap kotak diisi angka $+1$ atau $-1$. Misalkan $r_i$ adalah hasil kali semua angka pada baris ke-$i$ dan $c_j$ adalah hasil kali semua angka pada kolom ke-$j$. Buktikan bahwa $\sum_{i=1}^{n} r_i + \sum_{j=1}^{n} c_j \neq 0$ jika $n$ ganjil.
+
+% Source: buku olimpiade.org C.7
+% Kombinatorika: C11. Kombinatorika Ekstremal dan Optimasi
+% Jawaban: terbukti.
+\item (Kombinatorika) Terdapat 21 cewek dan 21 cowok ikut lomba matematika. Setiap kontestan menyelesaikan maksimum 6 soal. Setiap pasang cewek-cowok menyelesaikan minimal 1 soal yang sama. Buktikan bahwa ada soal yang diselesaikan 3 cewek dan 3 cowok.
+
+% Source: buku olimpiade.org C.11
+% Kombinatorika: C9. Teori Graf dan Turnamen
+% Jawaban: terbukti.
+\item (Kombinatorika) Ada tiga sekolah masing-masing memiliki $n$ anak. Setiap anak memiliki paling sedikit $n+1$ kawan di sekolah lain. Hubungan kawan sifatnya simetrik. Buktikan ada tiga anak, berbeda sekolah, yang saling berkawan.
+
+% Source: buku olimpiade.org C.25
+% Kombinatorika: C9. Teori Graf dan Turnamen
+% Jawaban: terbukti.
+\item (Kombinatorika) Ada $n$ orang di dalam satu ruangan. Setiap orang memilih satu dan hanya satu orang yang paling disukainya. Buktikan bahwa kita bisa mengelompokkan mereka ke dalam tiga kelompok sehingga tidak ada orang yang sekelompok dengan orang yang paling disukainya.
+
+\end{enumerate}
+
+\end{document}
